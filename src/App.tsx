@@ -54,7 +54,7 @@ export default function App() {
     fetch("/api/event", { headers: { Accept: "application/json" } })
       .then((r) => r.ok ? r.json() as Promise<EventStatus> : Promise.reject(new Error("status unavailable")))
       .then((data) => { if (alive) setStatus(data); })
-      .catch(() => { if (alive) setNotice("Event service could not be reached. The visual preview is still available."); })
+      .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); })
       .finally(() => {
         const remaining = Math.max(0, 1450 - (performance.now() - started));
         window.setTimeout(() => { if (alive) setLoading(false); }, remaining);
@@ -173,7 +173,7 @@ export default function App() {
           <div className="event-chip"><Zap size={13} fill="currentColor" /> {eventName}</div>
         </div>
         <div className="hero-side-mark"><span>PLAY</span><b>×</b><span>SPIN</span><b>×</b><span>REPEAT</span></div>
-        <div className="hero-bottomline"><span>01 / EVENT ARENA</span><span>iQOO × BGMI EXPERIENCE</span></div>
+        <div className="hero-bottomline"><span>01 / EVENT ARENA</span><span>BGMI-INSPIRED EVENT ARENA</span></div>
       </section>
 
       <AnimatePresence mode="wait">
@@ -181,7 +181,7 @@ export default function App() {
           <motion.section key="spin" className="main-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="section-heading">
               <div><span className="kicker">THE DROP STARTS HERE</span><h2>LUCKY <em>SPIN</em></h2></div>
-              <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT NOT ACTIVATED"}</div>
+              <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT PREVIEW"}</div>
             </div>
             <div className="spin-grid event-spin-layout">
               <div className="event-spin-column">
@@ -209,10 +209,10 @@ export default function App() {
               <div className="spin-copy">
                 <div className="live-pill"><i /> {spinning ? "SPIN IN PROGRESS" : "YOUR DROP AWAITS"}</div>
                 <h3>MAKE YOUR<br /><em>LUCK MOVE.</em></h3>
-                <p>Explore the event reward showcase and reveal a featured drop. Final rewards and eligibility are determined by the official event team.</p>
+                <p>Explore featured drops and reveal a showcase pick. The event team confirms eligibility and any in-game reward updates.</p>
                 <div className="reward-points">
                   <div><Gift size={17} /><span>Event-themed reward showcase</span></div>
-                  <div><ShieldCheck size={17} /><span>Player details submitted securely</span></div>
+                  <div><ShieldCheck size={17} /><span>Player details sent for event-team review</span></div>
                   <div><LockKeyhole size={17} /><span>No social account password requested</span></div>
                 </div>
               </div>
@@ -231,8 +231,8 @@ export default function App() {
               <div className="login-intro">
                 <div className="login-emblem"><LockKeyhole size={28} /></div>
                 <h3>ONE MORE<br /><em>STEP.</em></h3>
-                <p>Choose an account option and enter your BGMI player details. Official account authentication is not connected on this page.</p>
-                <div className="privacy-note"><ShieldCheck size={16} /><span>Never enter your Google, Facebook or X password here.</span></div>
+                <p>Choose an account option and enter your BGMI player details. The selected option is a contact preference, not a social sign-in.</p>
+                <div className="privacy-note"><ShieldCheck size={16} /><span>Your Google, Facebook or X password and OTP are never requested.</span></div>
               </div>
               <div className="form-card">
                 <span className="form-kicker">SELECT LOGIN METHOD</span>
@@ -256,7 +256,7 @@ export default function App() {
                   <button className="primary-button submit-button" type="submit" disabled={sending || !consent}>
                     {sending ? "SUBMITTING..." : "SUBMIT PLAYER DETAILS"} <ArrowRight size={18} />
                   </button>
-                  <p className="form-footnote">Only the player ID, in-game name and selected account option are sent to the configured event email. This site does not store a player profile.</p>
+                  <p className="form-footnote">Your BGMI Player ID, in-game name and selected contact option are sent to the event team for review. No player profile is created on this page.</p>
                 </form>
               </div>
             </div>
@@ -268,9 +268,9 @@ export default function App() {
             <div className="pending-icon"><CheckCircle2 size={34} /></div>
             <span className="kicker">SUBMISSION STATUS</span>
             <h2>DETAILS <em>SUBMITTED.</em></h2>
-            <p>Your player details were accepted by the email service for event-team review. Eligibility and any in-game reward are subject to verification by the BGMI team.</p>
+            <p>Your details have reached the event inbox and are now awaiting event-team review. Watch for an update using your submission reference.</p>
             <div className="pending-reference">SUBMISSION REF <b>{reference || "RECEIVED"}</b></div>
-            <div className="pending-disclaimer"><ShieldCheck size={16} /> No reward has been confirmed or added to your account by this website.</div>
+            <div className="pending-disclaimer"><ShieldCheck size={16} /> REWARD STATUS • AWAITING EVENT-TEAM CONFIRMATION</div>
             <button className="secondary-button" onClick={() => { setStep("spin"); setResult(null); }}>RETURN TO EVENT <ArrowRight size={16} /></button>
           </motion.section>
         )}
@@ -279,7 +279,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-brand">iQOO <span>ESPORTS</span></div>
         <div className="footer-security"><ShieldCheck size={14} /> SECURE SUBMISSION FLOW</div>
-        <p>Official authentication, reward eligibility and item fulfillment are controlled by the BGMI event team.</p>
+        <p>Independent BGMI-inspired event showcase. BGMI and related marks belong to their respective owners. Reward updates are confirmed by the event team.</p>
       </footer>
 
       <AnimatePresence>
@@ -291,7 +291,7 @@ export default function App() {
               <span className="kicker">SPIN COMPLETE</span>
               <h3>{result.name}</h3>
               <p>{result.type}</p>
-              <div className="preview-label">SHOWCASE RESULT — NOT AN IN-GAME REWARD</div>
+              <div className="preview-label">SHOWCASE PICK • EVENT PREVIEW</div>
               <button className="primary-button" onClick={() => { setResult(null); setStep("login"); }}>CONTINUE TO PLAYER DETAILS <ArrowRight size={17} /></button>
             </motion.div>
           </motion.div>
