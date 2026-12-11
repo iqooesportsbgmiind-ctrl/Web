@@ -75,3 +75,17 @@ Then run:
 6. Instagram campaign access requirements. Referrer checks alone cannot securely prove a visitor came from Instagram.
 
 Do not enable real reward issuance or represent the provider buttons as real login until BGMI supplies the approved integration contract. This repository is a working event-flow preview with direct email submission of non-password player details, not a live BGMI account authentication or item-award system.
+
+
+## Automatic Cloudflare deployment from GitHub
+
+The repository now includes `.github/workflows/deploy.yml`. It builds the React/Vite app and deploys the Worker plus the `dist/` static assets whenever `main` is updated.
+
+Before the workflow can deploy, add these GitHub repository settings:
+
+- **Settings → Secrets and variables → Actions → Secrets**: add `CLOUDFLARE_API_TOKEN` with a Cloudflare API token that has permission to edit Workers scripts for the target account.
+- **Settings → Secrets and variables → Actions → Variables**: add `CLOUDFLARE_ACCOUNT_ID` with the Cloudflare account ID.
+
+Do not put the API token in source code, commit history, workflow YAML, or chat. Once those two GitHub settings are present, push to `main` or manually run the workflow from the Actions tab.
+
+The currently deployed Cloudflare script was inspected on 2026-12-12 and still contained a minimal `Hello world` handler with no static-assets or environment bindings. The repository source is ahead of that deployed script. The workers.dev subdomain is already enabled. This workflow is the intended route to build and deploy the repository's configured Wrangler application; it has not been run yet because the GitHub Actions Cloudflare token is not configured here.
