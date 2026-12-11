@@ -11,7 +11,7 @@ React + Vite frontend and Hono API on one Cloudflare Worker. Static files are se
 - POST /api/registration validates the form on the Worker and emails the submitted player ID, in-game name, selected preview provider, timestamp, and reference directly to MAIL.
 - Submitted player details are not written to a database, KV, logs, browser storage, or a Worker data store. The email provider will retain the email according to its own policies.
 - The confirmation page says details were submitted for review; it does not claim an in-game reward was granted.
-- Temporary hero/loading artwork is loaded from Unsplash. Replace it with partner-approved WebP files in the Assets repository before final approval.
+- Temporary BGMI promotional artwork is loaded from a third-party image host and the BGMI wordmark from Wikimedia Commons. These are temporary references, not bundled WebP assets; replace with partner-supplied approved files in the Assets repository before final approval.
 - API routes: GET /api/health, GET /api/event, POST /api/registration, protected POST /api/email/test, POST /api/spin, and GET /api/auth/start.
 
 ## Cloudflare variables and secrets
