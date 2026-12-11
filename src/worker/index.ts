@@ -17,7 +17,7 @@ const app = new Hono<{ Bindings: Env }>();
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const uidPattern = /^\d{5,20}$/;
-const allowedProviders = new Set(["Google", "Facebook", "X"]);
+const allowedProviders = new Set(["Google", "Facebook", "Twitter"]);
 const recentSubmissions = new Map<string, number>();
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
