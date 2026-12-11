@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, CircleHelp, Gift,
-  LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, X, Zap
+  LockKeyhole, ShieldCheck, Sparkles, VolumeX, X, Zap
 } from "lucide-react";
 
 type EventStatus = {
