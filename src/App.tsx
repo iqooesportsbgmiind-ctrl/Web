@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Volume2, VolumeX, ShieldCheck, ChevronRight, Zap, Gift, Trophy, LockKeyhole, RotateCw, X, ExternalLink } from "lucide-react";
 
@@ -8,7 +8,6 @@ type EventStatus = {
   integrations: { authentication: string; rewards: string; emailDelivery: string };
 };
 
-const assetBase = (import.meta.env.VITE_ASSET_BASE_URL || "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main").replace(/\/$/, "");
 const rewards = ["MYSTERY REWARD", "EVENT DROP", "SPECIAL ITEM", "BONUS REWARD", "RARE DROP", "EXCLUSIVE ITEM", "LUCKY REWARD", "GRAND REWARD"];
 
 export default function App() {
@@ -17,7 +16,6 @@ export default function App() {
   const [sound, setSound] = useState(false);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
-  const [rotation, setRotation] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -38,7 +36,6 @@ export default function App() {
 
   const eventName = status?.name || "iQOO ESPORTS EVENT";
   const eventReady = Boolean(status?.enabled);
-  const wheelStyle = useMemo(() => ({ transform: `rotate(${rotation}deg)` }), [rotation]);
 
   async function requestSpin() {
     if (!eventReady || busy) return;
@@ -105,7 +102,7 @@ export default function App() {
           <div className="wheel-stage">
             <div className="wheel-glow" />
             <div className="wheel-pointer" />
-            <motion.div className="wheel" style={wheelStyle} animate={{ rotate: rotation }} transition={{ duration: 0 }} aria-label="Decorative reward wheel">
+            <div className="wheel" role="img" aria-label="Decorative reward wheel">
               {rewards.map((label, i) => <div className="wheel-sector" key={label} style={{ transform: `rotate(${i * 45}deg)` }}>
                 <span className="sector-icon">{i % 2 === 0 ? <Gift size={21} /> : <Zap size={20} />}</span>
                 <span className="sector-label">{label}</span>
