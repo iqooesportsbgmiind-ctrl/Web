@@ -162,7 +162,8 @@ export default function App() {
       </header>
 
       <section className="hero">
-        <div className="hero-art" aria-hidden="true" />\n        <img className="top-centre-overlay" src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Overlays/top_centre.webp" alt="" aria-hidden="true" />
+        <div className="hero-art" aria-hidden="true" />
+        <img className="top-centre-overlay" src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Overlays/top_centre.webp" alt="" aria-hidden="true" />
         <div className="hero-shade" />
         <div className="hero-content">
           <motion.div className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
