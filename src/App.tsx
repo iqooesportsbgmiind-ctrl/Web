@@ -131,10 +131,10 @@ export default function App() {
 
   return (
     <>
+      <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
       {loading ? <LoadingScreen /> : (
     <main className="app-shell">
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
-      <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
       <header className="topbar">
         <a className="brand" href="/" aria-label="iQOO Esports home">
           <span className="brand-word">iQOO</span><span className="brand-rule" /><span className="brand-caption">ESPORTS</span><img className="bgmi-brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png" alt="BATTLEGROUNDS MOBILE INDIA" />
