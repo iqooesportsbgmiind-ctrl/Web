@@ -141,8 +141,8 @@ export default function App() {
         </a>
         <div className="top-actions">
           <span className="arena-status"><i /> EVENT ARENA</span>
-          <button className="sound-button" onClick={() => setNotice("Approved BGMI background and tap audio files are not connected yet.")} aria-label="Audio assets status" title="Audio assets status">
-            <VolumeX size={17} />
+          <button className="sound-button" onClick={toggleAudio} aria-label={audioEnabled ? "Mute event music" : "Enable event music"} title={audioEnabled ? "Mute event music" : "Enable event music"}>
+            {audioEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
           </button>
         </div>
       </header>
