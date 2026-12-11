@@ -113,7 +113,7 @@ export default function App() {
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <header className="topbar">
         <a className="brand" href="/" aria-label="iQOO Esports home">
-          <span className="brand-word">iQOO</span><span className="brand-rule" /><span className="brand-caption">ESPORTS</span>
+          <span className="brand-word">iQOO</span><span className="brand-rule" /><span className="brand-caption">ESPORTS</span><img className="bgmi-brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png" alt="BATTLEGROUNDS MOBILE INDIA" />
         </a>
         <div className="top-actions">
           <span className="arena-status"><i /> EVENT ARENA</span>
@@ -272,7 +272,7 @@ function LoadingScreen() {
   return <div className="loading-screen">
     <div className="loading-image" />
     <div className="loading-grid" />
-    <div className="loading-brand"><span>iQOO</span><b>ESPORTS</b></div>
+    <div className="loading-brand"><span>iQOO</span><b>ESPORTS</b><img className="loading-bgmi-logo" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png" alt="BATTLEGROUNDS MOBILE INDIA" /></div>
     <div className="loading-status"><span>INITIALIZING EVENT ARENA</span><strong>PREPARING YOUR DROP</strong></div>
     <div className="loading-progress"><i /></div>
     <div className="loading-bottom"><span>SECURE CONNECTION</span><span>PLEASE WAIT</span></div>
