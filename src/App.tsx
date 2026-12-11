@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, CircleHelp, Gift,
@@ -78,7 +78,7 @@ export default function App() {
     }, 4400);
   }
 
-  async function submitPlayerDetails(event: React.FormEvent<HTMLFormElement>) {
+  async function submitPlayerDetails(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
     setSending(true);
