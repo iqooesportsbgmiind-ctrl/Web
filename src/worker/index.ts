@@ -4,6 +4,7 @@ import { secureHeaders } from "hono/secure-headers";
 interface Env {
   EVENT_ENABLED?: string;
   EVENT_NAME?: string;
+  MAIL?: string;
   ASSET_BASE_URL?: string;
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
@@ -38,7 +39,8 @@ app.get("/api/event", (c) => c.json({
   integrations: {
     authentication: "not-configured",
     rewards: "not-configured",
-    emailDelivery: "not-configured"
+    emailDelivery: "not-configured",
+    emailRecipientConfigured: Boolean(c.env.MAIL)
   }
 }));
 
