@@ -32,7 +32,7 @@ app.use("*", secureHeaders({
     scriptSrc: ["'self'"],
     styleSrc: ["'self'", "https://fonts.googleapis.com", "'unsafe-inline'"],
     fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
-    imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://upload.wikimedia.org", "https://staticg.sportskeeda.com"],
+    imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://upload.wikimedia.org", "https://staticg.sportskeeda.com", "https://static.wixstatic.com"],
     mediaSrc: ["'self'", "https://raw.githubusercontent.com"],
     connectSrc: ["'self'"],
     frameAncestors: ["'none'"],
