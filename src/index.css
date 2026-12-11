@@ -71,3 +71,37 @@ button{-webkit-tap-highlight-color:transparent}
 @keyframes spin-tap-pulse{0%,100%{box-shadow:0 0 0 5px #17232d,0 0 20px #f18b4870,0 5px 15px #000c}50%{box-shadow:0 0 0 8px #d6ad5730,0 0 34px #f18b48c9,0 5px 15px #000c}}
 @media(max-width:760px){.wheel-stage{width:min(82vw,360px)}.center-spin-button{width:clamp(76px,23%,92px);font-size:13px}}
 @media(prefers-reduced-motion:reduce){.center-spin-button{animation:none}}
+
+
+/* BGMI-inspired Lucky Spin event presentation; the circular wheel is removed. */
+.event-spin-layout{grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:clamp(28px,5vw,66px);align-items:center;padding:34px 1% 12px}
+.event-spin-column{width:100%;max-width:660px;margin:0 auto;padding:clamp(13px,2vw,22px);border:1px solid #d7b66b55;background:linear-gradient(145deg,#172a3b,#0a131e 62%,#201b15);box-shadow:inset 0 0 38px #d6ad570c,0 18px 50px #0007;position:relative}
+.event-spin-column:before,.event-spin-column:after{content:"";position:absolute;pointer-events:none;width:38px;height:38px;border-color:#e6c879;border-style:solid;opacity:.75}
+.event-spin-column:before{top:7px;left:7px;border-width:1px 0 0 1px}
+.event-spin-column:after{right:7px;bottom:7px;border-width:0 1px 1px 0}
+.event-mode-bar{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 13px;border-bottom:1px solid #ffffff20;color:#b8c6d0;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.event-mode-bar>span:first-child{display:flex;align-items:center;gap:7px;color:#e6cb8a}
+.event-mode-bar>span:first-child i{width:6px;height:6px;border-radius:50%;background:#e9c56c;box-shadow:0 0 10px #e9c56c}
+.event-mode-bar>b{font-family:"Barlow Condensed",sans-serif;font-size:20px;letter-spacing:2px;color:#fff}
+.event-reward-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:19px 3px 15px}
+.event-reward-card{min-width:0;min-height:144px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px 9px;overflow:hidden;border:1px solid #d5b66b55;background:linear-gradient(155deg,#31485a 0%,#172b3d 52%,#101a26 100%);box-shadow:inset 0 0 18px #e9ce8510;transition:border-color .2s,transform .2s,filter .2s}
+.event-reward-card:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff12;pointer-events:none}
+.event-reward-card:nth-child(3n+2){background:linear-gradient(155deg,#57452e,#263244 58%,#101a26)}
+.event-reward-card:nth-child(3n){background:linear-gradient(155deg,#344b54,#172d3b 58%,#101a26)}
+.event-card-rarity{position:absolute;top:9px;left:0;right:0;text-align:center;color:#f0d38c;font-size:7px;font-weight:900;letter-spacing:1.4px}
+.event-card-art{display:grid;place-items:center;width:57px;height:57px;margin-top:10px;border:1px solid #e8cd895c;background:radial-gradient(circle,#e9ce8526,transparent 70%);color:#f7dfa2;font-size:35px;text-shadow:0 3px 12px #000}
+.event-card-name{max-width:100%;color:#fff;text-align:center;font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:900;letter-spacing:.6px;line-height:1.05}
+.event-card-type{max-width:100%;color:#aebdca;text-align:center;font-size:6px;font-weight:800;letter-spacing:.8px}
+.event-reward-grid.is-spinning .event-reward-card{animation:event-reward-flash .58s ease-in-out infinite alternate;filter:brightness(1.35)}
+@keyframes event-reward-flash{from{transform:translateY(0);border-color:#d5b66b55;box-shadow:inset 0 0 14px #e9ce850a}to{transform:translateY(-4px);border-color:#f7dfa2;box-shadow:0 0 18px #e9ce8544,inset 0 0 20px #e9ce8528}}
+.event-spin-action{display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 0 5px;border-top:1px solid #ffffff20}
+.event-spin-hint{color:#b9c6cf;font-size:7px;font-weight:800;letter-spacing:1.4px;text-align:center}
+.event-spin-button{width:min(100%,300px);min-height:53px;display:flex;align-items:center;justify-content:center;gap:17px;border:1px solid #ffe7a1;background:linear-gradient(180deg,#e7c77c,#a77a39 55%,#6d4a25);color:#17130d;font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:900;letter-spacing:2px;text-shadow:0 1px #fff8;box-shadow:0 0 0 3px #131f2b,0 0 0 4px #d8b86b88,0 7px 22px #000b;cursor:pointer;animation:event-button-pulse 1.7s ease-in-out infinite;transition:filter .15s,transform .15s}
+.event-spin-button:active:not(:disabled){transform:translateY(2px) scale(.975);filter:brightness(1.15)}
+.event-spin-button:disabled{cursor:wait;animation:none;opacity:.8}
+.event-spin-button-icon{font-size:16px;color:#fff2c8}
+.event-spin-foot{color:#e5c982;font-size:7px;font-weight:900;letter-spacing:2px}
+@keyframes event-button-pulse{0%,100%{box-shadow:0 0 0 3px #131f2b,0 0 0 4px #d8b86b88,0 7px 22px #000b}50%{box-shadow:0 0 0 5px #d8b86b25,0 0 20px #f1d28a66,0 7px 22px #000b}}
+@media(max-width:760px){.event-spin-layout{grid-template-columns:1fr;gap:28px;padding:25px 0 5px}.event-spin-column{max-width:560px;padding:13px}.event-reward-grid{gap:7px;padding:15px 2px 12px}.event-reward-card{min-height:128px}.event-card-art{width:49px;height:49px;font-size:30px}.event-mode-bar{font-size:7px;letter-spacing:1px}.event-mode-bar>b{font-size:18px}.event-spin-button{min-height:51px}}
+@media(max-width:390px){.event-reward-grid{gap:5px}.event-reward-card{min-height:116px;padding:8px 3px}.event-card-rarity{font-size:6px}.event-card-name{font-size:12px}.event-card-type{font-size:5px}.event-mode-bar>span:last-child{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.event-spin-button{animation:none}.event-reward-grid.is-spinning .event-reward-card{animation:none}}
