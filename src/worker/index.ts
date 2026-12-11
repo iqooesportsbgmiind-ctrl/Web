@@ -122,7 +122,7 @@ app.post("/api/registration", async (c) => {
         "",
         "Reference: " + reference,
         "Submitted at: " + submittedAt,
-        "Selected preview sign-in option: " + provider,
+        "Selected account option: " + provider,
         "BGMI Player ID: " + playerId,
         "In-game name: " + playerName,
         "",
