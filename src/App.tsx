@@ -129,9 +129,9 @@ export default function App() {
     }
   }
 
-  if (loading) return <LoadingScreen />;
-
   return (
+    <>
+      {loading ? <LoadingScreen /> : (
     <main className="app-shell">
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
@@ -289,6 +289,8 @@ export default function App() {
       {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={16} /></button></div>}
       <div className="help-chip"><CircleHelp size={13} /> EVENT PREVIEW</div>
     </main>
+      )}
+    </>
   );
 }
 
