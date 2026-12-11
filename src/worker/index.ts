@@ -59,7 +59,7 @@ app.get("/api/auth/start", (c) => {
   }, 503);
 });
 
-app.notFound((c) => c.json({ ok: false, code: "NOT_FOUND" }, 404));
+app.notFound((c) => c.env.ASSETS.fetch(c.req.raw));
 
 app.onError((error, c) => {
   console.error(JSON.stringify({ level: "error", message: error.message, path: c.req.path }));
