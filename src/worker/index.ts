@@ -18,7 +18,6 @@ const app = new Hono<{ Bindings: Env }>();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const uidPattern = /^\d{5,20}$/;
 const allowedProviders = new Set(["Google", "Facebook", "Twitter"]);
-const recentSubmissions = new Map<string, number>();
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
   c.header("Cache-Control", "no-store, max-age=0");
@@ -72,19 +71,6 @@ app.post("/api/registration", async (c) => {
   const requestUrl = new URL(c.req.url);
   if (!origin || origin !== requestUrl.origin) {
     return jsonNoStore(c, { ok: false, code: "ORIGIN_NOT_ALLOWED", message: "Please submit this form from the event website." }, 403);
-  }
-
-  const clientIp = c.req.header("CF-Connecting-IP") || "unknown";
-  const now = Date.now();
-  const lastSubmission = recentSubmissions.get(clientIp);
-  if (lastSubmission && now - lastSubmission < 30000) {
-    return jsonNoStore(c, { ok: false, code: "RATE_LIMITED", message: "Please wait before submitting again." }, 429);
-  }
-  recentSubmissions.set(clientIp, now);
-  if (recentSubmissions.size > 1000) {
-    for (const [ip, timestamp] of recentSubmissions) {
-      if (now - timestamp > 60000) recentSubmissions.delete(ip);
-    }
   }
 
   if (!c.env.MAIL || !emailPattern.test(c.env.MAIL) || !c.env.GMAIL_USER || !c.env.GMAIL_APP_PASSWORD) {
