@@ -247,7 +247,7 @@ export default function App() {
                 </div>
                 <form className="player-form" onSubmit={submitPlayerDetails}>
                   <div className="form-kicker">BGMI PLAYER INFORMATION</div>
-                  <label htmlFor="player-id">BGMI PLAYER ID <span className="testing-tag">TESTING</span></label>
+                  <label htmlFor="player-id">BGMI PLAYER ID <span className="testing-tag">REQUIRED</span></label>
                   <input id="player-id" value={playerId} onChange={(e) => setPlayerId(e.target.value.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32))} inputMode="text" autoComplete="off" placeholder="Enter BGMI Player ID" required minLength={5} maxLength={32} />
                   <label htmlFor="player-name">IN-GAME NAME</label>
                   <input id="player-name" value={playerName} onChange={(e) => setPlayerName(e.target.value.slice(0, 24))} autoComplete="off" placeholder="Enter your in-game name" required minLength={2} maxLength={24} />
