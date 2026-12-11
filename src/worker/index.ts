@@ -15,8 +15,8 @@ interface Env {
 
 const app = new Hono<{ Bindings: Env }>();
 
-const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
-const uidPattern = /^\\d{5,20}$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const uidPattern = /^\d{5,20}$/;
 const allowedProviders = new Set(["Google", "Facebook", "X"]);
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
@@ -104,7 +104,7 @@ app.post("/api/registration", async (c) => {
   const playerName = typeof input.playerName === "string" ? input.playerName.trim() : "";
   const consent = input.consent === true;
 
-  if (!allowedProviders.has(provider) || !uidPattern.test(playerId) || playerName.length < 2 || playerName.length > 24 || /[\\r\\n<>]/.test(playerName) || !consent) {
+  if (!allowedProviders.has(provider) || !uidPattern.test(playerId) || playerName.length < 2 || playerName.length > 24 || /[\r\n<>]/.test(playerName) || !consent) {
     return jsonNoStore(c, { ok: false, code: "VALIDATION_FAILED", message: "Check the player ID, in-game name and consent, then try again." }, 400);
   }
 
@@ -129,7 +129,7 @@ app.post("/api/registration", async (c) => {
         "The selected provider is a visual testing option only. No social account credentials were collected.",
         "These details were submitted by the player for event-team eligibility review.",
         "No player profile was stored by this Worker."
-      ].join("\\n")
+      ].join("\n")
     });
     return jsonNoStore(c, {
       ok: true,
@@ -172,7 +172,7 @@ app.post("/api/email/test", async (c) => {
         "This message does not represent a player login, selection, reward, or event registration.",
         "",
         "iQOO Esports Event technical test"
-      ].join("\\n")
+      ].join("\n")
     });
     return jsonNoStore(c, { ok: true, message: "Test email accepted by Gmail SMTP and sent to the configured recipient." });
   } catch (error) {
