@@ -25,9 +25,9 @@ const rewards = [
 ];
 
 const providers: { name: Provider; label: string; mark: string }[] = [
-  { name: "Google", label: "CONTINUE WITH GOOGLE", mark: "G" },
-  { name: "Facebook", label: "CONTINUE WITH FACEBOOK", mark: "f" },
-  { name: "Twitter", label: "CONTINUE WITH TWITTER", mark: "𝕏" }
+  { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
+  { name: "Facebook", label: "FACEBOOK ACCOUNT", mark: "f" },
+  { name: "Twitter", label: "X ACCOUNT", mark: "𝕏" }
 ];
 
 export default function App() {
@@ -186,7 +186,7 @@ export default function App() {
           <motion.section key="spin" className="main-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="section-heading">
               <div><span className="kicker">THE DROP STARTS HERE</span><h2>LUCKY <em>SPIN</em></h2></div>
-              <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT PREVIEW"}</div>
+              <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT NOT ACTIVATED"}</div>
             </div>
             <div className="spin-grid">
               <div className="wheel-column">
@@ -202,12 +202,12 @@ export default function App() {
                     <div className="wheel-hub"><b>iQOO</b><span>SPIN</span></div>
                   </div>
                 </div>
-                <div className="wheel-caption">EVENT REWARD WHEEL <span>•</span> PREVIEW MODE</div>
+                <div className="wheel-caption">LUCKY SPIN <span>•</span> EVENT REWARDS</div>
               </div>
               <div className="spin-copy">
                 <div className="live-pill"><i /> {spinning ? "SPIN IN PROGRESS" : "YOUR DROP AWAITS"}</div>
                 <h3>MAKE YOUR<br /><em>LUCK MOVE.</em></h3>
-                <p>Take your shot in the event arena. This preview demonstrates the spin interaction; the final reward pool and award rules are controlled by the event team.</p>
+                <p>Take your shot in the event arena. Final rewards and eligibility are determined by the official event team.</p>
                 <div className="reward-points">
                   <div><Gift size={17} /><span>Event-themed reward showcase</span></div>
                   <div><ShieldCheck size={17} /><span>Player details submitted securely</span></div>
@@ -216,7 +216,7 @@ export default function App() {
                 <button className="primary-button" onClick={spinWheel} disabled={spinning}>
                   <Sparkles size={17} /> {spinning ? "SPINNING..." : "SPIN THE WHEEL"} <ChevronRight size={18} />
                 </button>
-                <p className="small-note">Preview spin only. No in-game item is granted by this website.</p>
+                <p className="small-note">Illustrative spin only. This website does not grant in-game items.</p>
               </div>
             </div>
           </motion.section>
@@ -233,7 +233,7 @@ export default function App() {
               <div className="login-intro">
                 <div className="login-emblem"><LockKeyhole size={28} /></div>
                 <h3>ONE MORE<br /><em>STEP.</em></h3>
-                <p>Choose your preferred sign-in option, then enter your BGMI player details. Official social authentication will be connected through the event team’s approved sign-in process.</p>
+                <p>Choose an account option and enter your BGMI player details. Official account authentication is not connected on this page.</p>
                 <div className="privacy-note"><ShieldCheck size={16} /><span>Never enter your Google, Facebook or X password here.</span></div>
               </div>
               <div className="form-card">
@@ -258,7 +258,7 @@ export default function App() {
                   <button className="primary-button submit-button" type="submit" disabled={sending || !consent}>
                     {sending ? "SUBMITTING..." : "SUBMIT PLAYER DETAILS"} <ArrowRight size={18} />
                   </button>
-                  <p className="form-footnote">Only the player ID, in-game name and selected preview option are sent to the configured event email. This site does not store a player profile.</p>
+                  <p className="form-footnote">Only the player ID, in-game name and selected account option are sent to the configured event email. This site does not store a player profile.</p>
                 </form>
               </div>
             </div>
@@ -281,7 +281,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-brand">iQOO <span>ESPORTS</span></div>
         <div className="footer-security"><ShieldCheck size={14} /> SECURE SUBMISSION FLOW</div>
-        <p>Event experience preview. Final authentication, reward eligibility and item fulfillment are controlled by the official event team.</p>
+        <p>Official authentication, reward eligibility and item fulfillment are controlled by the BGMI event team.</p>
       </footer>
 
       <AnimatePresence>
@@ -290,10 +290,10 @@ export default function App() {
             <motion.div className="result-modal" initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={(e) => e.stopPropagation()}>
               <button className="modal-close" onClick={() => setResult(null)} aria-label="Close"><X size={18} /></button>
               <div className="result-glow"><Gift size={34} /></div>
-              <span className="kicker">SPIN PREVIEW COMPLETE</span>
+              <span className="kicker">SPIN COMPLETE</span>
               <h3>{result.name}</h3>
               <p>{result.type}</p>
-              <div className="preview-label">DEMO RESULT — NOT AN IN-GAME REWARD</div>
+              <div className="preview-label">SHOWCASE RESULT — NOT AN IN-GAME REWARD</div>
               <button className="primary-button" onClick={() => { setResult(null); setStep("login"); }}>CONTINUE TO PLAYER DETAILS <ArrowRight size={17} /></button>
             </motion.div>
           </motion.div>
@@ -301,7 +301,7 @@ export default function App() {
       </AnimatePresence>
 
       {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={16} /></button></div>}
-      <div className="help-chip"><CircleHelp size={13} /> EVENT PREVIEW</div>
+      <div className="help-chip"><CircleHelp size={13} /> EVENT DETAILS</div>
     </main>
       )}
     </>
