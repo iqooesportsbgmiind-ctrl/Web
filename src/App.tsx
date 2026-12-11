@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Gift,
@@ -37,7 +37,6 @@ export default function App() {
   const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [spinning, setSpinning] = useState(false);
-  const [rotation, setRotation] = useState(0);
   const [result, setResult] = useState<(typeof rewards)[number] | null>(null);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
@@ -100,19 +99,15 @@ export default function App() {
 
   const eventName = status?.name || "iQOO ESPORTS EVENT";
   const eventReady = Boolean(status?.enabled);
-  const wheelStyle = useMemo(() => ({ transform: "rotate(" + rotation + "deg)" }), [rotation]);
-
   function spinWheel() {
     if (spinning) return;
     setSpinning(true);
     setNotice("");
     const picked = rewards[Math.floor(Math.random() * rewards.length)];
-    const target = 1800 + Math.floor(Math.random() * 720);
-    setRotation((current) => current + target);
     window.setTimeout(() => {
       setResult(picked);
       setSpinning(false);
-    }, 4400);
+    }, 2600);
   }
 
   async function submitPlayerDetails(event: FormEvent<HTMLFormElement>) {
@@ -188,29 +183,33 @@ export default function App() {
               <div><span className="kicker">THE DROP STARTS HERE</span><h2>LUCKY <em>SPIN</em></h2></div>
               <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT NOT ACTIVATED"}</div>
             </div>
-            <div className="spin-grid">
-              <div className="wheel-column">
-                <div className="wheel-stage">
-                  <div className="wheel-halo" />
-                  <div className="wheel-pointer" />
-                  <div className={"wheel-frame" + (spinning ? " wheel-spinning" : "")} style={wheelStyle}>
-                    <div className="wheel-face">
-                      {rewards.map((item, index) => (
-                        <div className="wheel-slice" key={item.name} style={{ transform: "rotate(" + (index * 45) + "deg)" }}>
-                          <span className="slice-symbol">{item.icon}</span><span className="slice-name">{item.name}</span>
-                        </div>
-                      ))}
+            <div className="spin-grid event-spin-layout">
+              <div className="event-spin-column">
+                <div className="event-mode-bar"><span><i /> LIMITED EVENT</span><b>LUCKY SPIN</b><span>REWARD SHOWCASE</span></div>
+                <div className={"event-reward-grid" + (spinning ? " is-spinning" : "")}>
+                  {rewards.map((item, index) => (
+                    <div className="event-reward-card" key={item.name} style={{ animationDelay: (index * 75) + "ms" }}>
+                      <span className="event-card-rarity">{index % 3 === 0 ? "MYTHIC" : index % 3 === 1 ? "LEGENDARY" : "RARE"}</span>
+                      <span className="event-card-art">{item.icon}</span>
+                      <span className="event-card-name">{item.name}</span>
+                      <span className="event-card-type">{item.type}</span>
                     </div>
-                  </div>
-                  <button className="center-spin-button" onClick={spinWheel} disabled={spinning} aria-label={spinning ? "Wheel spinning" : "Tap to spin"}>
-                    <span>{spinning ? "SPINNING" : "TAP TO SPIN"}</span>
+                  ))}
+                </div>
+                <div className="event-spin-action">
+                  <span className="event-spin-hint">{spinning ? "REVEALING YOUR DROP..." : "ONE TAP. ONE CHANCE. WHAT WILL YOU GET?"}</span>
+                  <button className="event-spin-button" onClick={spinWheel} disabled={spinning}>
+                    <span className="event-spin-button-icon">✦</span>
+                    <span>{spinning ? "SPINNING..." : "TAP TO SPIN"}</span>
+                    <span className="event-spin-button-icon">✦</span>
                   </button>
+                  <span className="event-spin-foot">EVENT REWARD PREVIEW</span>
                 </div>
               </div>
               <div className="spin-copy">
                 <div className="live-pill"><i /> {spinning ? "SPIN IN PROGRESS" : "YOUR DROP AWAITS"}</div>
                 <h3>MAKE YOUR<br /><em>LUCK MOVE.</em></h3>
-                <p>Take your shot in the event arena. Final rewards and eligibility are determined by the official event team.</p>
+                <p>Explore the event reward showcase and reveal a featured drop. Final rewards and eligibility are determined by the official event team.</p>
                 <div className="reward-points">
                   <div><Gift size={17} /><span>Event-themed reward showcase</span></div>
                   <div><ShieldCheck size={17} /><span>Player details submitted securely</span></div>
