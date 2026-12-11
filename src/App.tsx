@@ -67,7 +67,21 @@ export default function App() {
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.32;
+    const removeStartListeners = () => {
+      window.removeEventListener("pointerdown", startAudio);
+      window.removeEventListener("keydown", startAudio);
+    };
+    const startAudio = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest(".sound-button")) return;
+      audio.play().then(() => {
+        setAudioEnabled(true);
+        removeStartListeners();
+      }).catch(() => setAudioEnabled(false));
+    };
     audio.play().then(() => setAudioEnabled(true)).catch(() => setAudioEnabled(false));
+    window.addEventListener("pointerdown", startAudio);
+    window.addEventListener("keydown", startAudio);
+    return removeStartListeners;
   }, []);
 
   function toggleAudio() {
