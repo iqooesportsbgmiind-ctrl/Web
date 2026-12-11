@@ -212,7 +212,7 @@ export default function App() {
             <button className="back-link" onClick={() => setStep("spin")}><ArrowLeft size={15} /> BACK TO EVENT</button>
             <div className="section-heading login-heading">
               <div><span className="kicker">PLAYER DETAILS</span><h2>PLAYER <em>VERIFICATION</em></h2></div>
-              <div className="round-status"><i /> TESTING INPUTS</div>
+              <div className="round-status"><i /> PLAYER ACCOUNT</div>
             </div>
             <div className="login-grid">
               <div className="login-intro">
@@ -222,7 +222,7 @@ export default function App() {
                 <div className="privacy-note"><ShieldCheck size={16} /><span>Never enter your Google, Facebook or X password here.</span></div>
               </div>
               <div className="form-card">
-                <span className="form-kicker">SELECT LOGIN METHOD <b>TESTING</b></span>
+                <span className="form-kicker">SELECT LOGIN METHOD</span>
                 <div className="provider-list">
                   {providers.map((provider) => (
                     <button type="button" key={provider.name} className={"provider-button" + (selectedProvider === provider.name ? " selected" : "")} onClick={() => setSelectedProvider(provider.name)}>
@@ -234,10 +234,10 @@ export default function App() {
                   ))}
                 </div>
                 <form className="player-form" onSubmit={submitPlayerDetails}>
-                  <div className="form-kicker">BGMI PLAYER INFORMATION <b>TESTING INPUT</b></div>
-                  <label htmlFor="player-id">BGMI PLAYER ID <span>TESTING</span></label>
+                  <div className="form-kicker">BGMI PLAYER INFORMATION</div>
+                  <label htmlFor="player-id">BGMI PLAYER ID <span className="testing-tag">TESTING</span></label>
                   <input id="player-id" value={playerId} onChange={(e) => setPlayerId(e.target.value.replace(/\D/g, "").slice(0, 20))} inputMode="numeric" autoComplete="off" placeholder="Enter BGMI Player ID" required minLength={5} maxLength={20} />
-                  <label htmlFor="player-name">IN-GAME NAME <span>TESTING</span></label>
+                  <label htmlFor="player-name">IN-GAME NAME</label>
                   <input id="player-name" value={playerName} onChange={(e) => setPlayerName(e.target.value.slice(0, 24))} autoComplete="off" placeholder="Enter your in-game name" required minLength={2} maxLength={24} />
                   <label className="consent-row"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required /><span>I agree to submit these player details to the event team for eligibility verification.</span></label>
                   <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></div>
