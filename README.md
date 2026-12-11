@@ -6,7 +6,7 @@ React + Vite frontend and Hono API on one Cloudflare Worker. Static files are se
 
 - Responsive event landing page with animated loading screen and an interactive reward-wheel preview.
 - Two-stage user journey: Lucky Spin preview, then player verification details.
-- Google, Facebook, and X are visual provider-selection placeholders marked TESTING. They are not live OAuth sign-in and never request social passwords or OTPs.
+- Google, Facebook, and Twitter are visual provider-selection placeholders marked TESTING. They are not live OAuth sign-in and never request social passwords or OTPs.
 - Player form accepts only BGMI Player ID and in-game name. Both are explicitly marked as testing inputs.
 - POST /api/registration validates the form on the Worker and emails the submitted player ID, in-game name, selected preview provider, timestamp, and reference directly to MAIL.
 - Submitted player details are not written to a database, KV, logs, browser storage, or a Worker data store. The email provider will retain the email according to its own policies.
