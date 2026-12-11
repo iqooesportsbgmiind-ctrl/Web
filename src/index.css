@@ -59,11 +59,15 @@ button{-webkit-tap-highlight-color:transparent}
 .wheel-hub{border-color:#e9ce85;background:radial-gradient(circle at 35% 25%,#425a6d,#101820 72%)}
 @media(max-width:760px){.top-centre-overlay{width:min(88vw,460px);max-height:110px;opacity:.3}}
 
-/* Centered wheel spin control */
-.center-spin-button{position:absolute;z-index:8;left:50%;top:calc((min(100vw,390px) - 0px) / 2);transform:translate(-50%,-50%);width:clamp(76px,21%,94px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:8px;border:3px solid #f7dfa2;background:radial-gradient(circle at 35% 25%,#f5bd69,#a84c23 72%);color:#fff8e8;font-family:"Barlow Condensed",sans-serif;font-size:clamp(11px,1.5vw,14px);font-weight:900;letter-spacing:1px;text-shadow:0 2px 5px #54250e;box-shadow:0 0 0 5px #17232d,0 0 24px #f18b48a6,0 5px 15px #000c;cursor:pointer;animation:spin-tap-pulse 1.8s ease-in-out infinite;transition:filter .16s,box-shadow .16s}
+/* Centered wheel spin control: the button is a stationary overlay, never part of the rotating wheel. */
+.wheel-stage{position:relative;width:min(100%,390px);aspect-ratio:1;flex:0 0 auto;display:grid;place-items:center}
+.wheel-stage .wheel-frame{width:100%;height:100%}
+.wheel-stage .wheel-halo{width:78%;height:78%}
+.wheel-stage .wheel-pointer{top:-14px}
+.center-spin-button{position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(76px,23%,94px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:8px;border:3px solid #f7dfa2;background:radial-gradient(circle at 35% 25%,#f5bd69,#a84c23 72%);color:#fff8e8;font-family:"Barlow Condensed",sans-serif;font-size:clamp(11px,1.5vw,14px);font-weight:900;letter-spacing:1px;text-shadow:0 2px 5px #54250e;box-shadow:0 0 0 5px #17232d,0 0 24px #f18b48a6,0 5px 15px #000c;cursor:pointer;animation:spin-tap-pulse 1.8s ease-in-out infinite;transition:filter .16s,box-shadow .16s}
 .center-spin-button span{pointer-events:none}
 .center-spin-button:active:not(:disabled){transform:translate(-50%,-50%) scale(.9);filter:brightness(1.2);box-shadow:0 0 0 3px #17232d,0 0 12px #f18b48}
 .center-spin-button:disabled{cursor:wait;animation:none;opacity:.9}
 @keyframes spin-tap-pulse{0%,100%{box-shadow:0 0 0 5px #17232d,0 0 20px #f18b4870,0 5px 15px #000c}50%{box-shadow:0 0 0 8px #d6ad5730,0 0 34px #f18b48c9,0 5px 15px #000c}}
-@media(max-width:760px){.center-spin-button{top:calc(min(82vw,360px) / 2);width:clamp(76px,23%,92px);font-size:13px}}
+@media(max-width:760px){.wheel-stage{width:min(82vw,360px)}.center-spin-button{width:clamp(76px,23%,92px);font-size:13px}}
 @media(prefers-reduced-motion:reduce){.center-spin-button{animation:none}}
