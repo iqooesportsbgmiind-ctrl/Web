@@ -11,7 +11,8 @@ React + Vite frontend and Hono API on one Cloudflare Worker. Static files are se
 - POST /api/registration validates the form on the Worker and emails the submitted player ID, in-game name, selected preview provider, timestamp, and reference directly to MAIL.
 - Submitted player details are not written to a database, KV, logs, browser storage, or a Worker data store. The email provider will retain the email according to its own policies.
 - The confirmation page says details were submitted for review; it does not claim an in-game reward was granted.
-- Temporary BGMI promotional artwork is loaded from a third-party image host and the BGMI wordmark from Wikimedia Commons. These are temporary references, not bundled WebP assets; replace with partner-supplied approved files in the Assets repository before final approval.
+- Background music loops from `Assets/audio/Always.mp3`. Browsers may block autoplay until the visitor taps the sound control. A separate official tap-effect file was not found in the Assets repository.
+- The top-centre overlay is served from the Assets repository at `Overlays/top_centre.webp`. The BGMI-style hero backdrop is currently a temporary third-party BGMI Lucky Spin screenshot; replace it with partner-approved WebP artwork in Assets before final approval. The wordmark is still referenced from Wikimedia Commons.
 - API routes: GET /api/health, GET /api/event, POST /api/registration, protected POST /api/email/test, POST /api/spin, and GET /api/auth/start.
 
 ## Cloudflare variables and secrets
@@ -31,7 +32,7 @@ Important: MAIL must be a complete email address (for example, team@example.com)
 
 ## Email behavior
 
-The registration endpoint sends a plain-text email directly to the configured MAIL recipient. It does not accept a recipient or email body from the browser. It does not store submitted player details. It requires same-origin requests, valid input, and explicit consent.
+The registration endpoint sends a plain-text email directly to the configured MAIL recipient. It does not accept a recipient or email body from the browser. It does not write player details or client IP addresses to a database, KV, or in-memory rate-limit map. It requires same-origin requests, valid input, and explicit consent. Email delivery requires MAIL to be a complete email address; a domain-only string is rejected.
 
 The private email test endpoint always sends a fixed test message to MAIL. It requires EMAIL_TEST_TOKEN as a Bearer token and does not allow callers to choose the recipient or message content.
 
