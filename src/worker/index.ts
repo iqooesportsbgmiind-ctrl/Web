@@ -33,7 +33,7 @@ app.use("*", secureHeaders({
 
 app.get("/api/health", (c) => c.json({
   ok: true,
-  service: "iqoo-bgmi-event",
+  service: "iqoobgmievent",
   timestamp: new Date().toISOString()
 }));
 
@@ -42,7 +42,7 @@ app.get("/api/event", (c) => {
     c.env.MAIL &&
     c.env.GMAIL_USER &&
     c.env.GMAIL_APP_PASSWORD &&
-    /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(c.env.MAIL)
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.env.MAIL)
   );
   return c.json({
     name: c.env.EVENT_NAME || "iQOO ESPORTS EVENT",
@@ -74,7 +74,7 @@ app.post("/api/email/test", async (c) => {
       username: c.env.GMAIL_USER,
       appPassword: c.env.GMAIL_APP_PASSWORD,
       recipient: c.env.MAIL,
-      subject: "iQOO BGMI Event — Email Integration Test",
+      subject: "iQOO BGMI Event - Email Integration Test",
       text: [
         "This is an automated test message from the iQOO Esports event website.",
         "",
@@ -83,7 +83,7 @@ app.post("/api/email/test", async (c) => {
         "This message does not represent a player login, selection, reward, or event registration.",
         "",
         "iQOO Esports Event technical test"
-      ].join("\\n")
+      ].join("\n")
     });
     return c.json({ ok: true, message: "Test email accepted by Gmail SMTP and sent to the configured recipient." });
   } catch (error) {
