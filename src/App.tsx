@@ -8,7 +8,7 @@ type EventStatus = {
   integrations: { authentication: string; rewards: string; emailDelivery: string };
 };
 
-const rewards = ["MYSTERY REWARD", "EVENT DROP", "SPECIAL ITEM", "BONUS REWARD", "RARE DROP", "EXCLUSIVE ITEM", "LUCKY REWARD", "GRAND REWARD"];
+const rewards = ["SLOT 01", "SLOT 02", "SLOT 03", "SLOT 04", "SLOT 05", "SLOT 06", "SLOT 07", "SLOT 08"];
 
 export default function App() {
   const [status, setStatus] = useState<EventStatus | null>(null);
@@ -108,7 +108,7 @@ export default function App() {
                 <span className="sector-label">{label}</span>
               </div>)}
               <div className="wheel-center"><span>iQOO</span><b>SPIN</b></div>
-            </motion.div>
+            </div>
             <div className="wheel-base">OFFICIAL EVENT REWARDS</div>
           </div>
 
