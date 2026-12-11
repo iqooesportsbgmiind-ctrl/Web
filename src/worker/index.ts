@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 
 interface Env {
@@ -25,13 +24,6 @@ app.use("*", secureHeaders({
     formAction: ["'self'"]
   },
   strictTransportSecurity: "max-age=31536000; includeSubDomains; preload"
-}));
-
-app.use("/api/*", cors({
-  origin: (origin) => origin || "",
-  allowMethods: ["GET", "POST", "OPTIONS"],
-  allowHeaders: ["Content-Type"],
-  maxAge: 600
 }));
 
 app.get("/api/health", (c) => c.json({
