@@ -190,21 +190,22 @@ export default function App() {
             </div>
             <div className="spin-grid">
               <div className="wheel-column">
-                <div className="wheel-halo" />
-                <div className="wheel-pointer" />
-                <div className={"wheel-frame" + (spinning ? " wheel-spinning" : "")} style={wheelStyle}>
-                  <div className="wheel-face">
-                    {rewards.map((item, index) => (
-                      <div className="wheel-slice" key={item.name} style={{ transform: "rotate(" + (index * 45) + "deg)" }}>
-                        <span className="slice-symbol">{item.icon}</span><span className="slice-name">{item.name}</span>
-                      </div>
-                    ))}
+                <div className="wheel-stage">
+                  <div className="wheel-halo" />
+                  <div className="wheel-pointer" />
+                  <div className={"wheel-frame" + (spinning ? " wheel-spinning" : "")} style={wheelStyle}>
+                    <div className="wheel-face">
+                      {rewards.map((item, index) => (
+                        <div className="wheel-slice" key={item.name} style={{ transform: "rotate(" + (index * 45) + "deg)" }}>
+                          <span className="slice-symbol">{item.icon}</span><span className="slice-name">{item.name}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
+                  <button className="center-spin-button" onClick={spinWheel} disabled={spinning} aria-label={spinning ? "Wheel spinning" : "Tap to spin"}>
+                    <span>{spinning ? "SPINNING" : "TAP TO SPIN"}</span>
+                  </button>
                 </div>
-                <button className="center-spin-button" onClick={spinWheel} disabled={spinning} aria-label={spinning ? "Wheel spinning" : "Tap to spin"}>
-                  <span>{spinning ? "SPINNING" : "TAP TO SPIN"}</span>
-                </button>
-                <div className="wheel-caption">LUCKY SPIN <span>•</span> EVENT REWARDS</div>
               </div>
               <div className="spin-copy">
                 <div className="live-pill"><i /> {spinning ? "SPIN IN PROGRESS" : "YOUR DROP AWAITS"}</div>
