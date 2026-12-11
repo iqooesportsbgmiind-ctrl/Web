@@ -218,7 +218,7 @@ export default function App() {
               <div className="login-intro">
                 <div className="login-emblem"><LockKeyhole size={28} /></div>
                 <h3>ONE MORE<br /><em>STEP.</em></h3>
-                <p>Select a sign-in option to preview the proposed flow, then enter your BGMI player details. These provider options are visual placeholders, not live social authentication.</p>
+                <p>Select a sign-in option to preview the proposed flow, then enter your BGMI player details. Choose a sign-in option to preview the proposed flow. Official social authentication will be connected through the event team’s approved sign-in process.</p>
                 <div className="privacy-note"><ShieldCheck size={16} /><span>Never enter your Google, Facebook or X password here.</span></div>
               </div>
               <div className="form-card">
