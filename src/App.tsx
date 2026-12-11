@@ -11,7 +11,7 @@ type EventStatus = {
   integrations?: { authentication?: string; rewards?: string; emailDelivery?: string };
 };
 
-type Provider = "Google" | "Facebook" | "X";
+type Provider = "Google" | "Facebook" | "Twitter";
 
 const rewards = [
   { name: "MYTHIC OUTFIT", type: "LEGENDARY DROP", icon: "✦" },
@@ -27,13 +27,13 @@ const rewards = [
 const providers: { name: Provider; label: string; mark: string }[] = [
   { name: "Google", label: "CONTINUE WITH GOOGLE", mark: "G" },
   { name: "Facebook", label: "CONTINUE WITH FACEBOOK", mark: "f" },
-  { name: "X", label: "CONTINUE WITH X", mark: "𝕏" }
+  { name: "Twitter", label: "CONTINUE WITH TWITTER", mark: "𝕏" }
 ];
 
 export default function App() {
   const [status, setStatus] = useState<EventStatus | null>(null);
   const [loading, setLoading] = useState(true);
-  const [sound, setSound] = useState(false);
+  
   const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [spinning, setSpinning] = useState(false);
@@ -117,8 +117,8 @@ export default function App() {
         </a>
         <div className="top-actions">
           <span className="arena-status"><i /> EVENT ARENA</span>
-          <button className="sound-button" onClick={() => setSound((v) => !v)} aria-label={sound ? "Mute" : "Sound"} title="Sound preference">
-            {sound ? <Volume2 size={17} /> : <VolumeX size={17} />}
+          <button className="sound-button" onClick={() => setNotice("Approved BGMI background and tap audio files are not connected yet.")} aria-label="Audio assets status" title="Audio assets status">
+            <VolumeX size={17} />
           </button>
         </div>
       </header>
