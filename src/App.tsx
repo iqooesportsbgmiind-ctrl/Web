@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, CircleHelp, Gift,
+  ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Gift,
   LockKeyhole, ShieldCheck, Sparkles, Volume2, VolumeX, X, Zap
 } from "lucide-react";
 
@@ -199,9 +199,11 @@ export default function App() {
                         <span className="slice-symbol">{item.icon}</span><span className="slice-name">{item.name}</span>
                       </div>
                     ))}
-                    <div className="wheel-hub"><b>iQOO</b><span>SPIN</span></div>
                   </div>
                 </div>
+                <button className="center-spin-button" onClick={spinWheel} disabled={spinning} aria-label={spinning ? "Wheel spinning" : "Tap to spin"}>
+                  <span>{spinning ? "SPINNING" : "TAP TO SPIN"}</span>
+                </button>
                 <div className="wheel-caption">LUCKY SPIN <span>•</span> EVENT REWARDS</div>
               </div>
               <div className="spin-copy">
@@ -213,10 +215,6 @@ export default function App() {
                   <div><ShieldCheck size={17} /><span>Player details submitted securely</span></div>
                   <div><LockKeyhole size={17} /><span>No social account password requested</span></div>
                 </div>
-                <button className="primary-button" onClick={spinWheel} disabled={spinning}>
-                  <Sparkles size={17} /> {spinning ? "SPINNING..." : "SPIN THE WHEEL"} <ChevronRight size={18} />
-                </button>
-                <p className="small-note">Illustrative spin only. This website does not grant in-game items.</p>
               </div>
             </div>
           </motion.section>
@@ -301,7 +299,6 @@ export default function App() {
       </AnimatePresence>
 
       {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={16} /></button></div>}
-      <div className="help-chip"><CircleHelp size={13} /> EVENT DETAILS</div>
     </main>
       )}
     </>
