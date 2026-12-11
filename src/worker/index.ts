@@ -16,7 +16,7 @@ interface Env {
 const app = new Hono<{ Bindings: Env }>();
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const uidPattern = /^\d{5,20}$/;
+const uidPattern = /^[A-Za-z0-9_-]{5,32}$/;
 const allowedProviders = new Set(["Google", "Facebook", "Twitter"]);
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
