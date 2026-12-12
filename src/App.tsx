@@ -124,7 +124,7 @@ export default function App() {
       setFloatingCard(null);
       setModalVisible(true);
       modalTimerRef.current = null;
-    }, 360);
+    }, 300);
   }
 
   function closeRewardModal() {
@@ -332,7 +332,7 @@ export default function App() {
               );
             })()}
             {modalVisible && (
-              <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 5, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: .99 }} transition={{ duration: .18 }} onClick={(event) => event.stopPropagation()}>
+              <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 5, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: .99 }} transition={{ duration: .08 }} onClick={(event) => event.stopPropagation()}>
                 <header className="reward-modal-header">
                   <h2 id="reward-confirm-title">Reward Confirmation</h2>
                   <svg className="reward-modal-parachutes" viewBox="0 0 100 42" aria-hidden="true"><path d="M4 22C8 2 31 1 39 22M7 22L20 34M36 22L23 34M20 34L20 40M52 26C56 13 72 13 78 26M54 26L65 35M76 26L66 35M65 35V40" /><path d="M4 22h35M52 26h27" /></svg>
