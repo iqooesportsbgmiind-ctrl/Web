@@ -13,17 +13,6 @@ type EventStatus = {
 
 type Provider = "Google" | "Facebook" | "Twitter";
 
-const rewards = [
-  { name: "MYTHIC OUTFIT", type: "LEGENDARY DROP", icon: "✦" },
-  { name: "SUPPLY CRATE", type: "EVENT REWARD", icon: "▣" },
-  { name: "ELITE PASS", type: "SPECIAL DROP", icon: "◈" },
-  { name: "BONUS CRATE", type: "EVENT REWARD", icon: "✧" },
-  { name: "RARE FINISH", type: "LEGENDARY DROP", icon: "◆" },
-  { name: "SUPPLY BOX", type: "EVENT REWARD", icon: "▣" },
-  { name: "MYSTERY ITEM", type: "SPECIAL DROP", icon: "✦" },
-  { name: "BONUS DROP", type: "EVENT REWARD", icon: "◈" }
-];
-
 const providers: { name: Provider; label: string; mark: string }[] = [
   { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
   { name: "Facebook", label: "FACEBOOK ACCOUNT", mark: "f" },
@@ -36,8 +25,8 @@ export default function App() {
   
   const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
-  const [spinning, setSpinning] = useState(false);
-  const [result, setResult] = useState<(typeof rewards)[number] | null>(null);
+  const [collectedCards, setCollectedCards] = useState<number[]>([]);
+  const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
   const [consent, setConsent] = useState(false);
@@ -46,6 +35,7 @@ export default function App() {
   const [notice, setNotice] = useState("");
   const [reference, setReference] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tapAudioRef = useRef<HTMLAudioElement | null>(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
 
   useEffect(() => {
@@ -83,6 +73,44 @@ export default function App() {
     return removeStartListeners;
   }, []);
 
+  useEffect(() => {
+    const playTap = () => {
+      const tapAudio = tapAudioRef.current;
+      if (!tapAudio) return;
+      tapAudio.currentTime = 0;
+      void tapAudio.play().catch(() => undefined);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element && event.target.closest("button, a, input, select, textarea, [role='button']")) playTap();
+    };
+    document.addEventListener("pointerdown", playTap, true);
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", playTap, true);
+      document.removeEventListener("keydown", onKeyDown, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setSecondsLeft((current) => Math.max(0, current - 1)), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const timerHours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+  const timerMinutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+  const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
+  const eventCards = [
+    { id: 1, image: "", qty: "1", fallback: "bg-gold", label: "CARD 1 PNG" },
+    { id: 2, image: "", qty: "", fallback: "bg-crimson", label: "CARD 2 PNG" },
+    { id: 3, image: "", qty: "", fallback: "bg-dark-red", label: "CARD 3 PNG" },
+    { id: 4, image: "", qty: "1", fallback: "bg-gold", label: "CARD 4 PNG" },
+    { id: 5, image: "", qty: "", fallback: "bg-crimson", label: "CARD 5 PNG" },
+    { id: 6, image: "", qty: "10", fallback: "bg-dark-red", label: "CARD 6 PNG" }
+  ];
+  function handleCollect(cardId: number) {
+    setCollectedCards((current) => current.includes(cardId) ? current : [...current, cardId]);
+  }
+
   function toggleAudio() {
     const audio = audioRef.current;
     if (!audio) return;
@@ -98,18 +126,6 @@ export default function App() {
   }
 
   const eventName = status?.name || "iQOO ESPORTS EVENT";
-  const eventReady = Boolean(status?.enabled);
-  function spinWheel() {
-    if (spinning) return;
-    setSpinning(true);
-    setNotice("");
-    const picked = rewards[Math.floor(Math.random() * rewards.length)];
-    window.setTimeout(() => {
-      setResult(picked);
-      setSpinning(false);
-    }, 2600);
-  }
-
   async function submitPlayerDetails(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
@@ -141,6 +157,7 @@ export default function App() {
   return (
     <>
       <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
+      <audio ref={tapAudioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Tap%20Sound.mp3" preload="auto" />
       {loading ? <LoadingScreen /> : (
     <main className="app-shell">
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
@@ -178,44 +195,34 @@ export default function App() {
 
       <AnimatePresence mode="wait">
         {step === "spin" && (
-          <motion.section key="spin" className="main-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-            <div className="section-heading">
-              <div><span className="kicker">THE DROP STARTS HERE</span><h2>LUCKY <em>SPIN</em></h2></div>
-              <div className="round-status"><i /> {eventReady ? "EVENT ACTIVE" : "EVENT PREVIEW"}</div>
-            </div>
-            <div className="spin-grid event-spin-layout">
-              <div className="event-spin-column">
-                <div className="event-mode-bar"><span><i /> LIMITED EVENT</span><b>LUCKY SPIN</b><span>REWARD SHOWCASE</span></div>
-                <div className={"event-reward-grid" + (spinning ? " is-spinning" : "")}>
-                  {rewards.map((item, index) => (
-                    <div className="event-reward-card" key={item.name} style={{ animationDelay: (index * 75) + "ms" }}>
-                      <span className="event-card-rarity">{index % 3 === 0 ? "MYTHIC" : index % 3 === 1 ? "LEGENDARY" : "RARE"}</span>
-                      <span className="event-card-art">{item.icon}</span>
-                      <span className="event-card-name">{item.name}</span>
-                      <span className="event-card-type">{item.type}</span>
+          <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+            <div className="event-panel">
+              <header className="top-timer-bar">
+                <div className="bar-left">
+                  <span className="bar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1c1100" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 5 16 12 9 19" /></svg></span>
+                  <span className="bar-title">Rewards will be available until</span>
+                </div>
+                <div className="bar-right">
+                  <svg className="alarm-icon" viewBox="0 0 24 24" fill="none" stroke="#1c1100" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.2V13l2.4 1.6" /><path d="M5.2 4.2L2.8 6.6" /><path d="M18.8 4.2l2.4 2.4" /><path d="M7.5 19.6L6 21.5" /><path d="M16.5 19.6L18 21.5" /></svg>
+                  <span className="timer-text">{timerHours} : {timerMinutes} : {timerSeconds}</span>
+                </div>
+              </header>
+              <main className="event-content">
+                <div className="event-ribbon"><h2>LIMITED TIME EVENT HURRY UP!</h2></div>
+                <div className="cards-grid">
+                  {eventCards.map((card) => (
+                    <div className="bgmi-card" data-id={card.id} key={card.id}>
+                      <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
+                        {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : <div className="slot-placeholder">{card.label}</div>}
+                        {card.qty && <span className="card-qty">{card.qty}</span>}
+                      </div>
+                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={() => handleCollect(card.id)} disabled={collectedCards.includes(card.id)}>
+                        {collectedCards.includes(card.id) ? "Collected" : "Collect"}
+                      </button>
                     </div>
                   ))}
                 </div>
-                <div className="event-spin-action">
-                  <span className="event-spin-hint">{spinning ? "REVEALING YOUR DROP..." : "ONE TAP. ONE CHANCE. WHAT WILL YOU GET?"}</span>
-                  <button className="event-spin-button" onClick={spinWheel} disabled={spinning}>
-                    <span className="event-spin-button-icon">✦</span>
-                    <span>{spinning ? "SPINNING..." : "TAP TO SPIN"}</span>
-                    <span className="event-spin-button-icon">✦</span>
-                  </button>
-                  <span className="event-spin-foot">EVENT REWARD PREVIEW</span>
-                </div>
-              </div>
-              <div className="spin-copy">
-                <div className="live-pill"><i /> {spinning ? "SPIN IN PROGRESS" : "YOUR DROP AWAITS"}</div>
-                <h3>MAKE YOUR<br /><em>LUCK MOVE.</em></h3>
-                <p>Explore featured drops and reveal a showcase pick. The event team confirms eligibility and any in-game reward updates.</p>
-                <div className="reward-points">
-                  <div><Gift size={17} /><span>Event-themed reward showcase</span></div>
-                  <div><ShieldCheck size={17} /><span>Player details sent for event-team review</span></div>
-                  <div><LockKeyhole size={17} /><span>No social account password requested</span></div>
-                </div>
-              </div>
+              </main>
             </div>
           </motion.section>
         )}
@@ -271,7 +278,7 @@ export default function App() {
             <p>Your details have reached the event inbox and are now awaiting event-team review. Watch for an update using your submission reference.</p>
             <div className="pending-reference">SUBMISSION REF <b>{reference || "RECEIVED"}</b></div>
             <div className="pending-disclaimer"><ShieldCheck size={16} /> REWARD STATUS • AWAITING EVENT-TEAM CONFIRMATION</div>
-            <button className="secondary-button" onClick={() => { setStep("spin"); setResult(null); }}>RETURN TO EVENT <ArrowRight size={16} /></button>
+            <button className="secondary-button" onClick={() => { setStep("spin"); }}>RETURN TO EVENT <ArrowRight size={16} /></button>
           </motion.section>
         )}
       </AnimatePresence>
@@ -282,21 +289,7 @@ export default function App() {
         <p>Independent BGMI-inspired event showcase. BGMI and related marks belong to their respective owners. Reward updates are confirmed by the event team.</p>
       </footer>
 
-      <AnimatePresence>
-        {result && step === "spin" && (
-          <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setResult(null)}>
-            <motion.div className="result-modal" initial={{ opacity: 0, y: 20, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={(e) => e.stopPropagation()}>
-              <button className="modal-close" onClick={() => setResult(null)} aria-label="Close"><X size={18} /></button>
-              <div className="result-glow"><Gift size={34} /></div>
-              <span className="kicker">SPIN COMPLETE</span>
-              <h3>{result.name}</h3>
-              <p>{result.type}</p>
-              <div className="preview-label">SHOWCASE PICK • EVENT PREVIEW</div>
-              <button className="primary-button" onClick={() => { setResult(null); setStep("login"); }}>CONTINUE TO PLAYER DETAILS <ArrowRight size={17} /></button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
 
       {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={16} /></button></div>}
     </main>
