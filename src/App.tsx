@@ -124,7 +124,7 @@ export default function App() {
       setFloatingCard(null);
       setModalVisible(true);
       modalTimerRef.current = null;
-    }, 300);
+    }, 220);
   }
 
   function closeRewardModal() {
@@ -323,8 +323,8 @@ export default function App() {
               return (
                 <motion.div className={"floating-reward-card " + (card?.fallback || "bg-crimson")}
                   initial={{ left: floatingCard.left, top: floatingCard.top, width: floatingCard.width, height: floatingCard.height }}
-                  animate={{ left: "calc(50% - 27px)", top: "25vh", width: 54, height: 62 }}
-                  transition={{ duration: .34, ease: [0.18, 0.72, 0.28, 1] }}
+                  animate={{ left: "calc(50% - 36.5px)", top: "33.3vh", width: 73, height: 79 }}
+                  transition={{ duration: .22, ease: [0.2, 0.8, 0.3, 1] }}
                   onClick={(event) => event.stopPropagation()}>
                   {card?.image ? <img src={card.image} alt="" /> : null}
                   {card?.qty && <b>{card.qty}</b>}
