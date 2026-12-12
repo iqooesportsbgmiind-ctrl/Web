@@ -115,4 +115,4 @@ button{-webkit-tap-highlight-color:transparent}
 .reward-modal-collect:active{transform:translateY(1px);filter:brightness(.93)}
 @media(max-width:760px){.event-cards-shell{margin:22px auto}.event-panel{width:min(100%,387px)}.event-content{padding:40px 7.25% 92px}.event-banner{height:83px}.top-timer-bar{width:calc(100% - 36px)}.cards-grid{gap:14px 8px}}
 @media(max-width:390px){.event-panel{width:100%}.event-content{padding:36px 6.5% 70px}.event-ribbon h2{font-size:15px}.bar-title,.timer-text{font-size:14px}.collect-btn{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.bgmi-card:after,.reward-confirm-modal:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.card-image-box:after,.reward-confirm-modal:before{animation:none}}
