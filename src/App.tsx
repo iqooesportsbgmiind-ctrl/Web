@@ -191,7 +191,7 @@ export default function App() {
       <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
       <audio ref={tapAudioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Tap%20Sound.mp3" preload="auto" />
       {loading ? <LoadingScreen /> : (
-    <main className="app-shell">
+    <main className={"app-shell" + (step === "spin" ? " event-only-shell" : "")}>
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <header className="topbar">
         <a className="brand" href="/" aria-label="iQOO Esports home">
