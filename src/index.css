@@ -204,3 +204,305 @@ button{-webkit-tap-highlight-color:transparent}
 @media(max-width:390px){
   .event-panel{min-height:100svh}
 }
+
+
+/* Pixel-match refinement from the supplied 60fps reference: card frames, collect plates and reward confirmation. */
+.bgmi-card{
+  border-width:1.25px;
+  border-style:solid;
+  border-radius:0;
+  isolation:isolate;
+  box-shadow:0 0 0 1px #0009,0 2px 5px #0008,inset 0 0 0 1px #ffffff18;
+}
+.bgmi-card:nth-child(3n + 2),.bgmi-card:nth-child(3n + 3){
+  border-color:#b51b2a;
+  box-shadow:0 0 0 1px #43050b,0 2px 5px #0009,inset 0 0 0 1px #ff777722;
+}
+.bgmi-card:nth-child(1),.bgmi-card:nth-child(4){
+  border-color:#e7b927;
+  box-shadow:0 0 0 1px #63440a,0 2px 5px #0009,inset 0 0 0 1px #fff2a533;
+}
+.card-image-box{
+  aspect-ratio:1.075/1;
+  background-color:#4b0007;
+}
+.bg-gold{
+  background:
+    linear-gradient(118deg,transparent 0 17%,#fff3 17.5% 31%,transparent 31.5% 57%,#fff2 57.5% 72%,transparent 72.5%),
+    linear-gradient(145deg,#ffdc36 0%,#b87905 52%,#f5c52b 100%);
+}
+.bg-crimson{
+  background:linear-gradient(145deg,#7d0007 0%,#b00008 48%,#5b0005 100%);
+}
+.bg-dark-red{
+  background:linear-gradient(145deg,#160000 0%,#6f0005 50%,#a40008 100%);
+}
+.card-image-box:after{
+  width:43%;
+  background:linear-gradient(90deg,transparent 0%,#ffffff10 24%,#ffffff75 47%,#ffffffc9 52%,#ffffff24 72%,transparent 100%);
+  animation:referenceCardSheen 2.55s cubic-bezier(.35,0,.25,1) infinite;
+}
+.collect-btn{
+  height:27px;
+  min-height:27px;
+  flex-basis:27px;
+  border-top:1px solid #ffe56a;
+  border-bottom:1px solid #a96c00;
+  background-color:#ffd32a;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 6px,#a36b0027 6px 7px),
+    repeating-linear-gradient(0deg,transparent 0 6px,#a36b0027 6px 7px),
+    linear-gradient(180deg,#ffe36a 0%,#ffd32a 34%,#ffc000 100%);
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #9b6100;
+  text-shadow:0 1px 0 #fff4;
+  transition:filter .09s linear,transform .09s linear,box-shadow .09s linear;
+}
+.collect-btn:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,#ffffff56 0%,#ffffff16 16%,transparent 48%),
+    linear-gradient(90deg,#fff2 0%,transparent 9%,transparent 91%,#9d65002b 100%);
+}
+.collect-btn:active:not(:disabled){
+  transform:translateY(1px) scale(.985);
+  filter:brightness(.9) saturate(1.08);
+  box-shadow:inset 0 2px 5px #6c450080;
+}
+.collect-btn:focus-visible,.reward-modal-collect:focus-visible{
+  outline:1px solid #fff2a6;
+  outline-offset:1px;
+}
+.floating-reward-card{
+  position:fixed;
+  z-index:3;
+  display:block;
+  overflow:hidden;
+  pointer-events:none;
+  border:1.25px solid #b51b2a;
+  background:#790006;
+  box-shadow:0 5px 18px #0009,0 0 0 1px #080808;
+}
+.floating-reward-card.bg-gold{border-color:#e7b927}
+.floating-reward-card img{display:block;width:100%;height:100%;object-fit:cover}
+.floating-reward-card b{position:absolute;right:3px;bottom:2px;color:#fff;font:800 14px "Barlow Condensed",sans-serif;text-shadow:0 1px 3px #000}
+.reward-modal-backdrop{
+  padding:28px 18px 18px;
+  background:rgba(0,0,0,.48);
+  backdrop-filter:none;
+}
+.reward-confirm-modal{
+  width:min(364px,calc(100vw - 38px));
+  height:180px;
+  min-height:180px;
+  flex:0 0 180px;
+  padding:0;
+  background:#252525;
+  border:0;
+  box-shadow:0 5px 20px #0009;
+  overflow:hidden;
+  isolation:isolate;
+}
+.reward-confirm-modal:before{
+  content:"";
+  position:absolute;
+  z-index:6;
+  inset:0;
+  border-left:2px solid #e52c4a;
+  border-right:2px solid #20d8d5;
+  pointer-events:none;
+  animation:modalEdgePulse .34s steps(2,end) infinite;
+}
+.reward-confirm-modal:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:0;
+  bottom:0;
+  width:49%;
+  height:31%;
+  opacity:.2;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 6px,#aeb5bb16 6px 7px),
+    repeating-linear-gradient(90deg,transparent 0 6px,#aeb5bb16 6px 7px),
+    linear-gradient(135deg,transparent 12%,#858d941c 55%,#aeb5bb08 100%);
+  mask-image:linear-gradient(135deg,transparent 0%,#000 58%);
+  pointer-events:none;
+}
+.reward-modal-header{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:31px;
+  min-height:31px;
+  flex:0 0 31px;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#414141;
+  border:0;
+  border-bottom:2px solid #202020;
+  box-shadow:inset 0 1px 0 #ffffff0a;
+}
+.reward-modal-header:after{
+  content:"";
+  position:absolute;
+  left:2%;
+  right:2%;
+  bottom:1px;
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,#111 12%,#080808 50%,#111 88%,transparent 100%);
+}
+.reward-modal-header h2{
+  margin:0;
+  color:#f4f4f4;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1;
+  text-shadow:0 1px 1px #0005;
+}
+.reward-modal-parachutes{
+  position:absolute;
+  right:35px;
+  top:2px;
+  width:67px;
+  height:28px;
+  fill:none;
+  stroke:#151515;
+  stroke-width:4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.32;
+}
+.reward-modal-header button{
+  position:absolute;
+  z-index:3;
+  top:0;
+  right:5px;
+  width:30px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#fff;
+  cursor:pointer;
+}
+.reward-modal-header button svg{width:20px;height:20px;stroke-width:2.3}
+.reward-confirm-modal>p{
+  position:relative;
+  z-index:2;
+  margin:15px 0 10px;
+  color:#aaa;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.05;
+  text-align:center;
+}
+.reward-modal-preview{
+  position:relative;
+  z-index:2;
+  width:74px;
+  height:62px;
+  flex:0 0 62px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid #d91f31;
+  background:#790006;
+  box-shadow:0 0 0 1px #080808;
+}
+.reward-modal-preview.bg-gold{border-color:#e7b927}
+.reward-modal-preview img{display:block;width:100%;height:100%;object-fit:cover}
+.reward-modal-preview:after{
+  content:"";
+  position:absolute;
+  inset:-10% auto -10% -45%;
+  width:48%;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,#ffffff22 35%,#ffffff75 50%,transparent 75%);
+  animation:referenceCardSheen 2.55s cubic-bezier(.35,0,.25,1) infinite;
+  pointer-events:none;
+}
+.reward-modal-preview b{
+  position:absolute;
+  z-index:2;
+  right:3px;
+  bottom:1px;
+  color:#fff;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:13px;
+  text-shadow:0 1px 3px #000;
+}
+.reward-modal-collect{
+  position:relative;
+  z-index:3;
+  width:94px;
+  height:22px;
+  min-height:22px;
+  flex:0 0 22px;
+  margin-top:14px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:
+    linear-gradient(90deg,#ffffff24 0 4%,transparent 4% 95%,#fff2 95%),
+    linear-gradient(180deg,#fff02b 0%,#ffe000 100%);
+  color:#090909;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:17px;
+  font-weight:800;
+  line-height:1;
+  text-shadow:0 1px 0 #fff5;
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #a87900;
+  cursor:pointer;
+}
+.reward-modal-collect:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,#fff7 0 2px,transparent 2px 5px,#fff4 5px 7px,transparent 7px),
+    linear-gradient(180deg,#ffffff38,transparent 55%);
+}
+.reward-modal-collect:after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:3px;
+  height:100%;
+  background:linear-gradient(180deg,#45ffff,#12aebd);
+  opacity:.95;
+}
+.reward-modal-collect:active{transform:translateY(1px) scale(.985);filter:brightness(.92)}
+.reward-modal-grid-art{
+  position:absolute;
+  z-index:1;
+  right:0;
+  bottom:0;
+  width:49%;
+  height:30%;
+  opacity:.22;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 7px,#c5cbd016 7px 8px),
+    repeating-linear-gradient(90deg,transparent 0 7px,#c5cbd016 7px 8px);
+  clip-path:polygon(22% 30%,100% 0,100% 100%,0 100%);
+}
+@media(max-width:390px){
+  .reward-confirm-modal{width:calc(100vw - 38px)}
+  .reward-confirm-modal>p{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card-image-box:after,.reward-modal-preview:after,.reward-confirm-modal:before{animation:none}
+}
