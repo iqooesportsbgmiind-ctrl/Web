@@ -26,6 +26,7 @@ export default function App() {
   const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [collectedCards, setCollectedCards] = useState<number[]>([]);
+  const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
@@ -108,7 +109,13 @@ export default function App() {
     { id: 6, image: "", qty: "10", fallback: "bg-dark-red", label: "CARD 6 PNG" }
   ];
   function handleCollect(cardId: number) {
-    setCollectedCards((current) => current.includes(cardId) ? current : [...current, cardId]);
+    if (!collectedCards.includes(cardId)) setSelectedCardId(cardId);
+  }
+
+  function confirmCollect() {
+    if (selectedCardId === null) return;
+    setCollectedCards((current) => current.includes(selectedCardId) ? current : [...current, selectedCardId]);
+    setSelectedCardId(null);
   }
 
   function toggleAudio() {
@@ -175,7 +182,6 @@ export default function App() {
 
       <section className="hero">
         <div className="hero-art" aria-hidden="true" />
-        <img className="top-centre-overlay" src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Overlays/top_centre.webp" alt="" aria-hidden="true" />
         <div className="hero-shade" />
         <div className="hero-content">
           <motion.div className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
@@ -197,6 +203,10 @@ export default function App() {
         {step === "spin" && (
           <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
+              <div className="event-banner">
+                <img src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Overlays/top_centre.webp" alt="" aria-hidden="true" />
+                <div className="event-banner-copy"><span>NEW X-SUIT</span><strong>MIRAI X-SUIT COMING SOON!</strong></div>
+              </div>
               <header className="top-timer-bar">
                 <div className="bar-left">
                   <span className="bar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1c1100" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 5 16 12 9 19" /></svg></span>
@@ -280,6 +290,22 @@ export default function App() {
             <div className="pending-disclaimer"><ShieldCheck size={16} /> REWARD STATUS • AWAITING EVENT-TEAM CONFIRMATION</div>
             <button className="secondary-button" onClick={() => { setStep("spin"); }}>RETURN TO EVENT <ArrowRight size={16} /></button>
           </motion.section>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {selectedCardId !== null && (
+          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedCardId(null)}>
+            <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .98 }} onClick={(event) => event.stopPropagation()}>
+              <header className="reward-modal-header"><h2 id="reward-confirm-title">Reward Confirmation</h2><button type="button" aria-label="Close confirmation" onClick={() => setSelectedCardId(null)}><X size={25} /></button></header>
+              <p>Are you sure to collect this reward?</p>
+              <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
+                <span>{eventCards.find((card) => card.id === selectedCardId)?.label || "REWARD"}</span>
+                {eventCards.find((card) => card.id === selectedCardId)?.qty && <b>{eventCards.find((card) => card.id === selectedCardId)?.qty}</b>}
+              </div>
+              <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
+            </motion.section>
+          </motion.div>
         )}
       </AnimatePresence>
 
