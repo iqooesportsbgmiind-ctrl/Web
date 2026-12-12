@@ -762,3 +762,22 @@ button{-webkit-tap-highlight-color:transparent}
   .event-only-shell .reward-modal-backdrop{padding-top:21vh}
   .event-only-shell .reward-confirm-modal{width:calc(100vw - 32px);height:220px;min-height:220px;flex-basis:220px}
 }
+
+
+/* Coordinate correction: video frame coordinates are measured from the event viewport, not the full recording canvas. */
+.event-only-shell .event-content{padding-left:24px;padding-right:24px}
+.event-only-shell .cards-grid{column-gap:7px;row-gap:11px}
+.event-only-shell .collect-btn{height:24px;min-height:24px;flex-basis:24px;font-size:17px}
+.event-only-shell .reward-modal-backdrop{padding:33px 18px 18px}
+.event-only-shell .reward-confirm-modal{width:min(308px,calc(100vw - 48px));height:213px;min-height:213px;flex-basis:213px}
+.event-only-shell .reward-modal-header{height:35px;min-height:35px;flex-basis:35px}
+.event-only-shell .reward-modal-header h2{font-size:17px}
+.event-only-shell .reward-modal-header button{height:34px;width:34px}
+.event-only-shell .reward-modal-header button svg{width:20px;height:20px}
+.event-only-shell .reward-confirm-modal>p{margin:22px 0 9px;font-size:16px}
+.event-only-shell .reward-modal-preview{width:68px;height:73px;flex-basis:73px}
+.event-only-shell .reward-modal-collect{width:87px;height:23px;min-height:23px;flex-basis:23px;margin-top:19px;font-size:16px}
+@media(max-width:390px){
+  .event-only-shell .reward-modal-backdrop{padding-top:30px}
+  .event-only-shell .reward-confirm-modal{width:calc(100vw - 40px);height:205px;min-height:205px;flex-basis:205px}
+}
