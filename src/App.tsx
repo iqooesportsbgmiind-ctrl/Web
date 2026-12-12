@@ -323,7 +323,7 @@ export default function App() {
               return (
                 <motion.div className={"floating-reward-card " + (card?.fallback || "bg-crimson")}
                   initial={{ left: floatingCard.left, top: floatingCard.top, width: floatingCard.width, height: floatingCard.height }}
-                  animate={{ left: "calc(50% - 36.5px)", top: "33.3vh", width: 73, height: 79 }}
+                  animate={{ left: "calc(50% - 34px)", top: "14vh", width: 68, height: 73 }}
                   transition={{ duration: .22, ease: [0.2, 0.8, 0.3, 1] }}
                   onClick={(event) => event.stopPropagation()}>
                   {card?.image ? <img src={card.image} alt="" /> : null}
