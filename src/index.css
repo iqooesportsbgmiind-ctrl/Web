@@ -510,3 +510,202 @@ button{-webkit-tap-highlight-color:transparent}
 /* The reference starts flush at the top of its event viewport. */
 .event-cards-shell{margin:0 auto;min-height:100svh}
 @media(max-width:760px){.event-cards-shell{margin:0 auto;min-height:100svh}}
+
+
+/* Reference-video geometry pass: keep the event view isolated and tune the six-card / confirmation UI. */
+.event-only-shell{
+  min-height:100svh;
+  padding:0 12px;
+  overflow:hidden;
+  background:#170d36;
+}
+.event-only-shell>.topbar,
+.event-only-shell>.hero,
+.event-only-shell>.footer{
+  display:none !important;
+}
+.event-only-shell .event-cards-shell{
+  width:100%;
+  max-width:none;
+  min-height:100svh;
+  margin:0 auto;
+}
+.event-only-shell .event-panel{
+  width:100%;
+  max-width:none;
+  min-height:100svh;
+  margin:0 auto;
+  box-shadow:none;
+  background:#24184d;
+}
+.event-only-shell .event-content{
+  padding:40px 28px 70px;
+}
+.event-only-shell .cards-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:8px;
+  row-gap:14px;
+}
+.event-only-shell .bgmi-card{
+  border-width:1px;
+  border-style:solid;
+  border-radius:0;
+  overflow:hidden;
+}
+.event-only-shell .bgmi-card:nth-child(1),
+.event-only-shell .bgmi-card:nth-child(4){
+  border-color:#e6b522;
+  background:#d79b08;
+  box-shadow:0 0 0 1px #644708,0 2px 4px #0009;
+}
+.event-only-shell .bgmi-card:nth-child(2),
+.event-only-shell .bgmi-card:nth-child(3),
+.event-only-shell .bgmi-card:nth-child(5),
+.event-only-shell .bgmi-card:nth-child(6){
+  border-color:#b71929;
+  background:#740006;
+  box-shadow:0 0 0 1px #3d050a,0 2px 4px #0009;
+}
+.event-only-shell .card-image-box{
+  aspect-ratio:1.08/1;
+  background-color:transparent;
+}
+.event-only-shell .bg-gold{
+  background:
+    linear-gradient(118deg,transparent 0 17%,#fff3 17.5% 31%,transparent 31.5% 57%,#fff2 57.5% 72%,transparent 72.5%),
+    linear-gradient(145deg,#ffdc36 0%,#b87905 52%,#f5c52b 100%);
+}
+.event-only-shell .bg-crimson{
+  background:linear-gradient(145deg,#7d0007 0%,#b00008 48%,#5b0005 100%);
+}
+.event-only-shell .bg-dark-red{
+  background:linear-gradient(145deg,#160000 0%,#6f0005 50%,#a40008 100%);
+}
+.event-only-shell .collect-btn{
+  height:25px;
+  min-height:25px;
+  flex-basis:25px;
+  border:0;
+  border-top:1px solid #6c4a08;
+  border-bottom:1px solid #a56b00;
+  border-radius:0;
+  background-color:#ffd32a;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 6px,#a36b0027 6px 7px),
+    repeating-linear-gradient(0deg,transparent 0 6px,#a36b0027 6px 7px),
+    linear-gradient(180deg,#ffe36a 0%,#ffd32a 34%,#ffc000 100%);
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #9b6100;
+  color:#080808;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:0;
+  line-height:1;
+  text-shadow:0 1px 0 #fff4;
+}
+.event-only-shell .collect-btn:before{
+  background:
+    repeating-linear-gradient(90deg,transparent 0 6px,#94600022 6px 7px),
+    repeating-linear-gradient(0deg,transparent 0 6px,#94600022 6px 7px),
+    linear-gradient(180deg,#ffffff56 0%,#ffffff16 16%,transparent 48%);
+}
+.event-only-shell .collect-btn:after{
+  display:none;
+}
+.event-only-shell .collect-btn:active:not(:disabled){
+  transform:translateY(1px);
+  filter:brightness(.92);
+  box-shadow:inset 0 2px 4px #6c450080;
+}
+
+/* The reference confirmation is a centered, wide charcoal panel, not a narrow toast. */
+.event-only-shell .reward-modal-backdrop{
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(0,0,0,.48);
+  backdrop-filter:none;
+}
+.event-only-shell .reward-confirm-modal{
+  width:min(336px,calc(100vw - 48px));
+  height:231px;
+  min-height:231px;
+  flex:0 0 231px;
+  padding:0;
+  background:#252525;
+  border:0;
+  border-radius:0;
+  box-shadow:0 5px 20px #0009,0 0 0 1px #101010;
+}
+.event-only-shell .reward-confirm-modal:before{
+  inset:0;
+  border-left:2px solid #e52c4a;
+  border-right:2px solid #20d8d5;
+  box-shadow:inset -2px 0 5px #20d8d544,inset 2px 0 5px #e52c4a44;
+  animation:modalEdgePulse .34s steps(2,end) infinite;
+}
+.event-only-shell .reward-modal-header{
+  height:39px;
+  min-height:39px;
+  flex:0 0 39px;
+  background:#414141;
+  border:0;
+  border-bottom:2px solid #202020;
+}
+.event-only-shell .reward-modal-header h2{
+  font-size:18px;
+  font-weight:700;
+}
+.event-only-shell .reward-modal-header button{
+  width:34px;
+  height:37px;
+  right:5px;
+}
+.event-only-shell .reward-modal-header button svg{
+  width:27px;
+  height:27px;
+  stroke-width:2.1;
+}
+.event-only-shell .reward-modal-parachutes{
+  right:43px;
+  top:3px;
+  width:67px;
+  height:31px;
+  opacity:.32;
+}
+.event-only-shell .reward-confirm-modal>p{
+  margin:25px 0 15px;
+  color:#aaa;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.05;
+}
+.event-only-shell .reward-modal-preview{
+  width:75px;
+  height:80px;
+  flex:0 0 80px;
+  border:1px solid #d91f31;
+  background:#790006;
+  box-shadow:0 0 0 1px #080808;
+}
+.event-only-shell .reward-modal-collect{
+  width:95px;
+  height:25px;
+  min-height:25px;
+  flex:0 0 25px;
+  margin-top:15px;
+  font-size:18px;
+  font-weight:800;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 5px,#9d760025 5px 6px),
+    linear-gradient(180deg,#fff12d 0%,#ffe000 100%);
+}
+.event-only-shell .reward-modal-collect:after{
+  width:4px;
+  background:linear-gradient(180deg,#5affff 0%,#16b9c4 50%,#4afff3 100%);
+}
+@media(max-width:390px){
+  .event-only-shell{padding:0 10px}
+  .event-only-shell .event-content{padding:40px 6.5% 70px}
+  .event-only-shell .reward-confirm-modal{width:calc(100vw - 48px)}
+}
