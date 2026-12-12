@@ -717,3 +717,11 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .event-ribbon{height:25px}
 .event-only-shell .bgmi-card{border-width:1px}
 .event-only-shell .collect-btn{height:25px;min-height:25px;flex-basis:25px}
+
+
+/* Video timing: a ~0.7s synchronized sheen sweep repeats every 2s. */
+.event-only-shell .card-image-box:after,
+.event-only-shell .reward-modal-preview:after{
+  animation-duration:2s;
+  animation-delay:.65s;
+}
