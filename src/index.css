@@ -709,3 +709,11 @@ button{-webkit-tap-highlight-color:transparent}
   .event-only-shell .event-content{padding:40px 6.5% 70px}
   .event-only-shell .reward-confirm-modal{width:calc(100vw - 48px)}
 }
+
+
+/* Measured from the supplied 1152x2560 video frames (3x mobile capture scale). */
+.event-only-shell .event-banner{height:76px;flex:0 0 76px}
+.event-only-shell .top-timer-bar{height:27px}
+.event-only-shell .event-ribbon{height:25px}
+.event-only-shell .bgmi-card{border-width:1px}
+.event-only-shell .collect-btn{height:25px;min-height:25px;flex-basis:25px}
