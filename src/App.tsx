@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowLeft, ArrowRight, CheckCircle2, Gift,
+  ArrowLeft, ArrowRight, CheckCircle2,
   LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
 } from "lucide-react";
 
