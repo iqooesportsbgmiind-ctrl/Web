@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
@@ -27,6 +27,9 @@ export default function App() {
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [collectedCards, setCollectedCards] = useState<number[]>([]);
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [floatingCard, setFloatingCard] = useState<{ id: number; left: number; top: number; width: number; height: number } | null>(null);
+  const modalTimerRef = useRef<number | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
@@ -108,14 +111,36 @@ export default function App() {
     { id: 5, image: "", qty: "", fallback: "bg-crimson", label: "CARD 5 PNG" },
     { id: 6, image: "", qty: "10", fallback: "bg-dark-red", label: "CARD 6 PNG" }
   ];
-  function handleCollect(cardId: number) {
-    if (!collectedCards.includes(cardId)) setSelectedCardId(cardId);
+  function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
+    if (collectedCards.includes(cardId) || floatingCard) return;
+    const imageBox = event.currentTarget.closest(".bgmi-card")?.querySelector(".card-image-box");
+    const rect = imageBox?.getBoundingClientRect();
+    if (!rect) { setSelectedCardId(cardId); setModalVisible(true); return; }
+    setSelectedCardId(cardId);
+    setModalVisible(false);
+    setFloatingCard({ id: cardId, left: rect.left, top: rect.top, width: rect.width, height: rect.height });
+    if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
+    modalTimerRef.current = window.setTimeout(() => {
+      setFloatingCard(null);
+      setModalVisible(true);
+      modalTimerRef.current = null;
+    }, 360);
   }
+
+  function closeRewardModal() {
+    if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
+    modalTimerRef.current = null;
+    setFloatingCard(null);
+    setModalVisible(false);
+    setSelectedCardId(null);
+  }
+
+  useEffect(() => () => { if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current); }, []);
 
   function confirmCollect() {
     if (selectedCardId === null) return;
     setCollectedCards((current) => current.includes(selectedCardId) ? current : [...current, selectedCardId]);
-    setSelectedCardId(null);
+    closeRewardModal();
   }
 
   function toggleAudio() {
@@ -223,7 +248,7 @@ export default function App() {
                         {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
                         {card.qty && <span className="card-qty">{card.qty}</span>}
                       </div>
-                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={() => handleCollect(card.id)} disabled={collectedCards.includes(card.id)}>
+                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={(event) => handleCollect(card.id, event)} disabled={collectedCards.includes(card.id) || floatingCard !== null}>
                         {collectedCards.includes(card.id) ? "Collected" : "Collect"}
                       </button>
                     </div>
@@ -292,16 +317,36 @@ export default function App() {
 
       <AnimatePresence>
         {selectedCardId !== null && (
-          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedCardId(null)}>
-            <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: .98 }} onClick={(event) => event.stopPropagation()}>
-              <header className="reward-modal-header"><h2 id="reward-confirm-title">Reward Confirmation</h2><button type="button" aria-label="Close confirmation" onClick={() => setSelectedCardId(null)}><X size={25} /></button></header>
-              <p>Are you sure to collect this reward?</p>
-              <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
-                {eventCards.find((card) => card.id === selectedCardId)?.image ? <img src={eventCards.find((card) => card.id === selectedCardId)?.image} alt="Selected reward" /> : null}
-                {eventCards.find((card) => card.id === selectedCardId)?.qty && <b>{eventCards.find((card) => card.id === selectedCardId)?.qty}</b>}
-              </div>
-              <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
-            </motion.section>
+          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+            {floatingCard && (() => {
+              const card = eventCards.find((item) => item.id === floatingCard.id);
+              return (
+                <motion.div className={"floating-reward-card " + (card?.fallback || "bg-crimson")}
+                  initial={{ left: floatingCard.left, top: floatingCard.top, width: floatingCard.width, height: floatingCard.height }}
+                  animate={{ left: "calc(50% - 27px)", top: "25vh", width: 54, height: 62 }}
+                  transition={{ duration: .34, ease: [0.18, 0.72, 0.28, 1] }}
+                  onClick={(event) => event.stopPropagation()}>
+                  {card?.image ? <img src={card.image} alt="" /> : null}
+                  {card?.qty && <b>{card.qty}</b>}
+                </motion.div>
+              );
+            })()}
+            {modalVisible && (
+              <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 5, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: .99 }} transition={{ duration: .18 }} onClick={(event) => event.stopPropagation()}>
+                <header className="reward-modal-header">
+                  <h2 id="reward-confirm-title">Reward Confirmation</h2>
+                  <svg className="reward-modal-parachutes" viewBox="0 0 100 42" aria-hidden="true"><path d="M4 22C8 2 31 1 39 22M7 22L20 34M36 22L23 34M20 34L20 40M52 26C56 13 72 13 78 26M54 26L65 35M76 26L66 35M65 35V40" /><path d="M4 22h35M52 26h27" /></svg>
+                  <button type="button" aria-label="Close confirmation" onClick={closeRewardModal}><X size={20} /></button>
+                </header>
+                <p>Are you sure to collect this reward?</p>
+                <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
+                  {eventCards.find((card) => card.id === selectedCardId)?.image ? <img src={eventCards.find((card) => card.id === selectedCardId)?.image} alt="Selected reward" /> : null}
+                  {eventCards.find((card) => card.id === selectedCardId)?.qty && <b>{eventCards.find((card) => card.id === selectedCardId)?.qty}</b>}
+                </div>
+                <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
+                <div className="reward-modal-grid-art" aria-hidden="true" />
+              </motion.section>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
