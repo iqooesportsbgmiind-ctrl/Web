@@ -203,10 +203,7 @@ export default function App() {
         {step === "spin" && (
           <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
-              <div className="event-banner">
-                <img src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Overlays/top_centre.webp" alt="" aria-hidden="true" />
-                <div className="event-banner-copy"><span>NEW X-SUIT</span><strong>MIRAI X-SUIT COMING SOON!</strong></div>
-              </div>
+              <div className="event-banner" aria-label="Event artwork image slot" />
               <header className="top-timer-bar">
                 <div className="bar-left">
                   <span className="bar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1c1100" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 5 16 12 9 19" /></svg></span>
@@ -223,7 +220,7 @@ export default function App() {
                   {eventCards.map((card) => (
                     <div className="bgmi-card" data-id={card.id} key={card.id}>
                       <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
-                        {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : <div className="slot-placeholder">{card.label}</div>}
+                        {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
                         {card.qty && <span className="card-qty">{card.qty}</span>}
                       </div>
                       <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={() => handleCollect(card.id)} disabled={collectedCards.includes(card.id)}>
@@ -300,7 +297,7 @@ export default function App() {
               <header className="reward-modal-header"><h2 id="reward-confirm-title">Reward Confirmation</h2><button type="button" aria-label="Close confirmation" onClick={() => setSelectedCardId(null)}><X size={25} /></button></header>
               <p>Are you sure to collect this reward?</p>
               <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
-                <span>{eventCards.find((card) => card.id === selectedCardId)?.label || "REWARD"}</span>
+                {eventCards.find((card) => card.id === selectedCardId)?.image ? <img src={eventCards.find((card) => card.id === selectedCardId)?.image} alt="Selected reward" /> : null}
                 {eventCards.find((card) => card.id === selectedCardId)?.qty && <b>{eventCards.find((card) => card.id === selectedCardId)?.qty}</b>}
               </div>
               <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
