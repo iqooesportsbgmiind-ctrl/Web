@@ -116,3 +116,91 @@ button{-webkit-tap-highlight-color:transparent}
 @media(max-width:760px){.event-cards-shell{margin:22px auto}.event-panel{width:min(100%,387px)}.event-content{padding:40px 7.25% 92px}.event-banner{height:83px}.top-timer-bar{width:calc(100% - 36px)}.cards-grid{gap:14px 8px}}
 @media(max-width:390px){.event-panel{width:100%}.event-content{padding:36px 6.5% 70px}.event-ribbon h2{font-size:15px}.bar-title,.timer-text{font-size:14px}.collect-btn{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.card-image-box:after,.reward-confirm-modal:before{animation:none}}
+
+
+/* Frame-accurate geometry and finish matched against the supplied 60fps reference. */
+.event-panel{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:#24184d;
+}
+.event-banner{flex:0 0 83px;height:83px}
+.event-content{flex:1 0 auto}
+.bgmi-card{
+  border:1px solid #e0b51d;
+  box-shadow:0 1px 2px #000b,inset 0 0 0 1px #ffffff12;
+}
+.bgmi-card:nth-child(3n + 2),.bgmi-card:nth-child(3n + 3){
+  border-color:#c21d2c;
+  box-shadow:0 1px 2px #000b,inset 0 0 0 1px #ffffff0c;
+}
+.bg-gold{
+  background:linear-gradient(135deg,#ffdc22 0%,#e6a900 42%,#b97800 100%);
+}
+.bg-crimson{
+  background:linear-gradient(145deg,#b9000c 0%,#760008 54%,#380006 100%);
+}
+.bg-dark-red{
+  background:linear-gradient(145deg,#8e0009 0%,#510006 60%,#210004 100%);
+}
+.collect-btn{
+  border-top:1px solid #604000;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 6px,#9a65002b 6px 7px),
+    repeating-linear-gradient(90deg,transparent 0 6px,#9a65002b 6px 7px),
+    linear-gradient(180deg,#ffdf3c 0%,#ffd11b 48%,#f4b900 100%);
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #a86d00;
+  text-shadow:0 1px 0 #fff5;
+}
+.collect-btn:before{
+  background:linear-gradient(180deg,#ffffff50 0%,#ffffff12 22%,transparent 58%);
+}
+.collect-btn:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-left:1px solid #fff3;
+  border-right:1px solid #9b65004d;
+}
+.reward-confirm-modal{
+  background:#252525;
+  box-shadow:0 5px 22px #000b,0 0 0 1px #090909;
+}
+.reward-confirm-modal:before{
+  border-left:2px solid #e52c4a;
+  border-right:2px solid #20d8d5;
+  box-shadow:inset -2px 0 5px #20d8d544,inset 2px 0 5px #e52c4a44;
+}
+.reward-modal-header{
+  background:linear-gradient(180deg,#454545 0%,#3c3c3c 100%);
+  border-bottom:2px solid #191919;
+}
+.reward-modal-header button{
+  right:7px;
+}
+.reward-modal-collect{
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 5px,#9d760025 5px 6px),
+    linear-gradient(180deg,#fff12d 0%,#ffe000 100%);
+  box-shadow:inset 0 1px 0 #fff9,inset 0 -1px 0 #b18b00;
+  text-shadow:0 1px 0 #fff5;
+}
+.reward-modal-collect:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:repeating-linear-gradient(180deg,#fff43c 0 4px,#f4bf00 4px 7px);
+  opacity:.95;
+}
+.reward-modal-collect:after{
+  width:4px;
+  background:linear-gradient(180deg,#5affff 0%,#16b9c4 50%,#4afff3 100%);
+}
+@media(max-width:390px){
+  .event-panel{min-height:100svh}
+}
