@@ -506,3 +506,7 @@ button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
   .card-image-box:after,.reward-modal-preview:after,.reward-confirm-modal:before{animation:none}
 }
+
+/* The reference starts flush at the top of its event viewport. */
+.event-cards-shell{margin:0 auto;min-height:100svh}
+@media(max-width:760px){.event-cards-shell{margin:0 auto;min-height:100svh}}
