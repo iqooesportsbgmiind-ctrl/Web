@@ -990,3 +990,19 @@ button{-webkit-tap-highlight-color:transparent}
     row-gap:20px;
   }
 }
+
+/* Keep the six-card row inset 50px from each side of the screen. */
+.event-only-shell .cards-grid{
+  width:calc(100% - 100px);
+  margin-left:auto;
+  margin-right:auto;
+  column-gap:10px;
+  row-gap:20px;
+}
+@media(max-width:600px){
+  .event-only-shell .cards-grid{
+    width:calc(100% - 100px);
+    column-gap:10px;
+    row-gap:20px;
+  }
+}
