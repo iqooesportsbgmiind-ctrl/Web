@@ -978,3 +978,15 @@ button{-webkit-tap-highlight-color:transparent}
     row-gap:30px;
   }
 }
+
+/* Reward card spacing: tighter horizontal gaps, 20px vertical gaps. */
+.event-only-shell .cards-grid{
+  column-gap:10px;
+  row-gap:20px;
+}
+@media(max-width:600px){
+  .event-only-shell .cards-grid{
+    column-gap:10px;
+    row-gap:20px;
+  }
+}
