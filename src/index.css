@@ -1006,3 +1006,29 @@ button{-webkit-tap-highlight-color:transparent}
     row-gap:20px;
   }
 }
+
+
+/* Restore the vertical glow sweep on reward artwork only; keep Collect artwork untouched. */
+.event-only-shell .card-image-box{
+  position:relative;
+  overflow:hidden;
+}
+.event-only-shell .card-image-box:after{
+  content:"";
+  display:block !important;
+  position:absolute;
+  z-index:3;
+  top:-18%;
+  left:-125%;
+  width:48%;
+  height:140%;
+  pointer-events:none;
+  transform:skewX(-25deg);
+  background:linear-gradient(90deg,transparent 0%,#ffffff16 30%,#ffffffb8 49%,#ffffffd9 53%,#ffffff24 70%,transparent 100%);
+  animation:referenceCardSheen 2.7s linear infinite;
+}
+.event-only-shell .collect-btn:before,
+.event-only-shell .collect-btn:after{
+  display:none !important;
+  content:none !important;
+}
