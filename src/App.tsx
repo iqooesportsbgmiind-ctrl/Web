@@ -105,12 +105,12 @@ export default function App() {
   const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
   const assetBase = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/";
   const eventCards = [
-    { id: 1, image: assetBase + "Card-01.webp", qty: "1" },
-    { id: 2, image: assetBase + "Card-02.webp", qty: "" },
-    { id: 3, image: assetBase + "Card-03.webp", qty: "" },
-    { id: 4, image: assetBase + "Card-04.webp", qty: "1" },
-    { id: 5, image: assetBase + "Card-05.webp", qty: "" },
-    { id: 6, image: assetBase + "Card-06.webp", qty: "10" }
+    { id: 1, image: assetBase + "Card-01.webp", qty: "1", fallback: "bg-gold" },
+    { id: 2, image: assetBase + "Card-02.webp", qty: "", fallback: "bg-crimson" },
+    { id: 3, image: assetBase + "Card-03.webp", qty: "", fallback: "bg-dark-red" },
+    { id: 4, image: assetBase + "Card-04.webp", qty: "1", fallback: "bg-gold" },
+    { id: 5, image: assetBase + "Card-05.webp", qty: "", fallback: "bg-crimson" },
+    { id: 6, image: assetBase + "Card-06.webp", qty: "10", fallback: "bg-dark-red" }
   ];
   function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
     if (collectedCards.includes(cardId) || floatingCard) return;
