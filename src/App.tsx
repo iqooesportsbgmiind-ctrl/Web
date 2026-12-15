@@ -341,7 +341,6 @@ export default function App() {
                 <p>Are you sure to collect this reward?</p>
                 <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
                   {eventCards.find((card) => card.id === selectedCardId)?.image ? <img src={eventCards.find((card) => card.id === selectedCardId)?.image} alt="Selected reward" /> : null}
-                  {eventCards.find((card) => card.id === selectedCardId)?.qty && <b>{eventCards.find((card) => card.id === selectedCardId)?.qty}</b>}
                 </div>
                 <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
                 <div className="reward-modal-grid-art" aria-hidden="true" />
