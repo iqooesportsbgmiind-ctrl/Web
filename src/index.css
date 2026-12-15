@@ -874,3 +874,107 @@ button{-webkit-tap-highlight-color:transparent}
   line-height:1;
   text-shadow:0 1px 3px #000;
 }
+
+
+/* Final card asset layout: natural image size, no artwork overlays, exact button alignment. */
+.event-only-shell{
+  padding:0;
+}
+.event-only-shell .event-panel{
+  width:100%;
+  max-width:none;
+  overflow:visible;
+}
+.event-only-shell .event-content{
+  padding:36px 0 70px;
+}
+.event-only-shell .cards-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  column-gap:30px;
+  row-gap:30px;
+  align-items:start;
+}
+.event-only-shell .bgmi-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:0;
+  margin:0;
+  padding:0;
+  border:0;
+  outline:0;
+  border-radius:0;
+  box-shadow:none;
+  background:transparent;
+  overflow:visible;
+}
+.event-only-shell .card-image-box{
+  position:relative;
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:auto;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  line-height:0;
+  background:transparent;
+}
+.event-only-shell .card-image-box img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+.event-only-shell .card-image-box:after{
+  display:none !important;
+  content:none !important;
+}
+.event-only-shell .card-qty{
+  display:none !important;
+}
+.event-only-shell .collect-btn{
+  display:block;
+  position:relative;
+  width:100%;
+  height:auto;
+  min-height:0;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  outline:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  line-height:0;
+  transform:none;
+  filter:none;
+}
+.event-only-shell .collect-btn img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:100%;
+  margin:0;
+  padding:0;
+  object-fit:fill;
+}
+.event-only-shell .collect-btn:before,
+.event-only-shell .collect-btn:after{
+  display:none !important;
+  content:none !important;
+}
+.event-only-shell .collect-btn:active:not(:disabled){
+  transform:none;
+  filter:brightness(.94);
+}
+@media(max-width:600px){
+  .event-only-shell .cards-grid{
+    column-gap:30px;
+    row-gap:30px;
+  }
+}
