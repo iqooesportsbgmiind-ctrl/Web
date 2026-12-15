@@ -103,13 +103,14 @@ export default function App() {
   const timerHours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
   const timerMinutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
   const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
+  const assetBase = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/";
   const eventCards = [
-    { id: 1, image: "", qty: "1", fallback: "bg-gold", label: "CARD 1 PNG" },
-    { id: 2, image: "", qty: "", fallback: "bg-crimson", label: "CARD 2 PNG" },
-    { id: 3, image: "", qty: "", fallback: "bg-dark-red", label: "CARD 3 PNG" },
-    { id: 4, image: "", qty: "1", fallback: "bg-gold", label: "CARD 4 PNG" },
-    { id: 5, image: "", qty: "", fallback: "bg-crimson", label: "CARD 5 PNG" },
-    { id: 6, image: "", qty: "10", fallback: "bg-dark-red", label: "CARD 6 PNG" }
+    { id: 1, image: assetBase + "Card-01.webp", qty: "1" },
+    { id: 2, image: assetBase + "Card-02.webp", qty: "" },
+    { id: 3, image: assetBase + "Card-03.webp", qty: "" },
+    { id: 4, image: assetBase + "Card-04.webp", qty: "1" },
+    { id: 5, image: assetBase + "Card-05.webp", qty: "" },
+    { id: 6, image: assetBase + "Card-06.webp", qty: "10" }
   ];
   function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
     if (collectedCards.includes(cardId) || floatingCard) return;
@@ -248,8 +249,9 @@ export default function App() {
                         {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
                         {card.qty && <span className="card-qty">{card.qty}</span>}
                       </div>
-                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={(event) => handleCollect(card.id, event)} disabled={collectedCards.includes(card.id) || floatingCard !== null}>
-                        {collectedCards.includes(card.id) ? "Collected" : "Collect"}
+                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={(event) => handleCollect(card.id, event)} disabled={collectedCards.includes(card.id) || floatingCard !== null} aria-label={collectedCards.includes(card.id) ? "Reward collected" : "Collect reward"}>
+                        <img src={assetBase + "Cards-Button.webp"} alt="" draggable={false} />
+                        {collectedCards.includes(card.id) && <span className="collect-state-label">Collected</span>}
                       </button>
                     </div>
                   ))}
