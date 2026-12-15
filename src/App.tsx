@@ -105,12 +105,12 @@ export default function App() {
   const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
   const assetBase = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/";
   const eventCards = [
-    { id: 1, image: assetBase + "Card-01.webp", qty: "1", fallback: "bg-gold" },
-    { id: 2, image: assetBase + "Card-02.webp", qty: "", fallback: "bg-crimson" },
-    { id: 3, image: assetBase + "Card-03.webp", qty: "", fallback: "bg-dark-red" },
-    { id: 4, image: assetBase + "Card-04.webp", qty: "1", fallback: "bg-gold" },
-    { id: 5, image: assetBase + "Card-05.webp", qty: "", fallback: "bg-crimson" },
-    { id: 6, image: assetBase + "Card-06.webp", qty: "10", fallback: "bg-dark-red" }
+    { id: 1, image: assetBase + "Card-01.webp", fallback: "bg-gold" },
+    { id: 2, image: assetBase + "Card-02.webp", fallback: "bg-crimson" },
+    { id: 3, image: assetBase + "Card-03.webp", fallback: "bg-dark-red" },
+    { id: 4, image: assetBase + "Card-04.webp", fallback: "bg-gold" },
+    { id: 5, image: assetBase + "Card-05.webp", fallback: "bg-crimson" },
+    { id: 6, image: assetBase + "Card-06.webp", fallback: "bg-dark-red" }
   ];
   function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
     if (collectedCards.includes(cardId) || floatingCard) return;
@@ -247,7 +247,6 @@ export default function App() {
                     <div className="bgmi-card" data-id={card.id} key={card.id}>
                       <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
                         {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
-                        {card.qty && <span className="card-qty">{card.qty}</span>}
                       </div>
                       <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={(event) => handleCollect(card.id, event)} disabled={collectedCards.includes(card.id) || floatingCard !== null} aria-label={collectedCards.includes(card.id) ? "Reward collected" : "Collect reward"}>
                         <img src={assetBase + "Cards-Button.webp"} alt="" draggable={false} />
@@ -329,7 +328,6 @@ export default function App() {
                   transition={{ duration: .22, ease: [0.2, 0.8, 0.3, 1] }}
                   onClick={(event) => event.stopPropagation()}>
                   {card?.image ? <img src={card.image} alt="" /> : null}
-                  {card?.qty && <b>{card.qty}</b>}
                 </motion.div>
               );
             })()}
