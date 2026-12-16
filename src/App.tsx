@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
-  Clock3, LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
+  Clock3, LockKeyhole, ShieldCheck, Volume2, VolumeX, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -41,7 +41,7 @@ export default function App() {
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [sending, setSending] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [, setNotice] = useState("");
   const [reference, setReference] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
