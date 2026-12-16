@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
-  LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
+  LockKeyhole, ShieldCheck, Volume2, VolumeX, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -137,7 +137,6 @@ export default function App() {
   const timerHours = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
   const timerMinutes = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
   const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
-  const assetBase = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/";
   const eventCards = [
     { id: 1, image: assetUrl("Cards/Card-01.webp"), fallback: "bg-gold" },
     { id: 2, image: assetUrl("Cards/Card-02.webp"), fallback: "bg-crimson" },
