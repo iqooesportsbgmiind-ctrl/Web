@@ -18,7 +18,7 @@ const assetUrl = (path: string) =>
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
-const popupCollectImage = assetUrl("Cards/Cards-Button.webp");
+const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 
 const providers: { name: Provider; label: string; mark: string }[] = [
   { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
@@ -54,6 +54,7 @@ export default function App() {
     const assetsToLoad = [...new Set([
       ...cardAssets,
       assetUrl("Cards/Cards-Button.webp"),
+      popupCollectImage,
       miravixImage,
       popupBaseImage,
       popupCloseImage
@@ -332,7 +333,9 @@ export default function App() {
             <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
               {eventCards.find((card) => card.id === selectedCardId)?.image && (
-                <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
+                <div className="reward-card-glow">
+                  <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
+                </div>
               )}
               <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
                 <img src={popupCloseImage} alt="" draggable={false} />
