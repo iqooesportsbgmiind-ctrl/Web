@@ -1516,7 +1516,7 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .event-banner{position:relative;z-index:auto !important;isolation:auto !important;overflow:visible !important}
 .event-only-shell .event-banner::after{
  content:"" !important;display:block !important;position:absolute;z-index:0;top:calc(100% - 20px);left:0;width:100%;
- height:max(1260px,calc(100svh + 760px));pointer-events:none;
+ height:max(1290px,calc(100svh + 790px));pointer-events:none;
  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-1");
  background-repeat:no-repeat;background-position:top center;background-size:100% auto;
 }
