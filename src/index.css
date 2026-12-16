@@ -1512,13 +1512,13 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* New Background-6 asset: full width, natural ratio, top-centred and uncropped below Miravix. */
 .event-only-shell::before,.event-only-shell::after{content:none !important;display:none !important}
-.event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important;clip-path:inset(0 0 -170px 0)}
+.event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important;clip-path:none !important}
 .event-only-shell .event-banner{position:relative;z-index:auto !important;isolation:auto !important;overflow:visible !important}
 .event-only-shell .event-banner::after{
  content:"" !important;display:block !important;position:absolute;z-index:0;top:calc(100% - 20px);left:0;width:100%;
  height:max(1320px,calc(100svh + 820px));pointer-events:none;
  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-1");
- background-repeat:no-repeat;background-position:top center;background-size:100% auto;
+ background-repeat:repeat-y;background-position:top center;background-size:100% auto;
 }
 .event-only-shell .event-banner img{position:relative;z-index:1}
 .event-only-shell .reward-bars,.event-only-shell .event-content{position:relative;z-index:2}
@@ -1562,4 +1562,5 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* Home.Bottom artwork sits immediately after the event content; page ends at its natural image edge. */
 .event-only-shell{min-height:0 !important;height:auto !important;padding-bottom:0 !important;}
-.event-only-shell .home-bottom-art{display:block;position:relative;z-index:2;width:100%;max-width:none;height:auto;margin:0 auto;padding:0;border:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
+.event-only-shell .event-background-gap{display:block;position:relative;z-index:2;flex:0 0 30px;height:30px;min-height:30px;background:transparent;pointer-events:none;}
+.event-only-shell .home-bottom-art{display:block;position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:none;height:auto;margin:0 auto;padding:0;border:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
