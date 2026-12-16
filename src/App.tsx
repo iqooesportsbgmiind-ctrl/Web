@@ -284,12 +284,6 @@ export default function App() {
             </motion.section>
           </motion.div>
         )}
-      </AnimatePresence>draggable={false} />
-                </button>
-              </div>
-            </motion.section>
-          </motion.div>
-        )}
       </AnimatePresence>
 
       <footer className="footer">
