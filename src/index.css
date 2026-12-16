@@ -1558,3 +1558,8 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .cards-grid{transform:translateY(-20px)}
 /* Keep the background image visible 30px below the last reward card. */
 .event-only-shell{padding-bottom:30px !important}
+
+
+/* Home.Bottom artwork sits immediately after the event content; page ends at its natural image edge. */
+.event-only-shell{min-height:0 !important;height:auto !important;padding-bottom:0 !important;}
+.event-only-shell .home-bottom-art{display:block;position:relative;z-index:2;width:100%;max-width:none;height:auto;margin:0 auto;padding:0;border:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
