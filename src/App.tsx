@@ -33,7 +33,7 @@ export default function App() {
   const [modalStage, setModalStage] = useState<"confirmation" | "lg">("confirmation");
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
-  const [termsAccepted, setTermsAccepted] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(true);
   const [, setNotice] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -263,7 +263,7 @@ export default function App() {
         {selectedCardId !== null && modalVisible && modalStage === "lg" && (
           <motion.div className="reward-modal-backdrop lg-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
-              <div className="lg-screen lg-popup-screen">
+              <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
                 <div className="lg-layer lg-card lg-x" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginTwitter} alt="" draggable={false} /></div>
                 <div className="lg-layer lg-card lg-fb" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginFacebook} alt="" draggable={false} /></div>
