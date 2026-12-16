@@ -1575,3 +1575,52 @@ button{-webkit-tap-highlight-color:transparent}
 .loading-brand{
   transform:translateY(20px);
 }
+
+/* Strong Miravix colour spill: carry the banner palette down behind the full reward grid. */
+.event-only-shell::before{
+  display:none !important;
+  content:none !important;
+}
+.event-only-shell .event-banner{
+  position:relative;
+  z-index:0;
+  isolation:isolate;
+  overflow:visible !important;
+}
+.event-only-shell .event-banner::after{
+  content:"" !important;
+  display:block !important;
+  position:absolute;
+  z-index:-1;
+  top:calc(100% - 2px);
+  left:-22%;
+  width:144%;
+  height:max(1100px, calc(100svh + 650px));
+  pointer-events:none;
+  background-image:
+    radial-gradient(ellipse at 18% 10%,rgba(174,76,255,.58) 0%,rgba(174,76,255,0) 54%),
+    radial-gradient(ellipse at 82% 18%,rgba(47,117,255,.52) 0%,rgba(47,117,255,0) 56%),
+    radial-gradient(ellipse at 48% 42%,rgba(222,71,185,.38) 0%,rgba(222,71,185,0) 62%),
+    url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-4");
+  background-repeat:no-repeat;
+  background-size:cover,cover,cover,cover;
+  background-position:center top,center top,center center,center 38%;
+  filter:blur(58px) saturate(1.75) brightness(1.28);
+  opacity:1;
+  transform:scale(1.12);
+  transform-origin:top center;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,#000b 72%,#0005 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 48%,#000b 72%,#0005 88%,transparent 100%);
+}
+.event-only-shell .event-panel,
+.event-only-shell .event-cards-shell{
+  background:transparent !important;
+}
+.event-only-shell .event-banner img{
+  position:relative;
+  z-index:1;
+}
+.event-only-shell .top-timer-bar,
+.event-only-shell .event-content{
+  z-index:2;
+}
