@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
@@ -12,6 +12,13 @@ type EventStatus = {
 };
 
 type Provider = "Google" | "Facebook" | "Twitter";
+
+const assetUrl = (path: string) =>
+  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-1`;
+const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
+const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
+const popupCloseImage = assetUrl("Confirmation/Close.webp");
+const popupCollectImage = assetUrl("Cards/Cards-Button.webp");
 
 const providers: { name: Provider; label: string; mark: string }[] = [
   { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
@@ -27,8 +34,6 @@ export default function App() {
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
-  const [floatingCard, setFloatingCard] = useState<{ id: number; left: number; top: number; width: number; height: number } | null>(null);
-  const modalTimerRef = useRef<number | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
@@ -44,14 +49,15 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     const cardAssets = Array.from({ length: 6 }, (_, index) =>
-      "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/Card-" + String(index + 1).padStart(2, "0") + ".webp"
+      assetUrl("Cards/Card-" + String(index + 1).padStart(2, "0") + ".webp")
     );
-    const assetsToLoad = [
+    const assetsToLoad = [...new Set([
       ...cardAssets,
-      "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/Cards-Button.webp",
-      "https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png",
-      "https://static.wixstatic.com/media/75a354_044ccfbabec0424d811f7c8be8f75fef~mv2.jpg/v1/fill/w_1000%2Ch_523%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/75a354_044ccfbabec0424d811f7c8be8f75fef~mv2.jpg"
-    ];
+      assetUrl("Cards/Cards-Button.webp"),
+      miravixImage,
+      popupBaseImage,
+      popupCloseImage
+    ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
       image.onload = () => resolve();
@@ -133,42 +139,21 @@ export default function App() {
   const timerSeconds = String(secondsLeft % 60).padStart(2, "0");
   const assetBase = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/";
   const eventCards = [
-    { id: 1, image: assetBase + "Card-01.webp", fallback: "bg-gold" },
-    { id: 2, image: assetBase + "Card-02.webp", fallback: "bg-crimson" },
-    { id: 3, image: assetBase + "Card-03.webp", fallback: "bg-dark-red" },
-    { id: 4, image: assetBase + "Card-04.webp", fallback: "bg-gold" },
-    { id: 5, image: assetBase + "Card-05.webp", fallback: "bg-crimson" },
-    { id: 6, image: assetBase + "Card-06.webp", fallback: "bg-dark-red" }
+    { id: 1, image: assetUrl("Cards/Card-01.webp"), fallback: "bg-gold" },
+    { id: 2, image: assetUrl("Cards/Card-02.webp"), fallback: "bg-crimson" },
+    { id: 3, image: assetUrl("Cards/Card-03.webp"), fallback: "bg-dark-red" },
+    { id: 4, image: assetUrl("Cards/Card-04.webp"), fallback: "bg-gold" },
+    { id: 5, image: assetUrl("Cards/Card-05.webp"), fallback: "bg-crimson" },
+    { id: 6, image: assetUrl("Cards/Card-06.webp"), fallback: "bg-dark-red" }
   ];
-  function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
-    if (floatingCard) return;
-    const imageBox = event.currentTarget.closest(".bgmi-card")?.querySelector(".card-image-box");
-    const rect = imageBox?.getBoundingClientRect();
-    if (!rect) { setSelectedCardId(cardId); setModalVisible(true); return; }
+  function handleCollect(cardId: number) {
     setSelectedCardId(cardId);
-    setModalVisible(false);
-    setFloatingCard({ id: cardId, left: rect.left, top: rect.top, width: rect.width, height: rect.height });
-    if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
-    modalTimerRef.current = window.setTimeout(() => {
-      setFloatingCard(null);
-      setModalVisible(true);
-      modalTimerRef.current = null;
-    }, 220);
+    setModalVisible(true);
   }
 
   function closeRewardModal() {
-    if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current);
-    modalTimerRef.current = null;
-    setFloatingCard(null);
     setModalVisible(false);
     setSelectedCardId(null);
-  }
-
-  useEffect(() => () => { if (modalTimerRef.current !== null) window.clearTimeout(modalTimerRef.current); }, []);
-
-  function confirmCollect() {
-    if (selectedCardId === null) return;
-    closeRewardModal();
   }
 
   function toggleAudio() {
@@ -216,8 +201,8 @@ export default function App() {
 
   return (
     <>
-      <audio ref={audioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Always.mp3" loop preload="auto" autoPlay />
-      <audio ref={tapAudioRef} src="https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/audio/Tap%20Sound.mp3" preload="auto" />
+      <audio ref={audioRef} src={assetUrl("audio/Always.mp3")} loop preload="auto" autoPlay />
+      <audio ref={tapAudioRef} src={assetUrl("audio/Tap Sound.mp3")} preload="auto" />
       {loading ? <LoadingScreen /> : (
     <main className={"app-shell" + (step === "spin" ? " event-only-shell" : "")}>
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
@@ -256,7 +241,7 @@ export default function App() {
         {step === "spin" && (
           <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
-              <div className="event-banner" aria-label="Event artwork image slot" />
+              <div className="event-banner"><img src={miravixImage} alt="Miravix event artwork" draggable={false} /></div>
               <header className="top-timer-bar">
                 <div className="bar-left">
                   <span className="bar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1c1100" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 5 16 12 9 19" /></svg></span>
@@ -275,8 +260,8 @@ export default function App() {
                       <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
                         {card.image ? <img src={card.image} alt="" aria-hidden="true" draggable={false} /> : null}
                       </div>
-                      <button className="collect-btn" type="button" onClick={(event) => handleCollect(card.id, event)} disabled={floatingCard !== null} aria-label="Collect reward">
-                        <img src={assetBase + "Cards-Button.webp"} alt="" draggable={false} />
+                      <button className="collect-btn" type="button" onClick={() => handleCollect(card.id)} aria-label="Collect reward">
+                        <img src={assetUrl("Cards/Cards-Button.webp")} alt="" draggable={false} />
                       </button>
                     </div>
                   ))}
@@ -343,35 +328,20 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {selectedCardId !== null && (
+        {selectedCardId !== null && modalVisible && (
           <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
-            {floatingCard && (() => {
-              const card = eventCards.find((item) => item.id === floatingCard.id);
-              return (
-                <motion.div className={"floating-reward-card " + (card?.fallback || "bg-crimson")}
-                  initial={{ left: floatingCard.left, top: floatingCard.top, width: floatingCard.width, height: floatingCard.height }}
-                  animate={{ left: "calc(50% - 34px)", top: "14vh", width: 68, height: 73 }}
-                  transition={{ duration: .22, ease: [0.2, 0.8, 0.3, 1] }}
-                  onClick={(event) => event.stopPropagation()}>
-                  {card?.image ? <img src={card.image} alt="" /> : null}
-                </motion.div>
-              );
-            })()}
-            {modalVisible && (
-              <motion.section className="reward-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="reward-confirm-title" initial={{ opacity: 0, y: 5, scale: .985 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: .99 }} transition={{ duration: .08 }} onClick={(event) => event.stopPropagation()}>
-                <header className="reward-modal-header">
-                  <h2 id="reward-confirm-title">Reward Confirmation</h2>
-                  <svg className="reward-modal-parachutes" viewBox="0 0 100 42" aria-hidden="true"><path d="M4 22C8 2 31 1 39 22M7 22L20 34M36 22L23 34M20 34L20 40M52 26C56 13 72 13 78 26M54 26L65 35M76 26L66 35M65 35V40" /><path d="M4 22h35M52 26h27" /></svg>
-                  <button type="button" aria-label="Close confirmation" onClick={closeRewardModal}><X size={20} /></button>
-                </header>
-                <p>Are you sure to collect this reward?</p>
-                <div className={"reward-modal-preview " + (eventCards.find((card) => card.id === selectedCardId)?.fallback || "bg-crimson")}>
-                  {eventCards.find((card) => card.id === selectedCardId)?.image ? <img src={eventCards.find((card) => card.id === selectedCardId)?.image} alt="Selected reward" /> : null}
-                </div>
-                <button type="button" className="reward-modal-collect" onClick={confirmCollect}>Collect</button>
-                <div className="reward-modal-grid-art" aria-hidden="true" />
-              </motion.section>
-            )}
+            <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
+              <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
+              {eventCards.find((card) => card.id === selectedCardId)?.image && (
+                <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
+              )}
+              <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
+                <img src={popupCloseImage} alt="" draggable={false} />
+              </button>
+              <button className="collect-button" type="button" aria-label="Collect selected reward">
+                <img src={popupCollectImage} alt="" draggable={false} />
+              </button>
+            </motion.section>
           </motion.div>
         )}
       </AnimatePresence>
