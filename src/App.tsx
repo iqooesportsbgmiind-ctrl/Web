@@ -14,9 +14,9 @@ const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
-const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
+const popupBaseImage = assetUrl("Confirmation/popup.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
-const popupCollectImage = assetUrl("Confirmation/Collect.webp");
+const popupCollectImage = assetUrl("Confirmation/button.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const loginTwitter = assetUrl("LG/twitter.webp");
 const loginFacebook = assetUrl("LG/facebook.webp");
@@ -242,8 +242,12 @@ export default function App() {
         <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "confirmation" && (
           <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
-            <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
+            <motion.section className="notification-popup" style={{ aspectRatio: "984 / 672", borderRadius: 0, width: "min(100%, 760px, calc((100svh - 36px) * 984 / 672))" }} role="dialog" aria-modal="true" aria-label="Reward confirmation" aria-describedby="reward-confirmation-question" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
+              <svg viewBox="0 0 984 672" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none", fontFamily: '"Panel Narrow", "Barlow Condensed", "Arial Narrow", sans-serif', fontWeight: 700, fontStyle: "normal", letterSpacing: 0, textShadow: "none" }}>
+                <text x="494.73" y="64.96" textAnchor="middle" fontSize="40.51" fill="#FFFFFF" textLength="295" lengthAdjust="spacingAndGlyphs" aria-hidden="true">Reward Confirmation</text>
+                <text id="reward-confirmation-question" x="494.74" y="222.06" textAnchor="middle" fontSize="42.78" fill="#AAAAAA" textLength="542" lengthAdjust="spacingAndGlyphs">Are you sure to collect this reward?</text>
+              </svg>
               {eventCards.find((card) => card.id === selectedCardId)?.image && (
                 <div className="reward-card-glow">
                   <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
@@ -252,8 +256,11 @@ export default function App() {
               <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
                 <img src={popupCloseImage} alt="" draggable={false} />
               </button>
-              <button className="collect-button" type="button" aria-label="Continue to account options" onClick={() => setModalStage("lg")}>
+              <button className="collect-button" style={{ left: "36.178862%", top: "85.267857%", width: "28.252033%", height: "11.160714%" }} type="button" aria-label="Collect" onClick={() => setModalStage("lg")}>
                 <img src={popupCollectImage} alt="" draggable={false} />
+                <svg viewBox="0 0 278 75" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", pointerEvents: "none", fontFamily: '"Panel Narrow", "Barlow Condensed", "Arial Narrow", sans-serif', fontWeight: 700, fontStyle: "normal", letterSpacing: 0, textShadow: "none" }}>
+                  <text x="139.06" y="52.56" textAnchor="middle" fontSize="40.51" fill="#000000" textLength="94" lengthAdjust="spacingAndGlyphs">Collect</text>
+                </svg>
               </button>
             </motion.section>
           </motion.div>
