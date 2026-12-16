@@ -267,6 +267,8 @@ export default function App() {
                   ))}
                 </div>
               </main>
+              <div className="event-background-gap" aria-hidden="true" />
+              <img className="home-bottom-art" src={assetUrl("Home.Bottom.webp")} alt="" draggable={false} />
             </div>
           </motion.section>
         )}
