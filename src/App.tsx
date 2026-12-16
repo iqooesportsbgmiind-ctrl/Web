@@ -356,7 +356,6 @@ export default function App() {
 
 
 
-      {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Dismiss"><X size={16} /></button></div>}
     </main>
       )}
     </>
