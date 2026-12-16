@@ -49,7 +49,8 @@ export default function App() {
     const assetsToLoad = [
       ...cardAssets,
       "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/Cards-Button.webp",
-      "https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png"
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png",
+      "https://static.wixstatic.com/media/75a354_044ccfbabec0424d811f7c8be8f75fef~mv2.jpg/v1/fill/w_1000%2Ch_523%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01/75a354_044ccfbabec0424d811f7c8be8f75fef~mv2.jpg"
     ];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
