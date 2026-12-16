@@ -1448,3 +1448,59 @@ button{-webkit-tap-highlight-color:transparent}
   .event-only-shell .card-image-box::after,
   .event-only-shell .reward-card-glow::after{animation:none !important;opacity:0 !important}
 }
+
+
+/* Refined glass sweep: twice the beam width, 60% peak opacity, soft trailing fade. */
+.event-only-shell .card-image-box::after,
+.event-only-shell .reward-card-glow::after{
+  width:96% !important;
+  opacity:.6;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    #ffffff08 7%,
+    #ffffff24 22%,
+    #ffffff55 42%,
+    #ffffff99 56%,
+    #ffffff55 72%,
+    #ffffff24 86%,
+    #ffffff08 96%,
+    transparent 100%) !important;
+  filter:blur(1.2px);
+}
+
+/* Keep the Miravix-derived colour field inside the page stacking context,
+   behind the event content, so the blur is visible across the full homepage. */
+.event-only-shell{
+  isolation:isolate;
+  position:relative;
+  min-height:100svh;
+  background:transparent !important;
+}
+.event-only-shell::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-64px 0;
+  display:block;
+  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-4");
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center center;
+  filter:blur(58px) saturate(1.12);
+  transform:scale(1.08);
+  pointer-events:none;
+}
+.event-only-shell::after{
+  content:none !important;
+  display:none !important;
+}
+.event-only-shell>.event-cards-shell{
+  position:relative;
+  z-index:1;
+}
+.event-only-shell .event-panel,
+.event-only-shell .top-timer-bar,
+.event-only-shell .event-content{
+  position:relative;
+  z-index:1;
+}
