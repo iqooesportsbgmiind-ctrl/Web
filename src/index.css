@@ -1115,3 +1115,47 @@ button{-webkit-tap-highlight-color:transparent}
   -webkit-user-select:none !important;
   user-select:none !important;
 }
+
+
+/* Reference-video card-grid glow: one continuous diagonal light sweep across all six reward cards. */
+@keyframes referenceRewardGridSweep{
+  0%,4%{left:-18%;opacity:0}
+  8%{opacity:.9}
+  31%{left:112%;opacity:.9}
+  34%,100%{left:112%;opacity:0}
+}
+.event-only-shell .cards-grid{
+  position:relative;
+  isolation:isolate;
+}
+.event-only-shell .cards-grid .bgmi-card{
+  position:relative;
+  z-index:1;
+}
+.event-only-shell .cards-grid::after{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  left:-18%;
+  width:11%;
+  height:100%;
+  display:block;
+  pointer-events:none;
+  transform:skewX(-25deg);
+  transform-origin:center;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    #ffffff12 18%,
+    #ffffff55 38%,
+    #ffffffc9 50%,
+    #ffffff70 61%,
+    #ffffff18 82%,
+    transparent 100%);
+  mix-blend-mode:screen;
+  animation:referenceRewardGridSweep 2.7s linear .55s infinite;
+}
+.event-only-shell .card-image-box::after{
+  display:none !important;
+  content:none !important;
+}
