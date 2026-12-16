@@ -16,6 +16,7 @@ type Provider = "Google" | "Facebook" | "Twitter";
 const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
+const eventBackgroundImage = assetUrl("Background-6.webp");
 const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/Collect.webp");
@@ -56,6 +57,7 @@ export default function App() {
       assetUrl("Cards/Cards-Button.webp"),
       popupCollectImage,
       miravixImage,
+      eventBackgroundImage,
       popupBaseImage,
       popupCloseImage
     ])];
@@ -242,18 +244,16 @@ export default function App() {
           <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
               <div className="event-banner"><img src={miravixImage} alt="Miravix event artwork" draggable={false} /></div>
-              <header className="top-timer-bar">
-                <div className="bar-left">
-                  <span className="bar-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#1c1100" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 5 16 12 9 19" /></svg></span>
-                  <span className="bar-title">Rewards will be available until</span>
+              <section className="reward-bars" aria-label="Event reward information">
+                <div className="reward-bars__gold">
+                  <span className="reward-bars__label">Rewards will be available until</span>
+                  <span className="reward-bars__timer">{timerHours} : {timerMinutes} : {timerSeconds}</span>
                 </div>
-                <div className="bar-right">
-                  <svg className="alarm-icon" viewBox="0 0 24 24" fill="none" stroke="#1c1100" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.2V13l2.4 1.6" /><path d="M5.2 4.2L2.8 6.6" /><path d="M18.8 4.2l2.4 2.4" /><path d="M7.5 19.6L6 21.5" /><path d="M16.5 19.6L18 21.5" /></svg>
-                  <span className="timer-text">{timerHours} : {timerMinutes} : {timerSeconds}</span>
+                <div className="reward-bars__indigo">
+                  <span className="reward-bars__title">LIMITED TIME OFFER <span>HURRY UP!</span></span>
                 </div>
-              </header>
+              </section>
               <main className="event-content">
-                <div className="event-ribbon"><h2>LIMITED TIME EVENT HURRY UP!</h2></div>
                 <div className="cards-grid">
                   {eventCards.map((card) => (
                     <div className="bgmi-card" data-id={card.id} key={card.id}>
