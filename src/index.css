@@ -1032,3 +1032,44 @@ button{-webkit-tap-highlight-color:transparent}
   display:none !important;
   content:none !important;
 }
+
+
+/* Event page ends directly after the reward grid; remove forced viewport and bottom padding. */
+.event-only-shell,
+.event-only-shell .event-cards-shell,
+.event-only-shell .event-panel{
+  min-height:0 !important;
+  height:auto !important;
+}
+.event-only-shell .event-content{
+  padding-bottom:0 !important;
+  flex:0 0 auto;
+}
+.event-only-shell .footer{
+  display:none !important;
+}
+
+/* Reward art is display-only: disable image selection, dragging and browser image menus. */
+.event-only-shell .card-image-box img,
+.event-only-shell .collect-btn img{
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+  pointer-events:none;
+}
+.event-only-shell .card-image-box{
+  -webkit-touch-callout:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.event-only-shell .collect-btn,
+.event-only-shell .collect-btn:disabled,
+.event-only-shell .collect-btn.collected{
+  opacity:1 !important;
+  filter:none;
+  cursor:pointer;
+}
+.event-only-shell .collect-btn:disabled{
+  pointer-events:none;
+}
