@@ -14,7 +14,9 @@ const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
+const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
+const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const loginTwitter = assetUrl("LG/twitter.webp");
 const loginFacebook = assetUrl("LG/facebook.webp");
@@ -47,7 +49,9 @@ export default function App() {
       assetUrl("Cards/Cards-Button.webp"),
       miravixImage,
       eventBackgroundImage,
+      popupBaseImage,
       popupCloseImage,
+      popupCollectImage,
       loginArtwork,
       loginTwitter,
       loginFacebook,
