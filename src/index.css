@@ -1562,5 +1562,5 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* Home.Bottom artwork sits immediately after the event content; page ends at its natural image edge. */
 .event-only-shell{min-height:0 !important;height:auto !important;padding-bottom:0 !important;}
-.event-only-shell .event-background-gap{display:block;position:relative;z-index:2;flex:0 0 30px;height:30px;min-height:30px;background:transparent;pointer-events:none;}
+.event-only-shell .event-background-gap{display:block;position:relative;z-index:2;flex:0 0 50px;height:50px;min-height:50px;margin-top:-20px;background:transparent;pointer-events:none;}
 .event-only-shell .home-bottom-art{display:block;position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:none;height:auto;margin:0 auto;padding:0;border:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
