@@ -1692,3 +1692,39 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .lg-flow-shell img{-webkit-user-drag:none!important;pointer-events:none}
 
+
+/* LG artwork is the second modal state, opened only by the Collect button inside reward confirmation. */
+.event-only-shell .lg-modal-backdrop{align-items:center;justify-content:center;padding:18px}
+.event-only-shell .lg-popup{width:min(100%,1100px,calc((100svh - 36px) * 2048 / 936));max-height:calc(100svh - 36px);aspect-ratio:2048 / 936}
+.event-only-shell .lg-popup-screen{position:relative;display:block;isolation:isolate;box-sizing:border-box;width:100%;height:auto;aspect-ratio:2048 / 936;margin:0;padding:0;overflow:hidden;container-type:inline-size;background:#0a1e39;line-height:1}
+.event-only-shell .lg-popup-screen .lg-art,.event-only-shell .lg-popup-screen .lg-layer{position:absolute;display:block;box-sizing:border-box;margin:0;border:0;padding:0;max-width:none;max-height:none;min-width:0;min-height:0;border-radius:0;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.event-only-shell .lg-popup-screen .lg-art{inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.event-only-shell .lg-popup-screen .lg-layer{left:calc(100% * var(--x) / 2048);top:calc(100% * var(--y) / 936);width:calc(100% * var(--w) / 2048);height:calc(100% * var(--h) / 936)}
+.event-only-shell .lg-popup-screen .lg-card{--y:681;--w:284;--h:76;z-index:2;overflow:hidden;background:transparent;line-height:0}
+.event-only-shell .lg-popup-screen .lg-card img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.event-only-shell .lg-popup-screen .lg-x{--x:582}
+.event-only-shell .lg-popup-screen .lg-fb{--x:883}
+.event-only-shell .lg-popup-screen .lg-google{--x:1183}
+.event-only-shell .lg-popup-screen .lg-terms,.event-only-shell .lg-popup-screen .lg-choice{position:absolute;display:block;inset:0;padding:0;margin:0;border:0;pointer-events:none}
+.event-only-shell .lg-popup-screen .lg-shade{--x:468;--y:853;--w:1112;--h:60;background:linear-gradient(90deg,rgba(0,3,10,0),rgba(0,3,10,.45) 8%,rgba(0,3,10,.48) 50%,rgba(0,3,10,.45) 92%,rgba(0,3,10,0))}
+.event-only-shell .lg-popup-screen .lg-choice input{position:absolute;--y:832;--h:101;appearance:none;-webkit-appearance:none;opacity:0;z-index:4;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.event-only-shell .lg-popup-screen .lg-privacy input{--x:515;--w:518}
+.event-only-shell .lg-popup-screen .lg-service input{--x:1033;--w:509}
+.event-only-shell .lg-popup-screen .lg-diamond{--y:864.5;--w:36;--h:36;--shape:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:var(--shape);background:rgba(181,195,219,.25)}
+.event-only-shell .lg-popup-screen .lg-privacy .lg-diamond{--x:528.75}
+.event-only-shell .lg-popup-screen .lg-service .lg-diamond{--x:1044}
+.event-only-shell .lg-popup-screen .lg-diamond::before,.event-only-shell .lg-popup-screen .lg-diamond::after{content:"";position:absolute;clip-path:var(--shape)}
+.event-only-shell .lg-popup-screen .lg-diamond::before{inset:8%;background:rgba(1,7,16,.88)}
+.event-only-shell .lg-popup-screen .lg-diamond::after{inset:16.5%}
+.event-only-shell .lg-popup-screen .lg-choice input:checked+.lg-diamond::after{background:#15cf92}
+.event-only-shell .lg-popup-screen .lg-choice input:focus-visible+.lg-diamond{background:#fff}
+.event-only-shell .lg-popup-screen .lg-type{--y:870;--h:29;--ink:#b5c1cd;white-space:nowrap;overflow:hidden;font:600 .80cqw/1.416cqw 'Arial Narrow',Arial,sans-serif;color:var(--ink);text-align:center}
+.event-only-shell .lg-popup-screen .lg-title{--ink:#9cc4ee;text-decoration:underline;text-underline-offset:.1em}
+.event-only-shell .lg-popup-screen .lg-privacy-copy{--x:573;--w:291}
+.event-only-shell .lg-popup-screen .lg-privacy-title{--x:872;--w:151}
+.event-only-shell .lg-popup-screen .lg-service-copy{--x:1089;--w:251}
+.event-only-shell .lg-popup-screen .lg-service-title{--x:1347;--w:177}
+.event-only-shell .lg-popup-screen .close-button{position:absolute;left:90.234375%;top:1.704545%;z-index:5;transform:translate(3px,2px);width:6.347656%;height:9.232955%;display:block;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;background:transparent;box-shadow:none;line-height:0;cursor:pointer}
+.event-only-shell .lg-popup-screen .close-button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.event-only-shell .lg-popup-screen img,.event-only-shell .lg-popup-screen button{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+@media(forced-colors:active){.event-only-shell .lg-popup-screen .lg-type,.event-only-shell .lg-popup-screen .lg-diamond{forced-color-adjust:none}.event-only-shell .lg-popup-screen .lg-type{--ink:#fff}}
