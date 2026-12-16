@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Roboto:ital,wght@1,700&display=swap");
+
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 :root{font-family:Inter,system-ui,sans-serif;color:#f5f6f7;background:#080c11;font-synthesis:none;text-rendering:optimizeLegibility}
@@ -1468,75 +1470,6 @@ button{-webkit-tap-highlight-color:transparent}
   filter:blur(1.2px);
 }
 
-/* Keep the Miravix-derived colour field inside the page stacking context,
-   behind the event content, so the blur is visible across the full homepage. */
-.event-only-shell{
-  isolation:isolate;
-  position:relative;
-  min-height:100svh;
-  background:transparent !important;
-}
-.event-only-shell::before{
-  content:"";
-  position:absolute;
-  z-index:0;
-  inset:-64px 0;
-  display:block;
-  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-4");
-  background-repeat:no-repeat;
-  background-size:cover;
-  background-position:center center;
-  filter:blur(58px) saturate(1.12);
-  transform:scale(1.08);
-  pointer-events:none;
-}
-.event-only-shell::after{
-  content:none !important;
-  display:none !important;
-}
-.event-only-shell>.event-cards-shell{
-  position:relative;
-  z-index:1;
-}
-.event-only-shell .event-panel,
-.event-only-shell .top-timer-bar,
-.event-only-shell .event-content{
-  position:relative;
-  z-index:1;
-}
-
-/* Miravix banner bottom ambient colour bleed: confined below the untouched artwork. */
-.event-only-shell .event-banner{
-  position:relative;
-  z-index:0;
-  overflow:visible;
-}
-.event-only-shell .event-banner::after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  top:calc(100% - 2px);
-  left:-8%;
-  width:116%;
-  height:clamp(110px,24vw,210px);
-  pointer-events:none;
-  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-4");
-  background-repeat:no-repeat;
-  background-size:100% auto;
-  background-position:center top;
-  filter:blur(34px) saturate(1.2);
-  opacity:.9;
-  transform:scale(1.08);
-  transform-origin:top center;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 32%,#0003 68%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#0009 32%,#0003 68%,transparent 100%);
-}
-.event-only-shell .top-timer-bar,
-.event-only-shell .event-content{
-  position:relative;
-  z-index:2;
-}
-
 /* Glass swipe: independent 50%-width translucent beam on each reward artwork. */
 @keyframes glassSwipe{
   from{transform:translateX(-150%) skewX(-25deg)}
@@ -1576,51 +1509,41 @@ button{-webkit-tap-highlight-color:transparent}
   transform:translateY(20px);
 }
 
-/* Strong Miravix colour spill: carry the banner palette down behind the full reward grid. */
-.event-only-shell::before{
-  display:none !important;
-  content:none !important;
-}
-.event-only-shell .event-banner{
-  position:relative;
-  z-index:0;
-  isolation:isolate;
-  overflow:visible !important;
-}
+
+/* New Background-6 asset: full width, natural ratio, top-centred and uncropped below Miravix. */
+.event-only-shell::before,.event-only-shell::after{content:none !important;display:none !important}
+.event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important}
+.event-only-shell .event-banner{position:relative;z-index:auto !important;isolation:auto !important;overflow:visible !important}
 .event-only-shell .event-banner::after{
-  content:"" !important;
-  display:block !important;
-  position:absolute;
-  z-index:-1;
-  top:calc(100% - 2px);
-  left:-22%;
-  width:144%;
-  height:max(1100px, calc(100svh + 650px));
-  pointer-events:none;
-  background-image:
-    radial-gradient(ellipse at 18% 10%,rgba(174,76,255,.58) 0%,rgba(174,76,255,0) 54%),
-    radial-gradient(ellipse at 82% 18%,rgba(47,117,255,.52) 0%,rgba(47,117,255,0) 56%),
-    radial-gradient(ellipse at 48% 42%,rgba(222,71,185,.38) 0%,rgba(222,71,185,0) 62%),
-    url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-4");
-  background-repeat:no-repeat;
-  background-size:cover,cover,cover,cover;
-  background-position:center top,center top,center center,center 38%;
-  filter:blur(58px) saturate(1.75) brightness(1.28);
-  opacity:1;
-  transform:scale(1.12);
-  transform-origin:top center;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,#000b 72%,#0005 88%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 48%,#000b 72%,#0005 88%,transparent 100%);
+ content:"" !important;display:block !important;position:absolute;z-index:0;top:100%;left:0;width:100%;
+ height:max(1200px,calc(100svh + 700px));pointer-events:none;
+ background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-1");
+ background-repeat:no-repeat;background-position:top center;background-size:100% auto;
 }
-.event-only-shell .event-panel,
-.event-only-shell .event-cards-shell{
-  background:transparent !important;
+.event-only-shell .event-banner img{position:relative;z-index:1}
+.event-only-shell .reward-bars,.event-only-shell .event-content{position:relative;z-index:2}
+.event-only-shell .reward-bars{
+ --rb-gap:11.594203%;--rb-ink:#201909;--rb-accent:#ffcd55;
+ display:flex;flex-direction:column;container-type:inline-size;width:100%;max-width:897px;margin:0 auto;padding:0;border:0;box-sizing:border-box;
+ text-align:left;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:nowrap;font-synthesis:none;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
-.event-only-shell .event-banner img{
-  position:relative;
-  z-index:1;
+.event-only-shell .reward-bars__gold,.event-only-shell .reward-bars__indigo{
+ position:relative;box-sizing:border-box;flex:none;padding:0;border:0;background-repeat:no-repeat;background-position:center;background-size:100% 100%;
 }
-.event-only-shell .top-timer-bar,
-.event-only-shell .event-content{
-  z-index:2;
+.event-only-shell .reward-bars__gold{
+ width:99.777035%;aspect-ratio:895 / 76;margin:1.0033445% 0 0 .111483%;color:var(--rb-ink);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='895' height='76' viewBox='0 0 895 76' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0%25' y2='100%25'%3E%3Cstop stop-color='%23ffbf22'/%3E%3Cstop offset='.48' stop-color='%23f8b406'/%3E%3Cstop offset='1' stop-color='%23efaa02'/%3E%3C/linearGradient%3E%3ClinearGradient id='edge'%3E%3Cstop stop-color='%23fff098'/%3E%3Cstop offset='.57' stop-color='%23ffef9d'/%3E%3Cstop offset='.78' stop-color='%23fffce1'/%3E%3Cstop offset='1' stop-color='%23ffdd78'/%3E%3C/linearGradient%3E%3ClinearGradient id='cut' x1='0%25' y1='0%25' x2='100%25' y2='14%25'%3E%3Cstop stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23fff7cd' stop-opacity='.19'/%3E%3C/linearGradient%3E%3ClinearGradient id='panel'%3E%3Cstop stop-color='%23ed9202' stop-opacity='.38'/%3E%3Cstop offset='1' stop-color='%23f8a600' stop-opacity='.08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0H895V69H0z'/%3E%3Cpath fill='url(%23cut)' d='M531 0H649L617 69H499z'/%3E%3Cpath fill='%23fff7bc' opacity='.22' d='M655 0h6l-32 69h-6zM667 0h3l-32 69h-3z'/%3E%3Cpath fill='url(%23panel)' d='M677 0H895V69H645z'/%3E%3Cpath fill='%23fff3ab' opacity='.72' d='M0 0H895V1.5H0z'/%3E%3Cpath fill='%23ce7e00' d='M0 67.5H895V69H0z'/%3E%3Cpath fill='%23493109' d='M0 69H895V71H0z'/%3E%3Cpath fill='url(%23edge)' d='M0 71H895V76H0z'/%3E%3Cpath d='M11.25 20.6 24.7 34 11.25 47.4' stroke='%23201909' stroke-width='5.6' stroke-linejoin='miter' fill='none'/%3E%3Cg fill='none' stroke='%23201909' stroke-width='3.8' stroke-linecap='round'%3E%3Ccircle cx='706.5' cy='36.3' r='15.55'/%3E%3Cpath d='M702.3 12.5h8.4m-4.2.5v3M718 24.2l3.5-3.5M706.5 26.4v9.9l5.9 3.3'/%3E%3C/g%3E%3C/svg%3E");
 }
+.event-only-shell .reward-bars__indigo{
+ width:77.146042%;aspect-ratio:692 / 71;margin:var(--rb-gap) 0 .445931% 10.702341%;color:#fcfcff;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='692' height='71' viewBox='0 0 692 71' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='bg'%3E%3Cstop stop-color='%232d3065'/%3E%3Cstop offset='.28' stop-color='%2341417e'/%3E%3Cstop offset='.68' stop-color='%23333570'/%3E%3Cstop offset='1' stop-color='%233f417c'/%3E%3C/linearGradient%3E%3ClinearGradient id='rim'%3E%3Cstop stop-color='%237778ad'/%3E%3Cstop offset='.32' stop-color='%23b3b5f5'/%3E%3Cstop offset='.62' stop-color='%23777ab7'/%3E%3Cstop offset='1' stop-color='%23a78b9f'/%3E%3C/linearGradient%3E%3ClinearGradient id='shade' x2='0%25' y2='100%25'%3E%3Cstop stop-color='%239399f6' stop-opacity='.10'/%3E%3Cstop offset='.45' stop-color='%23868ded' stop-opacity='.02'/%3E%3Cstop offset='1' stop-color='%2312103a' stop-opacity='.33'/%3E%3C/linearGradient%3E%3ClinearGradient id='gleam' x2='100%25' y2='12%25'%3E%3Cstop stop-color='%23f0f3ff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ebe9ff' stop-opacity='.07'/%3E%3C/linearGradient%3E%3Cpath id='plate' d='M1 70V48l5-3V35l5-6h9l-4-5V14l8-3 3-7L55 1H672l10 2 9 10v41l-13 2 8 5v9Z'/%3E%3C/defs%3E%3Cuse xlink:href='%23plate' fill='url(%23bg)'/%3E%3Cuse xlink:href='%23plate' fill='url(%23shade)'/%3E%3Cpath fill='url(%23gleam)' d='M72 2h108l-34 67H38zM486 2h64l-34 67h-64z'/%3E%3Cpath fill='%23b0b5fd' fill-opacity='.18' d='M37 19h6L27 52h-6zM47 19h3L34 52h-3zM667 19h6l-16 33h-6zM678 19h3l-16 33h-3z'/%3E%3Cuse xlink:href='%23plate' fill='none' stroke='url(%23rim)' stroke-width='1.5' stroke-opacity='.54' stroke-linejoin='round'/%3E%3Cpath fill='%23c6caff' opacity='.36' d='M55 1h198l-66 1H49z'/%3E%3C/svg%3E");
+}
+.event-only-shell .reward-bars__label,.event-only-shell .reward-bars__timer,.event-only-shell .reward-bars__title{
+ display:block;position:absolute;width:max-content;margin:0;padding:0;font:700 1em/1 "Barlow Condensed","Arial Narrow",sans-serif;transform:translateY(-50%);
+}
+.event-only-shell .reward-bars__label{top:43.526316%;left:4.581006%;font-size:4.147157cqw}
+.event-only-shell .reward-bars__timer{top:44.736842%;right:1.340782%;font-size:4.570792cqw;font-variant-numeric:tabular-nums;font-kerning:none}
+.event-only-shell .reward-bars__title{left:50.50578%;top:52.028169%;transform:translate(-50%,-50%);font:italic 700 4.19175cqw/1 "Roboto",Arial,sans-serif;text-shadow:0 .039em 0 rgb(23 20 51 / 50%)}
+.event-only-shell .reward-bars__title>span{color:var(--rb-accent)}
+.event-only-shell .event-content{padding-top:36px !important;background:transparent !important}
