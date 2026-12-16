@@ -20,6 +20,10 @@ const eventBackgroundImage = assetUrl("Background-6.webp");
 const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/Collect.webp");
+const loginArtwork = assetUrl("LG/lg.webp");
+const loginTwitter = assetUrl("LG/twitter.webp");
+const loginFacebook = assetUrl("LG/facebook.webp");
+const loginGoogle = assetUrl("LG/google.webp");
 
 const providers: { name: Provider; label: string; mark: string }[] = [
   { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
@@ -38,7 +42,8 @@ export default function App() {
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [playerId, setPlayerId] = useState("");
   const [playerName, setPlayerName] = useState("");
-  const [consent, setConsent] = useState(false);
+  const [consent, setConsent] = useState(true);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [website, setWebsite] = useState("");
   const [sending, setSending] = useState(false);
   const [, setNotice] = useState("");
@@ -59,7 +64,11 @@ export default function App() {
       miravixImage,
       eventBackgroundImage,
       popupBaseImage,
-      popupCloseImage
+      popupCloseImage,
+      loginArtwork,
+      loginTwitter,
+      loginFacebook,
+      loginGoogle
     ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
@@ -206,7 +215,7 @@ export default function App() {
       <audio ref={audioRef} src={assetUrl("audio/Always.mp3")} loop preload="auto" autoPlay />
       <audio ref={tapAudioRef} src={assetUrl("audio/Tap Sound.mp3")} preload="auto" />
       {loading ? <LoadingScreen /> : (
-    <main className={"app-shell" + (step === "spin" ? " event-only-shell" : "")}>
+    <main className={"app-shell" + (step === "spin" ? " event-only-shell" : step === "login" ? " lg-flow-shell" : "")}>
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <header className="topbar">
         <a className="brand" href="/" aria-label="iQOO Esports home">
@@ -274,45 +283,54 @@ export default function App() {
         )}
 
         {step === "login" && (
-          <motion.section key="login" className="main-panel login-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-            <button className="back-link" onClick={() => setStep("spin")}><ArrowLeft size={15} /> BACK TO EVENT</button>
-            <div className="section-heading login-heading">
-              <div><span className="kicker">PLAYER DETAILS</span><h2>PLAYER <em>VERIFICATION</em></h2></div>
-              <div className="round-status"><i /> PLAYER ACCOUNT</div>
-            </div>
-            <div className="login-grid">
-              <div className="login-intro">
-                <div className="login-emblem"><LockKeyhole size={28} /></div>
-                <h3>ONE MORE<br /><em>STEP.</em></h3>
-                <p>Choose an account option and enter your BGMI player details. The selected option is a contact preference, not a social sign-in.</p>
-                <div className="privacy-note"><ShieldCheck size={16} /><span>Your Google, Facebook or X password and OTP are never requested.</span></div>
+          <motion.section key="login" className="main-panel login-panel lg-login-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+            <div className="lg-screen" aria-label="Choose an account option">
+              <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
+              <button className="lg-layer lg-card lg-x" type="button" aria-label="Continue with X" onClick={() => setSelectedProvider("Twitter")}>
+                <img src={loginTwitter} alt="" draggable={false} />
+              </button>
+              <button className="lg-layer lg-card lg-fb" type="button" aria-label="Continue with Facebook" onClick={() => setSelectedProvider("Facebook")}>
+                <img src={loginFacebook} alt="" draggable={false} />
+              </button>
+              <button className="lg-layer lg-card lg-google" type="button" aria-label="Continue with Google" onClick={() => setSelectedProvider("Google")}>
+                <img src={loginGoogle} alt="" draggable={false} />
+              </button>
+
+              <div className="lg-terms" aria-hidden="true">
+                <div className="lg-layer lg-shade" />
+                <span className="lg-layer lg-type lg-privacy-copy">I have read and agree to the</span>
+                <span className="lg-layer lg-type lg-title lg-privacy-title">Privacy Policy</span>
+                <span className="lg-layer lg-type lg-service-copy">I have read and agree to the</span>
+                <span className="lg-layer lg-type lg-title lg-service-title">Terms of Service</span>
               </div>
+              <div className="lg-choice lg-privacy">
+                <input aria-label="Agree to Privacy Policy" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                <span className="lg-layer lg-diamond" />
+              </div>
+              <div className="lg-choice lg-service">
+                <input aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
+                <span className="lg-layer lg-diamond" />
+              </div>
+            </div>
+
+            <div className="lg-details-panel">
               <div className="form-card">
-                <span className="form-kicker">SELECT LOGIN METHOD</span>
-                <div className="provider-list">
-                  {providers.map((provider) => (
-                    <button type="button" key={provider.name} className={"provider-button" + (selectedProvider === provider.name ? " selected" : "")} onClick={() => setSelectedProvider(provider.name)}>
-                      <span className={"provider-mark provider-" + provider.name.toLowerCase()}>{provider.mark}</span>
-                      <span>{provider.label}</span>
-                      {selectedProvider === provider.name && <CheckCircle2 size={17} className="provider-check" />}
-                    </button>
-                  ))}
-                </div>
+                <span className="form-kicker">PLAYER INFORMATION</span>
+                <div className="lg-selected-provider">SELECTED OPTION: <b>{selectedProvider === "Twitter" ? "X / TWITTER" : selectedProvider.toUpperCase()}</b></div>
                 <form className="player-form" onSubmit={submitPlayerDetails}>
-                  <div className="form-kicker">BGMI PLAYER INFORMATION</div>
                   <label htmlFor="player-id">BGMI PLAYER ID <span className="testing-tag">REQUIRED</span></label>
                   <input id="player-id" value={playerId} onChange={(e) => setPlayerId(e.target.value.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32))} inputMode="text" autoComplete="off" placeholder="Enter BGMI Player ID" required minLength={5} maxLength={32} />
                   <label htmlFor="player-name">IN-GAME NAME</label>
                   <input id="player-name" value={playerName} onChange={(e) => setPlayerName(e.target.value.slice(0, 24))} autoComplete="off" placeholder="Enter your in-game name" required minLength={2} maxLength={24} />
-                  <label className="consent-row"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required /><span>I agree to submit these player details to the event team for eligibility verification.</span></label>
                   <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></div>
-                  <button className="primary-button submit-button" type="submit" disabled={sending || !consent}>
+                  <button className="primary-button submit-button" type="submit" disabled={sending || !consent || !termsAccepted}>
                     {sending ? "SUBMITTING..." : "SUBMIT PLAYER DETAILS"} <ArrowRight size={18} />
                   </button>
-                  <p className="form-footnote">Your BGMI Player ID, in-game name and selected contact option are sent to the event team for review. No player profile is created on this page.</p>
+                  <p className="form-footnote">Your BGMI Player ID, in-game name and selected contact option are sent to the event team for review. No Google, Facebook or X password or OTP is requested.</p>
                 </form>
               </div>
             </div>
+            <button className="back-link lg-back-link" onClick={() => setStep("spin")}><ArrowLeft size={15} /> BACK TO EVENT</button>
           </motion.section>
         )}
 
@@ -342,7 +360,7 @@ export default function App() {
               <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
                 <img src={popupCloseImage} alt="" draggable={false} />
               </button>
-              <button className="collect-button" type="button" aria-label="Collect selected reward">
+              <button className="collect-button" type="button" aria-label="Continue to account options" onClick={() => { closeRewardModal(); setStep("login"); }}>
                 <img src={popupCollectImage} alt="" draggable={false} />
               </button>
             </motion.section>
