@@ -51,8 +51,15 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      try { const fresh = await fetch(request); if (fresh.ok) await cache.put("/", fresh.clone()); return fresh; }
-      catch { return (await cache.match(request)) || (await cache.match("/")) || Response.error(); }
+      const cachedPage = await cache.match("/");
+      if (cachedPage) return cachedPage;
+      try {
+        const fresh = await fetch(request);
+        if (fresh.ok) await cache.put("/", fresh.clone());
+        return fresh;
+      } catch {
+        return Response.error();
+      }
     })());
     return;
   }
