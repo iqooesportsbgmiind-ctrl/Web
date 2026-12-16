@@ -1565,3 +1565,130 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell{min-height:0 !important;height:auto !important;padding-bottom:0 !important;}
 .event-only-shell .event-background-gap{display:block;position:relative;z-index:2;flex:0 0 50px;height:50px;min-height:50px;margin-top:-20px;background:transparent;pointer-events:none;}
 .event-only-shell .home-bottom-art{display:block;position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:none;height:auto;margin:0 auto;padding:0;border:0;object-fit:contain;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none;}
+
+/* LG account-choice screen: 2048 x 936 reference artwork with proportionally mapped controls. */
+.lg-flow-shell{
+  min-height:100svh;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:24px 18px 48px;
+  background:#0a1e39;
+}
+.lg-flow-shell>.ambient,
+.lg-flow-shell>.topbar,
+.lg-flow-shell>.hero,
+.lg-flow-shell>.footer{display:none!important}
+.lg-flow-shell .lg-login-panel{
+  width:min(100%,1100px);
+  max-width:1100px;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.lg-flow-shell .lg-screen{
+  position:relative;
+  display:block;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:100%;
+  height:auto;
+  aspect-ratio:2048 / 936;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  overflow:hidden;
+  container-type:inline-size;
+  background:#0a1e39;
+  line-height:1;
+}
+.lg-flow-shell .lg-art,
+.lg-flow-shell .lg-layer{
+  position:absolute;
+  display:block;
+  box-sizing:border-box;
+  margin:0;
+  border:0;
+  padding:0;
+  max-width:none;
+  max-height:none;
+  min-width:0;
+  min-height:0;
+  border-radius:0;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+  -webkit-touch-callout:none;
+}
+.lg-flow-shell .lg-art{inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.lg-flow-shell .lg-layer{
+  left:calc(100% * var(--x) / 2048);
+  top:calc(100% * var(--y) / 936);
+  width:calc(100% * var(--w) / 2048);
+  height:calc(100% * var(--h) / 936);
+}
+.lg-flow-shell .lg-card{--y:681;--w:284;--h:76;z-index:2;overflow:hidden;background:transparent;cursor:pointer;line-height:0}
+.lg-flow-shell .lg-card img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.lg-flow-shell .lg-x{--x:582}
+.lg-flow-shell .lg-fb{--x:883}
+.lg-flow-shell .lg-google{--x:1183}
+.lg-flow-shell .lg-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lg-flow-shell .lg-terms,.lg-flow-shell .lg-choice{position:absolute;display:block;inset:0;padding:0;margin:0;border:0;pointer-events:none}
+.lg-flow-shell .lg-shade{
+  --x:468;--y:853;--w:1112;--h:60;
+  background:linear-gradient(90deg,rgba(0,3,10,0),rgba(0,3,10,.45) 8%,rgba(0,3,10,.48) 50%,rgba(0,3,10,.45) 92%,rgba(0,3,10,0));
+}
+.lg-flow-shell .lg-choice input{
+  position:absolute;--y:832;--h:101;
+  appearance:none;-webkit-appearance:none;opacity:0;z-index:4;
+  cursor:pointer;pointer-events:auto;touch-action:manipulation;
+}
+.lg-flow-shell .lg-privacy input{--x:515;--w:518}
+.lg-flow-shell .lg-service input{--x:1033;--w:509}
+.lg-flow-shell .lg-diamond{
+  --y:864.5;--w:36;--h:36;
+  --shape:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  clip-path:var(--shape);
+  background:rgba(181,195,219,.25);
+}
+.lg-flow-shell .lg-privacy .lg-diamond{--x:528.75}
+.lg-flow-shell .lg-service .lg-diamond{--x:1044}
+.lg-flow-shell .lg-diamond::before,.lg-flow-shell .lg-diamond::after{content:"";position:absolute;clip-path:var(--shape)}
+.lg-flow-shell .lg-diamond::before{inset:8%;background:rgba(1,7,16,.88)}
+.lg-flow-shell .lg-diamond::after{inset:16.5%}
+.lg-flow-shell .lg-choice input:checked+.lg-diamond::after{background:#15cf92}
+.lg-flow-shell .lg-choice input:focus-visible+.lg-diamond{background:#fff}
+.lg-flow-shell .lg-choice input:active+.lg-diamond::after{filter:brightness(1.15)}
+.lg-flow-shell .lg-type{
+  --y:870;--h:29;--ink:#b5c1cd;
+  white-space:nowrap;overflow:hidden;
+  font:600 .80cqw/1.416cqw 'Arial Narrow',Arial,sans-serif;
+  color:var(--ink);text-align:center;
+}
+.lg-flow-shell .lg-title{--ink:#9cc4ee;text-decoration:underline;text-underline-offset:.1em}
+.lg-flow-shell .lg-privacy-copy{--x:573;--w:291}
+.lg-flow-shell .lg-privacy-title{--x:872;--w:151}
+.lg-flow-shell .lg-service-copy{--x:1089;--w:251}
+.lg-flow-shell .lg-service-title{--x:1347;--w:177}
+.lg-flow-shell .lg-details-panel{width:min(100%,620px);margin:24px auto 0}
+.lg-flow-shell .lg-details-panel .form-card{padding:22px}
+.lg-flow-shell .lg-selected-provider{margin:13px 0 16px;color:#aeb9c2;font-size:9px;letter-spacing:1px}
+.lg-flow-shell .lg-selected-provider b{color:#f1d28a}
+.lg-flow-shell .lg-details-panel .player-form{border-top:0;padding-top:0}
+.lg-flow-shell .lg-back-link{display:flex;margin:20px auto 0}
+@media(max-width:600px){
+  .lg-flow-shell{padding:12px 8px 30px}
+  .lg-flow-shell .lg-details-panel .form-card{padding:15px}
+}
+@media(forced-colors:active){
+  .lg-flow-shell .lg-type,.lg-flow-shell .lg-diamond{forced-color-adjust:none}
+  .lg-flow-shell .lg-type{--ink:#fff}
+}
+.lg-flow-shell img,.lg-flow-shell button,.lg-flow-shell .lg-screen{
+  -webkit-user-select:none!important;user-select:none!important;
+  -webkit-touch-callout:none!important;
+}
+.lg-flow-shell img{-webkit-user-drag:none!important;pointer-events:none}
+
