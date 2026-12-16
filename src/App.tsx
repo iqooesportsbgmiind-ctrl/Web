@@ -25,7 +25,6 @@ export default function App() {
   
   const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
   const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
-  const [collectedCards, setCollectedCards] = useState<number[]>([]);
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [floatingCard, setFloatingCard] = useState<{ id: number; left: number; top: number; width: number; height: number } | null>(null);
@@ -44,15 +43,27 @@ export default function App() {
 
   useEffect(() => {
     let alive = true;
-    const started = performance.now();
-    fetch("/api/event", { headers: { Accept: "application/json" } })
+    const cardAssets = Array.from({ length: 6 }, (_, index) =>
+      "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/Card-" + String(index + 1).padStart(2, "0") + ".webp"
+    );
+    const assetsToLoad = [
+      ...cardAssets,
+      "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Cards/Cards-Button.webp",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png"
+    ];
+    const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve();
+      image.onerror = () => resolve();
+      image.src = src;
+      if (image.complete) resolve();
+    })));
+    const eventLoad = fetch("/api/event", { headers: { Accept: "application/json" } })
       .then((r) => r.ok ? r.json() as Promise<EventStatus> : Promise.reject(new Error("status unavailable")))
       .then((data) => { if (alive) setStatus(data); })
-      .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); })
-      .finally(() => {
-        const remaining = Math.max(0, 1450 - (performance.now() - started));
-        window.setTimeout(() => { if (alive) setLoading(false); }, remaining);
-      });
+      .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); });
+    Promise.allSettled([imageLoad, eventLoad, document.fonts?.ready || Promise.resolve()])
+      .finally(() => { if (alive) setLoading(false); });
     return () => { alive = false; };
   }, []);
 
@@ -140,7 +151,6 @@ export default function App() {
 
   function confirmCollect() {
     if (selectedCardId === null) return;
-    setCollectedCards((current) => current.includes(selectedCardId) ? current : [...current, selectedCardId]);
     closeRewardModal();
   }
 
@@ -248,9 +258,8 @@ export default function App() {
                       <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
                         {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
                       </div>
-                      <button className={"collect-btn" + (collectedCards.includes(card.id) ? " collected" : "")} type="button" onClick={(event) => handleCollect(card.id, event)} disabled={collectedCards.includes(card.id) || floatingCard !== null} aria-label={collectedCards.includes(card.id) ? "Reward collected" : "Collect reward"}>
+                      <button className="collect-btn" type="button" onClick={(event) => handleCollect(card.id, event)} disabled={floatingCard !== null} aria-label="Collect reward">
                         <img src={assetBase + "Cards-Button.webp"} alt="" draggable={false} />
-                        {collectedCards.includes(card.id) && <span className="collect-state-label">Collected</span>}
                       </button>
                     </div>
                   ))}
