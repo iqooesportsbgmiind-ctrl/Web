@@ -244,7 +244,7 @@ export default function App() {
           <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
               <div className="event-banner"><img src={miravixImage} alt="Miravix event artwork" draggable={false} /></div>
-              <section className="reward-bars" aria-label="Event reward information">
+              <section className="reward-bars" aria-label="Event reward information" onCopy={(event) => event.preventDefault()} onCut={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <div className="reward-bars__gold">
                   <span className="reward-bars__label">Rewards will be available until</span>
                   <span className="reward-bars__timer"><Clock3 aria-hidden="true" /><span className="reward-bars__time">{timerHours} : {timerMinutes} : {timerSeconds}</span></span>
