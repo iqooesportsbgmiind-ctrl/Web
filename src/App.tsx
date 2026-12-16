@@ -14,7 +14,7 @@ type EventStatus = {
 type Provider = "Google" | "Facebook" | "Twitter";
 
 const assetUrl = (path: string) =>
-  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-2`;
+  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
