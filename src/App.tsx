@@ -96,13 +96,16 @@ export default function App() {
       tapAudio.currentTime = 0;
       void tapAudio.play().catch(() => undefined);
     };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element && event.target.closest("button, a, input, select, textarea, [role='button']")) playTap();
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest("button")) playTap();
     };
-    document.addEventListener("pointerdown", playTap, true);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element && event.target.closest("button")) playTap();
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
     document.addEventListener("keydown", onKeyDown, true);
     return () => {
-      document.removeEventListener("pointerdown", playTap, true);
+      document.removeEventListener("pointerdown", onPointerDown, true);
       document.removeEventListener("keydown", onKeyDown, true);
     };
   }, []);
@@ -270,7 +273,7 @@ export default function App() {
                   {eventCards.map((card) => (
                     <div className="bgmi-card" data-id={card.id} key={card.id}>
                       <div className={"card-image-box" + (card.image ? "" : " " + card.fallback)}>
-                        {card.image ? <img src={card.image} alt={"Reward " + card.id} draggable={false} /> : null}
+                        {card.image ? <img src={card.image} alt="" aria-hidden="true" draggable={false} /> : null}
                       </div>
                       <button className="collect-btn" type="button" onClick={(event) => handleCollect(card.id, event)} disabled={floatingCard !== null} aria-label="Collect reward">
                         <img src={assetBase + "Cards-Button.webp"} alt="" draggable={false} />
