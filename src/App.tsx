@@ -107,6 +107,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const protectRewardImages = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('.event-only-shell .card-image-box img, .event-only-shell .collect-btn img')) event.preventDefault();
+    };
+    document.addEventListener('contextmenu', protectRewardImages);
+    document.addEventListener('dragstart', protectRewardImages);
+    return () => {
+      document.removeEventListener('contextmenu', protectRewardImages);
+      document.removeEventListener('dragstart', protectRewardImages);
+    };
+  }, []);
+
+  useEffect(() => {
     const timer = window.setInterval(() => setSecondsLeft((current) => Math.max(0, current - 1)), 1000);
     return () => window.clearInterval(timer);
   }, []);
