@@ -1340,6 +1340,7 @@ button{-webkit-tap-highlight-color:transparent}
   position:absolute;
   left:90.234375%;
   top:1.704545%;
+  transform:translate(3px, 2px);
   width:6.347656%;
   height:9.232955%;
   display:block;
