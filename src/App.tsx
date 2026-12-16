@@ -11,12 +11,12 @@ type EventStatus = {
 };
 
 const assetUrl = (path: string) =>
-  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
+  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-5`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
-const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
+const popupBaseImage = assetUrl("Confirmation/popup.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
-const popupCollectImage = assetUrl("Confirmation/Collect.webp");
+const popupCollectImage = assetUrl("Confirmation/button.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const loginTwitter = assetUrl("LG/twitter.webp");
 const loginFacebook = assetUrl("LG/facebook.webp");
