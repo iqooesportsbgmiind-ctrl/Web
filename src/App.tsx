@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
-  LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
+  Clock3, LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -247,7 +247,7 @@ export default function App() {
               <section className="reward-bars" aria-label="Event reward information">
                 <div className="reward-bars__gold">
                   <span className="reward-bars__label">Rewards will be available until</span>
-                  <span className="reward-bars__timer">{timerHours} : {timerMinutes} : {timerSeconds}</span>
+                  <span className="reward-bars__timer"><Clock3 aria-hidden="true" /><span className="reward-bars__time">{timerHours} : {timerMinutes} : {timerSeconds}</span></span>
                 </div>
                 <div className="reward-bars__indigo">
                   <span className="reward-bars__title">LIMITED TIME OFFER <span>HURRY UP!</span></span>
