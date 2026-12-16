@@ -1504,24 +1504,3 @@ button{-webkit-tap-highlight-color:transparent}
   position:relative;
   z-index:1;
 }
-
-
-/* Reduce each homepage reward card by 20px; its image and Collect plate
-   share the same card width and therefore stay perfectly aligned. */
-.event-only-shell .cards-grid .bgmi-card{
-  width:calc(100% - 20px);
-  justify-self:center;
-}
-
-
-/* Match horizontal reward-card spacing to the 20px vertical spacing. */
-.event-only-shell .cards-grid{
-  column-gap:20px !important;
-  row-gap:20px !important;
-}
-@media(max-width:600px){
-  .event-only-shell .cards-grid{
-    column-gap:20px !important;
-    row-gap:20px !important;
-  }
-}
