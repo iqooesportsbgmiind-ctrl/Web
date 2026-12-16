@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
-  LockKeyhole, ShieldCheck, Volume2, VolumeX, Zap
+  LockKeyhole, ShieldCheck, Volume2, VolumeX, X, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -14,7 +14,7 @@ type EventStatus = {
 type Provider = "Google" | "Facebook" | "Twitter";
 
 const assetUrl = (path: string) =>
-  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-1`;
+  `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-2`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
@@ -119,7 +119,7 @@ export default function App() {
   useEffect(() => {
     const protectRewardImages = (event: Event) => {
       const target = event.target;
-      if (target instanceof Element && target.closest('.event-only-shell .card-image-box, .event-only-shell .collect-btn')) event.preventDefault();
+      if (target instanceof Element && target.closest('.event-only-shell img, .event-only-shell .card-image-box, .event-only-shell .collect-btn, .event-only-shell .notification-popup')) event.preventDefault();
     };
     document.addEventListener('contextmenu', protectRewardImages);
     document.addEventListener('dragstart', protectRewardImages);
