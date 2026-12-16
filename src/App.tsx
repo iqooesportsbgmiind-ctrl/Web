@@ -68,9 +68,19 @@ export default function App() {
       .then((r) => r.ok ? r.json() as Promise<EventStatus> : Promise.reject(new Error("status unavailable")))
       .then((data) => { if (alive) setStatus(data); })
       .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); });
+    // Asset/network/font failures must never prevent the homepage from mounting.
+    const loadingDeadline = window.setTimeout(() => {
+      if (alive) setLoading(false);
+    }, 4500);
     Promise.allSettled([imageLoad, eventLoad, document.fonts?.ready || Promise.resolve()])
-      .finally(() => { if (alive) setLoading(false); });
-    return () => { alive = false; };
+      .finally(() => {
+        window.clearTimeout(loadingDeadline);
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+      window.clearTimeout(loadingDeadline);
+    };
   }, []);
 
   useEffect(() => {
