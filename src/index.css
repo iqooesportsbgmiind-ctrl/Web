@@ -1523,6 +1523,8 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .event-banner img{position:relative;z-index:1}
 .event-only-shell .reward-bars,.event-only-shell .event-content{position:relative;z-index:2}
 .event-only-shell .reward-bars{
+  -webkit-user-select:none !important;user-select:none !important;-webkit-touch-callout:none;
+  -webkit-user-drag:none;
  --rb-gap:11.594203%;--rb-ink:#201909;--rb-accent:#ffcd55;
  display:flex;flex-direction:column;container-type:inline-size;width:100%;max-width:897px;margin:0 auto;padding:0;border:0;box-sizing:border-box;
  text-align:left;text-transform:none;letter-spacing:normal;word-spacing:normal;white-space:nowrap;font-synthesis:none;
