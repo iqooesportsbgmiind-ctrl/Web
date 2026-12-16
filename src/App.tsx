@@ -137,7 +137,7 @@ export default function App() {
     { id: 6, image: assetBase + "Card-06.webp", fallback: "bg-dark-red" }
   ];
   function handleCollect(cardId: number, event: MouseEvent<HTMLButtonElement>) {
-    if (collectedCards.includes(cardId) || floatingCard) return;
+    if (floatingCard) return;
     const imageBox = event.currentTarget.closest(".bgmi-card")?.querySelector(".card-image-box");
     const rect = imageBox?.getBoundingClientRect();
     if (!rect) { setSelectedCardId(cardId); setModalVisible(true); return; }
