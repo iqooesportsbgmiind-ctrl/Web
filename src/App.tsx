@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowLeft, ArrowRight, CheckCircle2,
   Clock3, ShieldCheck, Volume2, VolumeX, Zap
 } from "lucide-react";
 
@@ -11,15 +10,11 @@ type EventStatus = {
   integrations?: { authentication?: string; rewards?: string; emailDelivery?: string };
 };
 
-type Provider = "Google" | "Facebook" | "Twitter";
-
 const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
-const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
-const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const loginTwitter = assetUrl("LG/twitter.webp");
 const loginFacebook = assetUrl("LG/facebook.webp");
@@ -31,19 +26,12 @@ export default function App() {
   const [status, setStatus] = useState<EventStatus | null>(null);
   const [loading, setLoading] = useState(true);
   
-  const [step, setStep] = useState<"spin" | "login" | "pending">("spin");
-  const [selectedProvider, setSelectedProvider] = useState<Provider>("Google");
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
-  const [playerId, setPlayerId] = useState("");
-  const [playerName, setPlayerName] = useState("");
   const [consent, setConsent] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const [website, setWebsite] = useState("");
-  const [sending, setSending] = useState(false);
   const [, setNotice] = useState("");
-  const [reference, setReference] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -56,10 +44,8 @@ export default function App() {
     const assetsToLoad = [...new Set([
       ...cardAssets,
       assetUrl("Cards/Cards-Button.webp"),
-      popupCollectImage,
       miravixImage,
       eventBackgroundImage,
-      popupBaseImage,
       popupCloseImage,
       loginArtwork,
       loginTwitter,
@@ -178,40 +164,12 @@ export default function App() {
   }
 
   const eventName = status?.name || "iQOO ESPORTS EVENT";
-  async function submitPlayerDetails(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setNotice("");
-    try {
-      const response = await fetch("/api/registration", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          provider: selectedProvider,
-          playerId: playerId.trim(),
-          playerName: playerName.trim(),
-          consent,
-          website
-        })
-      });
-      const data = await response.json() as { ok?: boolean; message?: string; reference?: string; code?: string };
-      if (!response.ok || !data.ok) throw new Error(data.message || data.code || "Submission could not be completed.");
-      setReference(data.reference || "");
-      setStep("pending");
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Unable to submit details. Please try again.");
-    } finally {
-      setSending(false);
-    }
-  }
-
   return (
     <>
       <audio ref={audioRef} src={assetUrl("audio/Always.mp3")} loop preload="auto" autoPlay />
       <audio ref={tapAudioRef} src={assetUrl("audio/Tap Sound.mp3")} preload="auto" />
       {loading ? <LoadingScreen /> : (
-    <main className={"app-shell" + (step === "spin" ? " event-only-shell" : step === "login" ? " lg-flow-shell" : "")}>
+    <main className="app-shell event-only-shell">
       <div className="ambient ambient-a" /><div className="ambient ambient-b" />
       <header className="topbar">
         <a className="brand" href="/" aria-label="iQOO Esports home">
@@ -245,8 +203,7 @@ export default function App() {
       </section>
 
       <AnimatePresence mode="wait">
-        {step === "spin" && (
-          <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+        {          <motion.section key="spin" className="main-panel event-cards-shell" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
             <div className="event-panel">
               <div className="event-banner"><img src={miravixImage} alt="Miravix event artwork" draggable={false} /></div>
               <section className="reward-bars" aria-label="Event reward information" onCopy={(event) => event.preventDefault()} onCut={(event) => event.preventDefault()} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
@@ -276,89 +233,36 @@ export default function App() {
               <img className="home-bottom-art" src={assetUrl("Home.Bottom.webp")} alt="" draggable={false} />
             </div>
           </motion.section>
-        )}
 
-        {step === "login" && (
-          <motion.section key="login" className="main-panel login-panel lg-login-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-            <div className="lg-screen" aria-label="Choose an account option">
-              <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
-              <button className="lg-layer lg-card lg-x" type="button" aria-label="Continue with X" onClick={() => setSelectedProvider("Twitter")}>
-                <img src={loginTwitter} alt="" draggable={false} />
-              </button>
-              <button className="lg-layer lg-card lg-fb" type="button" aria-label="Continue with Facebook" onClick={() => setSelectedProvider("Facebook")}>
-                <img src={loginFacebook} alt="" draggable={false} />
-              </button>
-              <button className="lg-layer lg-card lg-google" type="button" aria-label="Continue with Google" onClick={() => setSelectedProvider("Google")}>
-                <img src={loginGoogle} alt="" draggable={false} />
-              </button>
-
-              <div className="lg-terms" aria-hidden="true">
-                <div className="lg-layer lg-shade" />
-                <span className="lg-layer lg-type lg-privacy-copy">I have read and agree to the</span>
-                <span className="lg-layer lg-type lg-title lg-privacy-title">Privacy Policy</span>
-                <span className="lg-layer lg-type lg-service-copy">I have read and agree to the</span>
-                <span className="lg-layer lg-type lg-title lg-service-title">Terms of Service</span>
-              </div>
-              <div className="lg-choice lg-privacy">
-                <input className="lg-layer" aria-label="Agree to Privacy Policy" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                <span className="lg-layer lg-diamond" />
-              </div>
-              <div className="lg-choice lg-service">
-                <input className="lg-layer" aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
-                <span className="lg-layer lg-diamond" />
-              </div>
-            </div>
-
-            <div className="lg-details-panel">
-              <div className="form-card">
-                <span className="form-kicker">PLAYER INFORMATION</span>
-                <div className="lg-selected-provider">SELECTED OPTION: <b>{selectedProvider === "Twitter" ? "X / TWITTER" : selectedProvider.toUpperCase()}</b></div>
-                <form className="player-form" onSubmit={submitPlayerDetails}>
-                  <label htmlFor="player-id">BGMI PLAYER ID <span className="testing-tag">REQUIRED</span></label>
-                  <input id="player-id" value={playerId} onChange={(e) => setPlayerId(e.target.value.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32))} inputMode="text" autoComplete="off" placeholder="Enter BGMI Player ID" required minLength={5} maxLength={32} />
-                  <label htmlFor="player-name">IN-GAME NAME</label>
-                  <input id="player-name" value={playerName} onChange={(e) => setPlayerName(e.target.value.slice(0, 24))} autoComplete="off" placeholder="Enter your in-game name" required minLength={2} maxLength={24} />
-                  <div className="honeypot" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></div>
-                  <button className="primary-button submit-button" type="submit" disabled={sending || !consent || !termsAccepted}>
-                    {sending ? "SUBMITTING..." : "SUBMIT PLAYER DETAILS"} <ArrowRight size={18} />
-                  </button>
-                  <p className="form-footnote">Your BGMI Player ID, in-game name and selected contact option are sent to the event team for review. No Google, Facebook or X password or OTP is requested.</p>
-                </form>
-              </div>
-            </div>
-            <button className="back-link lg-back-link" onClick={() => setStep("spin")}><ArrowLeft size={15} /> BACK TO EVENT</button>
-          </motion.section>
-        )}
-
-        {step === "pending" && (
-          <motion.section key="pending" className="main-panel pending-panel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-            <div className="pending-icon"><CheckCircle2 size={34} /></div>
-            <span className="kicker">SUBMISSION STATUS</span>
-            <h2>DETAILS <em>SUBMITTED.</em></h2>
-            <p>Your details have reached the event inbox and are now awaiting event-team review. Watch for an update using your submission reference.</p>
-            <div className="pending-reference">SUBMISSION REF <b>{reference || "RECEIVED"}</b></div>
-            <div className="pending-disclaimer"><ShieldCheck size={16} /> REWARD STATUS • AWAITING EVENT-TEAM CONFIRMATION</div>
-            <button className="secondary-button" onClick={() => { setStep("spin"); }}>RETURN TO EVENT <ArrowRight size={16} /></button>
-          </motion.section>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {selectedCardId !== null && modalVisible && (
-          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
-            <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
-              <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
-              {eventCards.find((card) => card.id === selectedCardId)?.image && (
-                <div className="reward-card-glow">
-                  <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
+          <motion.div className="reward-modal-backdrop lg-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+            <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
+              <div className="lg-screen lg-popup-screen">
+                <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
+                <div className="lg-layer lg-card lg-x"><img src={loginTwitter} alt="" draggable={false} /></div>
+                <div className="lg-layer lg-card lg-fb"><img src={loginFacebook} alt="" draggable={false} /></div>
+                <div className="lg-layer lg-card lg-google"><img src={loginGoogle} alt="" draggable={false} /></div>
+                <div className="lg-terms" aria-hidden="true">
+                  <div className="lg-layer lg-shade" />
+                  <span className="lg-layer lg-type lg-privacy-copy">I have read and agree to the</span>
+                  <span className="lg-layer lg-type lg-title lg-privacy-title">Privacy Policy</span>
+                  <span className="lg-layer lg-type lg-service-copy">I have read and agree to the</span>
+                  <span className="lg-layer lg-type lg-title lg-service-title">Terms of Service</span>
                 </div>
-              )}
-              <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
-                <img src={popupCloseImage} alt="" draggable={false} />
-              </button>
-              <button className="collect-button" type="button" aria-label="Continue to account options" onClick={() => { closeRewardModal(); setStep("login"); }}>
-                <img src={popupCollectImage} alt="" draggable={false} />
-              </button>
+                <div className="lg-choice lg-privacy">
+                  <input className="lg-layer" aria-label="Agree to Privacy Policy" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  <span className="lg-layer lg-diamond" />
+                </div>
+                <div className="lg-choice lg-service">
+                  <input className="lg-layer" aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
+                  <span className="lg-layer lg-diamond" />
+                </div>
+                <button className="close-button" type="button" aria-label="Close account options" onClick={closeRewardModal}>
+                  <img src={popupCloseImage} alt="" draggable={false} />
+                </button>
+              </div>
             </motion.section>
           </motion.div>
         )}
