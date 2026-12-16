@@ -1179,7 +1179,7 @@ button{-webkit-tap-highlight-color:transparent}
   position:fixed;
   z-index:-2;
   inset:-54px;
-  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-1");
+  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-2");
   background-size:cover;
   background-position:center;
   filter:blur(42px) brightness(.62) saturate(1.15);
@@ -1268,7 +1268,8 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .event-only-shell .notification-popup{
   position:relative;
-  width:min(100%,760px);
+  width:min(100%,760px,calc((100svh - 36px) * 16 / 11));
+  max-height:calc(100svh - 36px);
   aspect-ratio:16 / 11;
   flex:0 1 auto;
   overflow:hidden;
