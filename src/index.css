@@ -1117,12 +1117,13 @@ button{-webkit-tap-highlight-color:transparent}
 }
 
 
-/* Reference-video card-grid glow: one continuous diagonal light sweep across all six reward cards. */
+/* Homepage reward-grid sweep, tracked to the supplied 60fps reference:
+   a broad diagonal glass-like beam crosses all six cards together, then rests before looping. */
 @keyframes referenceRewardGridSweep{
-  0%,4%{left:-18%;opacity:0}
-  8%{opacity:.9}
-  31%{left:112%;opacity:.9}
-  34%,100%{left:112%;opacity:0}
+  0%,4%{left:-42%;opacity:0}
+  8%{left:-30%;opacity:.92}
+  34%{left:112%;opacity:.92}
+  38%,100%{left:112%;opacity:0}
 }
 .event-only-shell .cards-grid{
   position:relative;
@@ -1136,22 +1137,25 @@ button{-webkit-tap-highlight-color:transparent}
   content:"";
   position:absolute;
   z-index:5;
-  top:0;
-  left:-18%;
-  width:11%;
-  height:100%;
+  top:-1%;
+  left:-42%;
+  width:34%;
+  height:102%;
   display:block;
   pointer-events:none;
   transform:skewX(-25deg);
   transform-origin:center;
   background:linear-gradient(90deg,
     transparent 0%,
-    #ffffff12 18%,
-    #ffffff55 38%,
-    #ffffffc9 50%,
-    #ffffff70 61%,
-    #ffffff18 82%,
+    #ffb9e51c 12%,
+    #ffffff38 29%,
+    #fff4 40%,
+    #ffffffd9 49%,
+    #fff9 55%,
+    #ffffff60 66%,
+    #ffb9e52b 82%,
     transparent 100%);
+  filter:blur(1.1px);
   mix-blend-mode:screen;
   animation:referenceRewardGridSweep 2.7s linear .55s infinite;
 }
