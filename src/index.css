@@ -1554,3 +1554,5 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .event-only-shell .event-content{padding-top:36px !important;background:transparent !important}
 .event-only-shell .cards-grid{transform:translateY(-20px)}
+/* Keep the background image visible 30px below the last reward card. */
+.event-only-shell{padding-bottom:30px !important}
