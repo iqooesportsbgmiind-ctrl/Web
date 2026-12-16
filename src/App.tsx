@@ -283,9 +283,6 @@ export default function App() {
                   <input className="lg-layer" aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
                   <span className="lg-layer lg-diamond" />
                 </div>
-                <button className="close-button" type="button" aria-label="Close account options" onClick={closeRewardModal}>
-                  <img src={popupCloseImage} alt="" draggable={false} />
-                </button>
               </div>
             </motion.section>
           </motion.div>
