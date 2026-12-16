@@ -304,11 +304,11 @@ export default function App() {
                 <span className="lg-layer lg-type lg-title lg-service-title">Terms of Service</span>
               </div>
               <div className="lg-choice lg-privacy">
-                <input aria-label="Agree to Privacy Policy" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                <input className="lg-layer" aria-label="Agree to Privacy Policy" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                 <span className="lg-layer lg-diamond" />
               </div>
               <div className="lg-choice lg-service">
-                <input aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
+                <input className="lg-layer" aria-label="Agree to Terms of Service" type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} />
                 <span className="lg-layer lg-diamond" />
               </div>
             </div>
