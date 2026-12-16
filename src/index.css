@@ -1512,7 +1512,7 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* New Background-6 asset: full width, natural ratio, top-centred and uncropped below Miravix. */
 .event-only-shell::before,.event-only-shell::after{content:none !important;display:none !important}
-.event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important;clip-path:inset(0 0 -80px 0)}
+.event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important;clip-path:inset(0 0 -110px 0)}
 .event-only-shell .event-banner{position:relative;z-index:auto !important;isolation:auto !important;overflow:visible !important}
 .event-only-shell .event-banner::after{
  content:"" !important;display:block !important;position:absolute;z-index:0;top:calc(100% - 20px);left:0;width:100%;
@@ -1553,3 +1553,4 @@ button{-webkit-tap-highlight-color:transparent}
   mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 5px,#000 10px,#000 calc(100% - 10px),rgba(0,0,0,.5) calc(100% - 5px),transparent 100%);
 }
 .event-only-shell .event-content{padding-top:36px !important;background:transparent !important}
+.event-only-shell .cards-grid{transform:translateY(-20px)}
