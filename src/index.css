@@ -1163,3 +1163,209 @@ button{-webkit-tap-highlight-color:transparent}
   display:none !important;
   content:none !important;
 }
+
+
+/* Miravix homepage artwork, matching blurred backdrop and full-width yellow timer strip. */
+.event-only-shell{
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  min-height:100svh;
+  padding:0;
+  background:transparent !important;
+}
+.event-only-shell::before{
+  content:"";
+  position:fixed;
+  z-index:-2;
+  inset:-54px;
+  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-1");
+  background-size:cover;
+  background-position:center;
+  filter:blur(42px) brightness(.62) saturate(1.15);
+  transform:scale(1.12);
+}
+.event-only-shell::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  background:rgba(0,0,0,.12);
+  pointer-events:none;
+}
+.event-only-shell>.ambient,
+.event-only-shell>.topbar,
+.event-only-shell>.hero,
+.event-only-shell>.footer{display:none !important}
+.event-only-shell .event-cards-shell,
+.event-only-shell .event-panel{
+  width:100%;
+  max-width:none;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0;
+  background:transparent !important;
+}
+.event-only-shell .event-panel{display:flex;flex-direction:column}
+.event-only-shell .event-banner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:auto;
+  min-height:0;
+  flex:0 0 auto;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  background:transparent;
+  line-height:0;
+}
+.event-only-shell .event-banner img{
+  display:block;
+  width:min(100%,680px);
+  height:auto;
+  max-width:100%;
+  object-fit:contain;
+  margin:0 auto;
+  -webkit-user-drag:none;
+  user-select:none;
+  -webkit-user-select:none;
+  pointer-events:none;
+}
+.event-only-shell .top-timer-bar{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:none;
+  height:35px;
+  min-height:35px;
+  margin:0;
+  padding:0 12px;
+  border:0;
+  border-radius:0;
+}
+.event-only-shell .event-content{
+  position:relative;
+  z-index:1;
+  padding:36px 0 0 !important;
+  background:transparent !important;
+}
+.event-only-shell .event-ribbon{margin-top:0}
+.event-only-shell .cards-grid{margin-bottom:0}
+
+/* Image-based reward popup. Coordinates are percentages of the 16:11 artwork. */
+.event-only-shell .reward-modal-backdrop{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 50px;
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(3px);
+}
+.event-only-shell .notification-popup{
+  position:relative;
+  width:min(100%,760px);
+  aspect-ratio:16 / 11;
+  flex:0 1 auto;
+  overflow:hidden;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.event-only-shell .popup-base-image{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+}
+.event-only-shell .notification-popup .reward-card{
+  position:absolute;
+  left:39.160156%;
+  top:40.909091%;
+  width:22.265625%;
+  height:34.517045%;
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+}
+.event-only-shell .notification-popup .collect-button{
+  position:absolute;
+  left:36.132813%;
+  top:85.227273%;
+  width:28.320313%;
+  height:11.079545%;
+  display:block;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  line-height:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.event-only-shell .notification-popup .collect-button img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+}
+.event-only-shell .notification-popup .close-button{
+  position:absolute;
+  left:90.234375%;
+  top:1.704545%;
+  width:6.347656%;
+  height:9.232955%;
+  display:block;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  line-height:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.event-only-shell .notification-popup .close-button img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-user-drag:none;
+}
+.event-only-shell .notification-popup button:active{transform:scale(.97);filter:brightness(.92)}
+@media(max-width:520px){
+  .event-only-shell .reward-modal-backdrop{padding:18px 50px}
+  .event-only-shell .notification-popup{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .event-only-shell .notification-popup,
+  .event-only-shell .notification-popup button{transition:none;animation:none}
+}
