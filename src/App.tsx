@@ -28,6 +28,7 @@ export default function App() {
   
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [modalStage, setModalStage] = useState<"confirmation" | "lg">("confirmation");
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(false);
@@ -140,11 +141,13 @@ export default function App() {
     { id: 6, image: assetUrl("Cards/Card-06.webp"), fallback: "bg-dark-red" }
   ];
   function handleCollect(cardId: number) {
+    setModalStage("confirmation");
     setSelectedCardId(cardId);
     setModalVisible(true);
   }
 
   function closeRewardModal() {
+    setModalStage("confirmation");
     setModalVisible(false);
     setSelectedCardId(null);
   }
@@ -229,13 +232,29 @@ export default function App() {
                 </div>
               </main>
               <div className="event-background-gap" aria-hidden="true" />
-              <img className="home-bottom-art" src={assetUrl("Home.Bottom.webp")} alt="" draggable={false} />
-            </div>
-          </motion.section>
-
+        <AnimatePresence>
+        {selectedCardId !== null && modalVisible && modalStage === "confirmation" && (
+          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+            <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
+              <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
+              {eventCards.find((card) => card.id === selectedCardId)?.image && (
+                <div className="reward-card-glow">
+                  <img className="reward-card" src={eventCards.find((card) => card.id === selectedCardId)!.image} alt="Selected reward" draggable={false} />
+                </div>
+              )}
+              <button className="close-button" type="button" aria-label="Close reward popup" onClick={closeRewardModal}>
+                <img src={popupCloseImage} alt="" draggable={false} />
+              </button>
+              <button className="collect-button" type="button" aria-label="Continue to account options" onClick={() => setModalStage("lg")}>
+                <img src={popupCollectImage} alt="" draggable={false} />
+              </button>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
-        {selectedCardId !== null && modalVisible && (
+        {selectedCardId !== null && modalVisible && modalStage === "lg" && (
           <motion.div className="reward-modal-backdrop lg-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen">
@@ -260,6 +279,12 @@ export default function App() {
                 </div>
                 <button className="close-button" type="button" aria-label="Close account options" onClick={closeRewardModal}>
                   <img src={popupCloseImage} alt="" draggable={false} />
+                </button>
+              </div>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>draggable={false} />
                 </button>
               </div>
             </motion.section>
