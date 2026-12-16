@@ -1,6 +1,6 @@
-const CACHE_NAME = "iqoo-bgmi-site-v3";
+const CACHE_NAME = "iqoo-bgmi-site-v4";
 const CACHE_PREFIX = "iqoo-bgmi-site-";
-const ASSET_VERSION = "20261216-2";
+const ASSET_VERSION = "20261216-3";
 const ASSET_ROOT = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/";
 const PRECACHE_URLS = [
   ...Array.from({ length: 6 }, (_, i) => ASSET_ROOT + "Cards/Card-" + String(i + 1).padStart(2, "0") + ".webp?v=" + ASSET_VERSION),
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   ASSET_ROOT + "Confirmation/Miravix-2K.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Reward-Popup-Base.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Close.webp?v=" + ASSET_VERSION,
+  ASSET_ROOT + "Confirmation/Collect.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "audio/Always.mp3?v=" + ASSET_VERSION,
   ASSET_ROOT + "audio/Tap%20Sound.mp3?v=" + ASSET_VERSION,
   "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
