@@ -268,6 +268,7 @@ export default function App() {
                 </div>
               </main>
             </div>
+            <img className="home-bottom-art" src={assetUrl("Home.Bottom.webp")} alt="" draggable={false} aria-hidden="true" />
           </motion.section>
         )}
 
