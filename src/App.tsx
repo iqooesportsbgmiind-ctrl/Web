@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft, ArrowRight, CheckCircle2,
-  Clock3, LockKeyhole, ShieldCheck, Volume2, VolumeX, Zap
+  Clock3, ShieldCheck, Volume2, VolumeX, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -25,11 +25,7 @@ const loginTwitter = assetUrl("LG/twitter.webp");
 const loginFacebook = assetUrl("LG/facebook.webp");
 const loginGoogle = assetUrl("LG/google.webp");
 
-const providers: { name: Provider; label: string; mark: string }[] = [
-  { name: "Google", label: "GOOGLE ACCOUNT", mark: "G" },
-  { name: "Facebook", label: "FACEBOOK ACCOUNT", mark: "f" },
-  { name: "Twitter", label: "X ACCOUNT", mark: "𝕏" }
-];
+
 
 export default function App() {
   const [status, setStatus] = useState<EventStatus | null>(null);
