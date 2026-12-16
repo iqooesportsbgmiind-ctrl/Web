@@ -1,6 +1,6 @@
-const CACHE_NAME = "iqoo-bgmi-site-v2";
+const CACHE_NAME = "iqoo-bgmi-site-v3";
 const CACHE_PREFIX = "iqoo-bgmi-site-";
-const ASSET_VERSION = "20261216-1";
+const ASSET_VERSION = "20261216-2";
 const ASSET_ROOT = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/";
 const PRECACHE_URLS = [
   ...Array.from({ length: 6 }, (_, i) => ASSET_ROOT + "Cards/Card-" + String(i + 1).padStart(2, "0") + ".webp?v=" + ASSET_VERSION),
