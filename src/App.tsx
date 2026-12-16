@@ -233,6 +233,7 @@ export default function App() {
               </main>
               <div className="event-background-gap" aria-hidden="true" />
             </div>
+      </motion.section>
         <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "confirmation" && (
           <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
