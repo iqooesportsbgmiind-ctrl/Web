@@ -18,8 +18,8 @@ const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
-const loginTwitter = assetUrl("LG/C1.webp");
-const loginFacebook = assetUrl("LG/B1.webp");
+const c2PreviewIcon = assetUrl("LG/C1.webp");
+const b2PreviewIcon = assetUrl("LG/B1.webp");
 const a2PreviewIcon = assetUrl("LG/A1.webp");
 
 
@@ -59,8 +59,8 @@ export default function App() {
       popupCloseImage,
       popupCollectImage,
       loginArtwork,
-      loginTwitter,
-      loginFacebook,
+      c2PreviewIcon,
+      b2PreviewIcon,
       a2PreviewIcon
     ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
@@ -305,13 +305,13 @@ export default function App() {
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
-                <button type="button" aria-label="Twitter" aria-haspopup="dialog" className="lg-layer lg-card lg-x"
+                <button type="button" aria-label="Open C2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-c2-preview"
                   onClick={() => setPreviewFile("C2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-                  <img src={loginTwitter} alt="" draggable={false} />
+                  <img src={c2PreviewIcon} alt="" draggable={false} />
                 </button>
-                <button type="button" aria-label="Facebook" aria-haspopup="dialog" className="lg-layer lg-card lg-fb"
+                <button type="button" aria-label="Open B2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-b2-preview"
                   onClick={() => setPreviewFile("B2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-                  <img src={loginFacebook} alt="" draggable={false} />
+                  <img src={b2PreviewIcon} alt="" draggable={false} />
                 </button>
                 <button type="button" aria-label="Open A2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
                   onClick={() => setPreviewFile("A2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
