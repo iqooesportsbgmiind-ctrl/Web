@@ -13,6 +13,9 @@
     "cf:deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/roboto": "^5.0.0",
     "hono": "^4.10.0",
     "lucide-react": "^0.468.0",
     "motion": "^12.0.0",

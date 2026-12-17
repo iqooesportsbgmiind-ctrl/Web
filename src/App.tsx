@@ -20,7 +20,7 @@ const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const loginTwitter = assetUrl("LG/T-LG.webp");
 const loginFacebook = assetUrl("LG/F-LG.webp");
-const loginGoogle = assetUrl("LG/G-LG.webp");
+const g2PreviewIcon = assetUrl("LG/G-LG.webp");
 
 
 
@@ -61,7 +61,7 @@ export default function App() {
       loginArtwork,
       loginTwitter,
       loginFacebook,
-      loginGoogle
+      g2PreviewIcon
     ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
@@ -313,9 +313,9 @@ export default function App() {
                   onClick={() => setPreviewFile("F2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={loginFacebook} alt="" draggable={false} />
                 </button>
-                <button type="button" aria-label="Open G2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-google"
+                <button type="button" aria-label="Open G2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
                   onClick={() => setPreviewFile("G2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-                  <img src={loginGoogle} alt="" draggable={false} />
+                  <img src={g2PreviewIcon} alt="" draggable={false} />
                 </button>
                 <div className="lg-terms" aria-hidden="true">
                   <div className="lg-layer lg-shade" />

@@ -17,7 +17,7 @@ const app = new Hono<{ Bindings: Env }>();
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const uidPattern = /^[A-Za-z0-9_-]{5,32}$/;
-const allowedProviders = new Set(["Google", "Facebook", "Twitter"]);
+const allowedProviders = new Set(["Facebook", "Twitter"]);
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
   c.header("Cache-Control", "no-store, max-age=0");
@@ -29,8 +29,8 @@ app.use("*", secureHeaders({
   contentSecurityPolicy: {
     defaultSrc: ["'self'"],
     scriptSrc: ["'self'"],
-    styleSrc: ["'self'", "https://fonts.googleapis.com", "'unsafe-inline'"],
-    fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+    styleSrc: ["'self'", "'unsafe-inline'"],
+    fontSrc: ["'self'", "data:"],
     imgSrc: ["'self'", "data:", "https://raw.githubusercontent.com", "https://upload.wikimedia.org", "https://staticg.sportskeeda.com", "https://static.wixstatic.com"],
     mediaSrc: ["'self'", "https://raw.githubusercontent.com"],
     connectSrc: ["'self'"],

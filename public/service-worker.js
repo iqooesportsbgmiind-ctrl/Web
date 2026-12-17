@@ -1,4 +1,4 @@
-const CACHE_NAME = "iqoo-bgmi-site-v5";
+const CACHE_NAME = "iqoo-bgmi-site-v6";
 const CACHE_PREFIX = "iqoo-bgmi-site-";
 const ASSET_VERSION = "20261216-4";
 const ASSET_ROOT = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/";
@@ -10,10 +10,9 @@ const PRECACHE_URLS = [
   ASSET_ROOT + "Confirmation/Close.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Collect.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "audio/Always.mp3?v=" + ASSET_VERSION,
-  ASSET_ROOT + "audio/Tap%20Sound.mp3?v=" + ASSET_VERSION,
-  "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+  ASSET_ROOT + "audio/Tap%20Sound.mp3?v=" + ASSET_VERSION
 ];
-const ALLOWED_HOSTS = new Set(["raw.githubusercontent.com","fonts.googleapis.com","fonts.gstatic.com"]);
+const ALLOWED_HOSTS = new Set(["raw.githubusercontent.com"]);
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

@@ -1,6 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Roboto:ital,wght@1,700&display=swap");
-
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap");
+@import "@fontsource/barlow-condensed/400.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/barlow-condensed/900.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/roboto/700-italic.css";
 @import "tailwindcss";
 :root{font-family:Inter,system-ui,sans-serif;color:#f5f6f7;background:#080c11;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
@@ -1633,7 +1642,7 @@ button{-webkit-tap-highlight-color:transparent}
 .lg-flow-shell .lg-card img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .lg-flow-shell .lg-x{--x:582}
 .lg-flow-shell .lg-fb{--x:883}
-.lg-flow-shell .lg-google{--x:1183}
+.lg-flow-shell .lg-g2-preview{--x:1183}
 .lg-flow-shell .lg-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .lg-flow-shell .lg-terms,.lg-flow-shell .lg-choice{position:absolute;display:block;inset:0;padding:0;margin:0;border:0;pointer-events:none}
 .lg-flow-shell .lg-shade{
@@ -1704,7 +1713,7 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .lg-popup-screen .lg-card img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .event-only-shell .lg-popup-screen .lg-x{--x:499.5}
 .event-only-shell .lg-popup-screen .lg-fb{--x:858.5}
-.event-only-shell .lg-popup-screen .lg-google{--x:1217.5}
+.event-only-shell .lg-popup-screen .lg-g2-preview{--x:1217.5}
 .event-only-shell .lg-popup-screen,.event-only-shell .lg-popup-screen *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .event-only-shell .lg-popup-screen img{-webkit-user-drag:none!important;user-drag:none!important}
 .event-only-shell .lg-popup-screen .lg-terms,.event-only-shell .lg-popup-screen .lg-choice{position:absolute;display:block;inset:0;padding:0;margin:0;border:0;pointer-events:none}
