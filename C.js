@@ -60,6 +60,9 @@
 
   .ui-wrap {
     flex-shrink: 0;
+    container-type: inline-size;
+    --width-cut: 12px;
+    --height-scale: calc(348 / 360);
     overflow-anchor: none;
     --bar-height: 58px;
     --bar-radius: 6px;
@@ -91,11 +94,23 @@
   .ui-wrap > .ui-field,
   .ui-wrap > .ui-btn {
     align-self: center;
-    width: calc(100% - 12px);
+    width: calc(100% - var(--width-cut));
+  }
+
+  /* New width / original width, using the form's actual content width.
+     tan(atan2(a, b)) also works where CSS cannot divide two lengths. */
+  @supports (height: calc(1px * tan(atan2(1px, 1cqi)))) {
+    .ui-wrap > .ui-field,
+    .ui-wrap > .ui-btn {
+      --height-scale: tan(atan2(calc(100cqi - var(--width-cut)), 100cqi));
+    }
   }
 
   .ui-field {
     position: relative;
+    --half-trim: calc(var(--bar-height) * (1 - var(--height-scale)) / 2);
+    --text-top: calc(24px - var(--half-trim));
+    --text-bottom: calc(8px - var(--half-trim));
     margin-bottom: 14px;
   }
 
@@ -105,9 +120,9 @@
 
   .ui-input {
     width: 100%;
-    height: var(--bar-height);
+    height: calc(var(--bar-height) * var(--height-scale));
     box-sizing: border-box;
-    padding: 24px 14px 8px 14px;
+    padding: var(--text-top) 14px var(--text-bottom);
     font-family: inherit;
     font-size: 16px;
     font-weight: 400;
@@ -168,7 +183,7 @@
   /* Leave 16px of extra room for wide letters at the end of a scrolled field. */
   #categoryPreview:not([hidden]) {
     position: absolute;
-    inset: 24px 52px 8px 14px;
+    inset: var(--text-top) 52px var(--text-bottom) 14px;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -178,8 +193,8 @@
 
   @media (max-height: 200px) {
     #categoryPreview:not([hidden]) {
-      top: 17px;
-      bottom: 2px;
+      top: 15px;
+      bottom: 0;
     }
   }
 
@@ -255,7 +270,7 @@
 
   .ui-input:focus + .ui-label,
   .ui-input:not(:placeholder-shown) + .ui-label {
-    top: 9px;
+    top: calc(9px - var(--half-trim));
     transform: translateY(0);
     font-size: 12px;
   }
@@ -302,7 +317,7 @@
   }
 
   .ui-btn {
-    height: var(--btn-height);
+    height: calc(var(--btn-height) * var(--height-scale));
     box-sizing: border-box;
     border: none;
     border-radius: var(--btn-radius);

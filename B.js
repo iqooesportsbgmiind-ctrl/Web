@@ -28,6 +28,9 @@
 
   .form-wrapper {
     flex-shrink: 0;
+    container-type: inline-size;
+    --width-cut: 12px;
+    --height-scale: calc(408 / 420);
     overflow-anchor: none;
     width: 100%;
     max-width: 420px;
@@ -43,12 +46,23 @@
   .form-wrapper > .input-box,
   .form-wrapper > .search-btn {
     align-self: center;
-    width: calc(100% - 12px);
+    width: calc(100% - var(--width-cut));
+  }
+
+  /* New width / original width, using the form's actual content width.
+     tan(atan2(a, b)) also works where CSS cannot divide two lengths. */
+  @supports (height: calc(1px * tan(atan2(1px, 1cqi)))) {
+    .form-wrapper > .input-box,
+    .form-wrapper > .search-btn {
+      --height-scale: tan(atan2(calc(100cqi - var(--width-cut)), 100cqi));
+    }
   }
 
   .input-box {
     position: relative;
-    height: 60px;
+    --bar-height: 60px;
+    --half-trim: calc(var(--bar-height) * (1 - var(--height-scale)) / 2);
+    height: calc(var(--bar-height) * var(--height-scale));
     background-color: #ffffff;
     border: 1px solid #cbd2d9;
     border-radius: 16px;
@@ -65,7 +79,7 @@
     border: none;
     outline: none;
     background: transparent;
-    padding: 23px 52px 7px 16px;
+    padding: calc(23px - var(--half-trim)) 52px calc(7px - var(--half-trim)) 16px;
     font-size: 16px;
     line-height: 20px;
     color: #1c1e21;
@@ -172,7 +186,7 @@
 
   .input-box input:focus + label,
   .input-box input:not(:placeholder-shown) + label {
-    top: 10px;
+    top: calc(10px - var(--half-trim));
     transform: translateY(0);
     font-size: 12px;
     line-height: 16px;
@@ -270,7 +284,7 @@
   }
 
   .search-btn {
-    height: 46px;
+    height: calc(46px * var(--height-scale));
     background-color: #0064e0;
     color: #ffffff;
     border: none;
