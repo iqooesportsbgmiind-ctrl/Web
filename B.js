@@ -45,11 +45,13 @@
 
   .form-wrapper > .input-box,
   .form-wrapper > .search-btn {
+    position: relative;
+    top: -5px;
     align-self: center;
-    width: calc(100% - var(--width-cut));
+    width: calc(100% - var(--width-cut) + 5px);
   }
 
-  /* New width / original width, using the form's actual content width.
+  /* Keep height scaling based on the original 12px width reduction.
      tan(atan2(a, b)) also works where CSS cannot divide two lengths. */
   @supports (height: calc(1px * tan(atan2(1px, 1cqi)))) {
     .form-wrapper > .input-box,
@@ -59,7 +61,6 @@
   }
 
   .input-box {
-    position: relative;
     --bar-height: 60px;
     --half-trim: calc(var(--bar-height) * (1 - var(--height-scale)) / 2);
     height: calc(var(--bar-height) * var(--height-scale));
