@@ -27,12 +27,16 @@
     />
     <span class="ui-eye" aria-hidden="true">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 12c2.4-4.3 5.8-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.8 6.5-10 6.5S4.4 16.3 2 12Z" />
-        <circle cx="12" cy="12" r="3.1" />
+           stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <g class="ui-eye-open">
+          <path d="M2 12C3.9 7.7 7.2 4 12 4s8.1 3.7 10 8c-1.9 4.3-5.2 8-10 8S3.9 16.3 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </g>
         <g class="ui-eye-slash">
-          <path d="M3.5 3.5l17 17" stroke="white" stroke-width="4.2" />
-          <path d="M3.5 3.5l17 17" />
+          <path d="M6.17 17.83C4.38 16.35 3 14.26 2 12C3.9 7.7 7.2 4 12 4c2.28 0 4.22.83 5.83 2.17
+                   M20 8.5c.79 1.07 1.45 2.26 2 3.5-1.9 4.3-5.2 8-10 8-1.07 0-2.06-.18-3-.52
+                   M9.88 14.12a3 3 0 0 1 4.24-4.24" />
+          <path d="M2 22 22 2" stroke-width="2.1" />
         </g>
       </svg>
     </span>
@@ -151,10 +155,10 @@
     display: block;
   }
 
-  /* Match the native field's padding and font for the one-second preview. */
+  /* Leave 16px of extra room for wide letters at the end of a scrolled field. */
   #categoryPreview:not([hidden]) {
     position: absolute;
-    inset: 24px 68px 8px 14px;
+    inset: 24px 52px 8px 14px;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -182,19 +186,35 @@
     margin-left: var(--scroll-offset, 0px);
   }
 
+  /* A narrow letter covers one dot. Wide letters keep their natural width. */
   #categoryPreview > span {
+    display: grid;
     position: relative;
     flex: none;
+    background: #fff;
   }
 
+  #categoryPreview > span::before,
   #categoryPreview > span > span {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    min-width: 100%;
+    grid-area: 1 / 1;
     text-align: center;
-    background: #fff;
-    transform: translateX(-50%) scaleX(var(--fit, 1));
+  }
+
+  /* Keep dot measurements separate from the regular input font. */
+  #categoryPreview > span > span {
+    font: 400 16px/1.25 Roboto, system-ui, -apple-system, sans-serif;
+  }
+
+  /* Keep the caret after the letter until the input resumes painting it. */
+  #fieldSecond:focus:has(~ .ui-eye-control:checked):has(~ .ui-preview-bounds #categoryPreview:not([hidden])) {
+    caret-color: transparent;
+  }
+
+  #fieldSecond:focus ~ .ui-preview-bounds #categoryPreview > span::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 100%;
+    border-left: 1px solid var(--ink);
   }
 
   .ui-input:focus {
@@ -258,10 +278,11 @@
     z-index: 2;
     display: grid;
     place-items: center;
-    color: #555;
+    color: #111;
     pointer-events: none;
   }
 
+  .ui-eye-control:checked + .ui-eye .ui-eye-open,
   .ui-eye-slash { display: none; }
   .ui-eye-control:checked + .ui-eye .ui-eye-slash { display: inline; }
   .ui-eye-control:active + .ui-eye { background: #f2f2f2; }
