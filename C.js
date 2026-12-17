@@ -12,19 +12,34 @@
   <div class="ui-field">
     <input
       type="text"
-      id="bottomBar"
+      id="fieldSecond"
       class="ui-input ui-input-with-toggle"
       placeholder=" "
     />
-    <label for="bottomBar" class="ui-label">Category</label>
-    <button
-      type="button"
+    <label for="fieldSecond" class="ui-label">Category</label>
+    <input
+      type="checkbox"
       id="visibilityToggle"
-      class="ui-toggle"
-      aria-pressed="false"
-    >
-      Hide
-    </button>
+      class="ui-eye-control"
+      aria-controls="fieldSecond"
+      aria-labelledby="categoryPrivacyName"
+      autocomplete="off"
+    />
+    <span class="ui-eye" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12c2.4-4.3 5.8-6.5 10-6.5s7.6 2.2 10 6.5c-2.4 4.3-5.8 6.5-10 6.5S4.4 16.3 2 12Z" />
+        <circle cx="12" cy="12" r="3.1" />
+        <g class="ui-eye-slash">
+          <path d="M3.5 3.5l17 17" stroke="white" stroke-width="4.2" />
+          <path d="M3.5 3.5l17 17" />
+        </g>
+      </svg>
+    </span>
+    <span id="categoryPrivacyName" hidden>Hide category</span>
+    <span class="ui-preview-bounds" aria-hidden="true">
+      <span id="categoryPreview" hidden><span><span></span></span></span>
+    </span>
   </div>
 
   <button type="button" id="mainBtn" class="ui-btn" disabled>
@@ -96,30 +111,90 @@
     padding-right: 68px;
   }
 
-  #bottomBar.is-masked:not(:placeholder-shown) {
+  /* Use the checkbox state even before the first character or after clearing. */
+  .ui-wrap #fieldSecond:has(~ .ui-eye-control:checked) {
     -webkit-text-security: disc;
   }
 
-  #bottomBar::placeholder {
+  .ui-wrap #fieldSecond:has(~ .ui-eye-control:checked),
+  #categoryPreview {
+    font: 400 16.5px/1.2 "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+
+  #fieldSecond::placeholder {
+    -webkit-text-security: none;
     color: transparent;
   }
 
-  @supports not (-webkit-text-security: disc) {
-    #bottomBar.is-masked:not(:placeholder-shown) {
-      color: transparent;
-    }
+  /* The input itself paints the dots and caret, never a second canvas. */
+  .ui-wrap #fieldSecond.category-hidden {
+    color: var(--ink) !important;
+    -webkit-text-fill-color: currentColor;
+    font-kerning: auto;
+    font-variant-ligatures: normal;
+  }
 
-    .ui-wrap [data-category-dots]::after {
-      content: attr(data-category-dots);
-      position: absolute;
-      inset: 24px 68px 8px 14px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      pointer-events: none;
-      font-size: 16px;
-      color: var(--ink);
+  .ui-wrap #fieldSecond ~ .category-dots {
+    display: none !important;
+  }
+
+  .ui-preview-bounds {
+    display: none;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid transparent;
+    z-index: 1;
+  }
+
+  .ui-eye-control:checked ~ .ui-preview-bounds {
+    display: block;
+  }
+
+  /* Match the native field's padding and font for the one-second preview. */
+  #categoryPreview:not([hidden]) {
+    position: absolute;
+    inset: 24px 68px 8px 14px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: pre;
+    color: var(--ink);
+  }
+
+  @media (max-height: 200px) {
+    #categoryPreview:not([hidden]) {
+      top: 17px;
+      bottom: 2px;
     }
+  }
+
+  #categoryPreview::before,
+  #categoryPreview > span::before {
+    content: "•";
+    -webkit-text-security: disc;
+    visibility: hidden;
+    flex: none;
+  }
+
+  #categoryPreview::before {
+    content: attr(data-prefix);
+    margin-left: var(--scroll-offset, 0px);
+  }
+
+  #categoryPreview > span {
+    position: relative;
+    flex: none;
+  }
+
+  #categoryPreview > span > span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    min-width: 100%;
+    text-align: center;
+    background: #fff;
+    transform: translateX(-50%) scaleX(var(--fit, 1));
   }
 
   .ui-input:focus {
@@ -159,25 +234,40 @@
     color: var(--focus-blue);
   }
 
-  .ui-toggle {
+  .ui-eye-control,
+  .ui-eye {
     position: absolute;
     right: 8px;
     top: 50%;
     transform: translateY(-50%);
-    padding: 6px 10px;
-    background: transparent;
-    border: none;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: #555555;
-    cursor: pointer;
-    user-select: none;
+    width: 44px;
+    height: min(44px, 100%);
+    margin: 0;
+    border-radius: 50%;
   }
 
-  .ui-toggle:hover {
-    background: #f2f2f2;
+  .ui-eye-control {
+    z-index: 3;
+    cursor: pointer;
+    opacity: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-eye {
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    color: #555;
+    pointer-events: none;
+  }
+
+  .ui-eye-slash { display: none; }
+  .ui-eye-control:checked + .ui-eye .ui-eye-slash { display: inline; }
+  .ui-eye-control:active + .ui-eye { background: #f2f2f2; }
+  .ui-eye-control:focus-visible + .ui-eye {
+    outline: 2px solid var(--focus-blue);
+    outline-offset: -2px;
   }
 
   .ui-btn {
@@ -204,7 +294,7 @@
 
 <script>
   const topBar = document.getElementById("topBar");
-  const bottomBar = document.getElementById("bottomBar");
+  const bottomBar = document.getElementById("fieldSecond");
   const visibilityToggle = document.getElementById("visibilityToggle");
   const mainBtn = document.getElementById("mainBtn");
 
@@ -216,29 +306,14 @@
   bottomBar.addEventListener("input", syncBtn);
 
   (function () {
-    const nativeMask = CSS.supports("-webkit-text-security", "disc");
-
-    function setMasked(requested) {
-      const masked = requested && bottomBar.value.trim().length > 0;
-      bottomBar.classList.toggle("is-masked", masked);
-      visibilityToggle.setAttribute("aria-pressed", String(masked));
-      visibilityToggle.textContent = masked ? "Show" : "Hide";
-
-      if (!nativeMask) {
-        const field = bottomBar.parentElement;
-        if (masked) field.dataset.categoryDots = "•".repeat(Array.from(bottomBar.value).length);
-        else delete field.dataset.categoryDots;
+    function keepFocus(event) {
+      if (event.button === 0 && (document.activeElement === bottomBar || document.activeElement === topBar)) {
+        event.preventDefault();
       }
     }
 
-    bottomBar.addEventListener("input", () => {
-      if (!bottomBar.classList.contains("is-masked")) return;
-      if (!nativeMask || !bottomBar.value.trim()) setMasked(true);
-    });
-    visibilityToggle.addEventListener("mousedown", (event) => event.preventDefault());
-    visibilityToggle.addEventListener("click", () => {
-      setMasked(!bottomBar.classList.contains("is-masked"));
-    });
+    visibilityToggle.addEventListener("pointerdown", keepFocus);
+    visibilityToggle.addEventListener("mousedown", keepFocus);
 
     // Keep the form at its original offset in the layout while the keyboard is open.
     // offsetTop excludes scrolling and our own translation.
