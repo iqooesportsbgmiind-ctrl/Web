@@ -388,6 +388,7 @@ export default function App() {
           <>
             <img
               src={assetUrl("LG/" + previewFile)}
+              style={{ translate: "0 -25px" }}
               width={1080}
               height={previewCards[previewFile].imageHeight}
               alt=""
