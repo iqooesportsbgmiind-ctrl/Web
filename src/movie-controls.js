@@ -11,8 +11,16 @@
     field.enterKeyHint = 'search';
   }
 
+  const focusOnEmpty = action.matches('.ui-action-btn, .search-btn');
+  const firstEmpty = () => fields.find(field => !field.value.trim());
+  if (focusOnEmpty) {
+    action.addEventListener('click', () => {
+      firstEmpty()?.focus({ preventScroll: true });
+    });
+  }
+
   function syncButton() {
-    action.disabled = !fields.every(field =>
+    action.disabled = !(focusOnEmpty && firstEmpty()) && !fields.every(field =>
       field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
     );
   }
@@ -27,7 +35,7 @@
   }
   window.addEventListener('pageshow', syncButton);
   container.addEventListener('reset', () => {
-    action.disabled = true;
+    action.disabled = !focusOnEmpty;
     requestAnimationFrame(syncButton);
   });
   container.addEventListener('submit', event => event.preventDefault());

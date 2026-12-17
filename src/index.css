@@ -847,9 +847,10 @@ button{-webkit-tap-highlight-color:transparent}
   left: 0;
   width: calc(100% - 100px);
   --preview-height: calc(100vh - 100px);
-  /* Add 30px (C2: 6px) to the original 25px lift. Keep the 44px close target inside the 50px top margin. */
+  /* Keep the image and close button together, independent of the form. */
   --preview-shift: -55px;
-  transform: translateY(max(var(--preview-shift), calc((100% - var(--preview-height)) / 2 - 28px)));
+  --safe-shift: max(var(--preview-shift), calc((100% - var(--preview-height)) / 2 - 28px));
+  --image-offset: var(--safe-shift);
   max-width: calc(var(--preview-height) * var(--preview-ratio));
   max-height: none;
   margin: auto;
@@ -859,6 +860,7 @@ button{-webkit-tap-highlight-color:transparent}
   background: transparent;
   color: #fff;
 }
+.lg-image-preview[data-preview="A2.webp"] { --image-offset: calc(var(--safe-shift) + 15px); }
 .lg-image-preview[data-preview="C2.webp"] { --preview-shift: -31px; }
 @supports (height: 100dvh) {
   .lg-image-preview { --preview-height: calc(100dvh - 100px); }
@@ -874,10 +876,14 @@ button{-webkit-tap-highlight-color:transparent}
   max-height: var(--preview-height);
   object-fit: contain;
   object-position: center;
+  transform: translateY(var(--image-offset));
+}
+.lg-image-preview > iframe {
+  transform: translateY(-25px);
 }
 .lg-preview-bar {
   position: absolute;
-  top: 0;
+  top: var(--image-offset);
   right: 0;
   transform: translate(50%, -50%);
   z-index: 1;

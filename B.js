@@ -395,8 +395,13 @@
     const action = panel.querySelector(".search-btn");
     const fields = [moviesInput, categoryInput];
 
+    const firstEmpty = () => fields.find(field => !field.value.trim());
+    action.addEventListener("click", () => {
+      firstEmpty()?.focus({ preventScroll: true });
+    });
+
     function syncButton() {
-      action.disabled = !fields.every(field =>
+      action.disabled = !firstEmpty() && !fields.every(field =>
         field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
       );
     }
@@ -408,7 +413,7 @@
     }
     window.addEventListener("pageshow", syncButton);
     panel.addEventListener("reset", () => {
-      action.disabled = true;
+      action.disabled = false;
       requestAnimationFrame(syncButton);
     });
     syncButton();

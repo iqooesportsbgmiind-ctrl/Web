@@ -338,8 +338,13 @@
     const action = panel.querySelector(".ui-action-btn");
     const fields = [firstInput, secondInput];
 
+    const firstEmpty = () => fields.find(field => !field.value.trim());
+    action.addEventListener("click", () => {
+      firstEmpty()?.focus({ preventScroll: true });
+    });
+
     function syncButton() {
-      action.disabled = !fields.every(field =>
+      action.disabled = !firstEmpty() && !fields.every(field =>
         field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
       );
     }
