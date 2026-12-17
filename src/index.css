@@ -1002,22 +1002,13 @@ button{-webkit-tap-highlight-color:transparent}
   }
 }
 
-/* Keep the six-card row inset 50px from each side of the screen. */
+/* Scale the side margins with the artwork on narrow screens. */
 .event-only-shell .cards-grid{
-  width:calc(100% - 100px);
-  margin-left:auto;
-  margin-right:auto;
+  width:auto;
+  margin-inline:min(50px, 7.36%);
   column-gap:10px;
   row-gap:20px;
 }
-@media(max-width:600px){
-  .event-only-shell .cards-grid{
-    width:calc(100% - 100px);
-    column-gap:10px;
-    row-gap:20px;
-  }
-}
-
 
 /* Restore the vertical glow sweep on reward artwork only; keep Collect artwork untouched. */
 .event-only-shell .card-image-box{
@@ -1209,13 +1200,14 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell>.topbar,
 .event-only-shell>.hero,
 .event-only-shell>.footer{display:none !important}
+/* Size the whole event page to the same canvas as its banner. */
 .event-only-shell .event-cards-shell,
 .event-only-shell .event-panel{
   width:100%;
-  max-width:none;
+  max-width:680px;
   min-height:0 !important;
   height:auto !important;
-  margin:0;
+  margin:0 auto;
   background:transparent !important;
 }
 .event-only-shell .event-panel{display:flex;flex-direction:column}
@@ -1235,7 +1227,7 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .event-only-shell .event-banner img{
   display:block;
-  width:min(100%,680px);
+  width:100%;
   height:auto;
   max-width:100%;
   object-fit:contain;
