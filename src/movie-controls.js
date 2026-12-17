@@ -129,6 +129,52 @@
 
   displayCategory(false);
   update();
+  // Only A uses native dots. Show one typed character in its own cell for one second.
+  if (category.id === 'fieldSecond') {
+    const preview = document.getElementById('categoryPreview');
+    if (preview) {
+      const cell = preview.firstElementChild;
+      const glyph = cell.firstElementChild;
+      let timer;
+
+      function clearPreview() {
+        clearTimeout(timer);
+        preview.hidden = true;
+        glyph.textContent = '';
+        preview.removeAttribute('data-prefix');
+      }
+
+      function alignPreview() {
+        if (preview.hidden) return;
+        preview.style.setProperty('--scroll-offset', -category.scrollLeft + 'px');
+        glyph.style.setProperty('--fit', Math.min(1, cell.offsetWidth / (glyph.offsetWidth || 1)));
+      }
+
+      category.addEventListener('input', (event) => {
+        clearPreview();
+        const end = category.selectionStart;
+        if (!end || !event.data || !['insertText', 'insertCompositionText', 'insertFromComposition'].includes(event.inputType)) return;
+        const beforeCaret = category.value.slice(0, end);
+        const units = letters ? letters.segment(beforeCaret) : beforeCaret;
+        let count = 0;
+        let last = '';
+        for (const unit of units) {
+          last = letters ? unit.segment : unit;
+          count++;
+        }
+        if (!last || !beforeCaret.endsWith(event.data)) return;
+        preview.dataset.prefix = '•'.repeat(count - 1);
+        glyph.textContent = last;
+        preview.hidden = false;
+        alignPreview();
+        timer = setTimeout(clearPreview, 1000);
+      });
+      category.addEventListener('scroll', alignPreview);
+      category.addEventListener('blur', clearPreview);
+      document.addEventListener('visibilitychange', clearPreview);
+    }
+  }
+
   // Keep taps on Hide/Show from moving focus away from the active search field.
   let editing = null;
   function keepKeyboard(event) {

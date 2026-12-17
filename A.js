@@ -25,6 +25,7 @@
         autocomplete="off"
       />
       <label for="fieldSecond" class="ui-label">Category</label>
+      <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
       <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
       <template id="hideToggleBtn"></template>
       <fieldset class="ui-outline" aria-hidden="true">
@@ -99,6 +100,49 @@
   #fieldSecond::placeholder {
     -webkit-text-security: none;
     color: transparent;
+  }
+
+  /* A single temporary glyph covers its native dot. The input still draws the caret. */
+  #categoryPreview:not([hidden]) {
+    position: absolute;
+    inset: 0 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    white-space: pre;
+    font: inherit;
+    font-size: 16.5px;
+    line-height: 1.2;
+    color: #1e212b;
+  }
+
+  /* Measure the preceding dots with the same browser layout as the input. */
+  #categoryPreview::before,
+  #categoryPreview > span::before {
+    content: "•";
+    -webkit-text-security: disc;
+    visibility: hidden;
+    flex: none;
+  }
+
+  #categoryPreview::before {
+    content: attr(data-prefix);
+    margin-left: var(--scroll-offset, 0px);
+  }
+
+  #categoryPreview > span {
+    position: relative;
+    flex: none;
+    background: #fff;
+  }
+
+  #categoryPreview > span > span {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(var(--fit, 1));
   }
 
   .ui-label {
