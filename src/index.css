@@ -803,9 +803,15 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .lg-popup-screen .lg-layer{left:calc(100% * var(--x) / 2048);top:calc(100% * var(--y) / 936);width:calc(100% * var(--w) / 2048);height:calc(100% * var(--h) / 936)}
 .event-only-shell .lg-popup-screen .lg-card{--y:686;--w:339;--h:116;z-index:2;overflow:hidden;background:transparent;line-height:0;appearance:none;cursor:pointer;touch-action:manipulation}
 .event-only-shell .lg-popup-screen .lg-card img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.event-only-shell .lg-popup-screen .lg-c2-preview{--x:499.5}
-.event-only-shell .lg-popup-screen .lg-b2-preview{--x:858.5}
-.event-only-shell .lg-popup-screen .lg-g2-preview{--x:1217.5}
+.event-only-shell .lg-popup-screen .lg-c2-preview{--x:499.5;--preview-slot:-1}
+.event-only-shell .lg-popup-screen .lg-b2-preview{--x:858.5;--preview-slot:0}
+.event-only-shell .lg-popup-screen .lg-g2-preview{--x:1217.5;--preview-slot:1}
+.event-only-shell .lg-popup-screen .lg-card:is(.lg-c2-preview, .lg-b2-preview, .lg-g2-preview) {
+  --extra-width: 15px;
+  width: calc(100% * var(--w) / 2048 + var(--extra-width));
+  /* Keep the middle card centered and preserve the two existing gaps. */
+  margin-left: calc((var(--preview-slot) - 0.5) * var(--extra-width));
+}
 .event-only-shell .lg-popup-screen,.event-only-shell .lg-popup-screen *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .event-only-shell .lg-popup-screen img{-webkit-user-drag:none!important;user-drag:none!important}
 .event-only-shell .lg-popup-screen .lg-terms,.event-only-shell .lg-popup-screen .lg-choice{position:absolute;display:block;inset:0;padding:0;margin:0;border:0;pointer-events:none}
@@ -864,7 +870,7 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .lg-preview-bar {
   position: absolute;
-  top: 0;
+  top: -25px;
   right: 0;
   transform: translate(50%, -50%);
   z-index: 1;
