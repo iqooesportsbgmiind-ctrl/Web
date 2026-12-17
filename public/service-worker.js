@@ -2,14 +2,15 @@ const CACHE_NAME = "iqoo-bgmi-site-v7";
 const CACHE_PREFIX = "iqoo-bgmi-site-";
 const ASSET_VERSION = "20261216-4";
 const ASSET_ROOT = "https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/";
-const HOME_ARTWORK = ["Background-6.webp", "Home.Bottom.webp"].map(
-  (name) => ASSET_ROOT + name + "?v=" + ASSET_VERSION
-);
+const HOME_ARTWORK = [
+  "Background-6.webp",
+  "Home.Bottom.webp",
+  "Confirmation/Miravix-2K.webp",
+  "Cards/Cards-Button.webp",
+  ...Array.from({ length: 6 }, (_, i) => "Cards/Card-" + String(i + 1).padStart(2, "0") + ".webp"),
+].map((name) => ASSET_ROOT + name + "?v=" + ASSET_VERSION);
 const PRECACHE_URLS = [
   ...HOME_ARTWORK,
-  ...Array.from({ length: 6 }, (_, i) => ASSET_ROOT + "Cards/Card-" + String(i + 1).padStart(2, "0") + ".webp?v=" + ASSET_VERSION),
-  ASSET_ROOT + "Cards/Cards-Button.webp?v=" + ASSET_VERSION,
-  ASSET_ROOT + "Confirmation/Miravix-2K.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Reward-Popup-Base.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Close.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "Confirmation/Collect.webp?v=" + ASSET_VERSION,
@@ -22,7 +23,7 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(CACHE_NAME);
     await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       const response = await fetch(url, { cache: "reload" });
-      if (response.ok || response.type === "opaque") await cache.put(url, response);
+      if (response.ok) await cache.put(url, response);
     }));
     await self.skipWaiting();
   })());
@@ -63,7 +64,7 @@ self.addEventListener("fetch", (event) => {
     if (HOME_ARTWORK.includes(request.url)) {
       const saved = await cache.match(request.url);
       if (saved?.ok) return saved;
-      const image = await fetch(request.url, { cache: "reload" }).catch(() => null);
+      const image = await fetch(request.url).catch(() => null);
       if (!image?.ok) return fetch(request);
       await cache.put(request.url, image.clone()).catch(() => {});
       return image;
