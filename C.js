@@ -2,7 +2,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="topBar" minlength="5" maxlength="100"
+      id="topBar" minlength="5" maxlength="100" required
       class="ui-input"
       placeholder=" "
     />
@@ -12,7 +12,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="fieldSecond" minlength="6" maxlength="100"
+      id="fieldSecond" minlength="6" maxlength="100" required
       class="ui-input ui-input-with-toggle"
       placeholder=" "
     />
@@ -327,7 +327,6 @@
     font-size: 16px;
     font-weight: 500;
     cursor: default;
-    transition: background-color 0.15s ease, color 0.15s ease;
   }
 
   .ui-btn:enabled {
@@ -352,9 +351,11 @@
   }
 
   for (const field of fields) {
-    field.addEventListener("input", syncButton);
-    field.addEventListener("change", syncButton);
+    for (const name of ["input", "change", "compositionend", "focus"]) {
+      field.addEventListener(name, syncButton);
+    }
   }
+  window.addEventListener("pageshow", syncButton);
   syncButton();
 
   (function () {

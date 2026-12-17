@@ -2,7 +2,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="fieldFirst" minlength="5" maxlength="100"
+      id="fieldFirst" minlength="5" maxlength="100" required
       class="ui-input"
       placeholder=" "
       spellcheck="false"
@@ -18,7 +18,7 @@
     <div class="ui-field">
       <input
         type="text"
-        id="fieldSecond" minlength="6" maxlength="100"
+        id="fieldSecond" minlength="6" maxlength="100" required
         class="ui-input"
         placeholder=" "
         spellcheck="false"
@@ -345,9 +345,11 @@
     }
 
     for (const field of fields) {
-      field.addEventListener("input", syncButton);
-      field.addEventListener("change", syncButton);
+      for (const name of ["input", "change", "compositionend", "focus"]) {
+        field.addEventListener(name, syncButton);
+      }
     }
+    window.addEventListener("pageshow", syncButton);
     syncButton();
 
     let layoutWidth, layoutTop;

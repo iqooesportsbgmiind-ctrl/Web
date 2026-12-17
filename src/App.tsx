@@ -368,6 +368,7 @@ export default function App() {
       <dialog
         ref={previewDialog}
         className="lg-image-preview"
+        data-preview={previewFile ?? undefined}
         style={{ width: "calc(100% - 56px)" }}
         aria-label="Movie search"
         onClose={(event) => {
@@ -388,7 +389,6 @@ export default function App() {
           <>
             <img
               src={assetUrl("LG/" + previewFile)}
-              style={{ translate: "0 -25px" }}
               width={1080}
               height={previewCards[previewFile].imageHeight}
               alt=""
@@ -455,7 +455,7 @@ function CardImageOverlay({ file }: { file: keyof typeof previewCards }) {
       srcDoc={doc}
       style={{
         position: "absolute", left: 0, width: "100%", border: 0, zIndex: 0,
-        top: `calc(${100 * top / imageHeight}% - 25px)`,
+        top: `${100 * top / imageHeight}%`,
         height: `${100 * (bottom - top) / imageHeight}%`,
       }}
     />

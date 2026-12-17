@@ -841,9 +841,15 @@ button{-webkit-tap-highlight-color:transparent}
 /* Match the dialog to the painted image even when viewport height limits it. */
 .lg-image-preview {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: calc(100% - 100px);
   --preview-height: calc(100vh - 100px);
+  /* Add 30px (C2: 6px) to the original 25px lift. Keep the 44px close target inside the 50px top margin. */
+  --preview-shift: -55px;
+  transform: translateY(max(var(--preview-shift), calc((100% - var(--preview-height)) / 2 - 28px)));
   max-width: calc(var(--preview-height) * var(--preview-ratio));
   max-height: none;
   margin: auto;
@@ -853,6 +859,7 @@ button{-webkit-tap-highlight-color:transparent}
   background: transparent;
   color: #fff;
 }
+.lg-image-preview[data-preview="C2.webp"] { --preview-shift: -31px; }
 @supports (height: 100dvh) {
   .lg-image-preview { --preview-height: calc(100dvh - 100px); }
 }
@@ -870,7 +877,7 @@ button{-webkit-tap-highlight-color:transparent}
 }
 .lg-preview-bar {
   position: absolute;
-  top: -25px;
+  top: 0;
   right: 0;
   transform: translate(50%, -50%);
   z-index: 1;
@@ -895,7 +902,10 @@ button{-webkit-tap-highlight-color:transparent}
 .lg-preview-bar button::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   border: 3px solid currentColor;
   border-radius: 50%;
   pointer-events: none;

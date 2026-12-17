@@ -1,20 +1,44 @@
 // Runs in an isolated movie-search frame. No storage, networking or parent messages.
 (() => {
   const container = document.querySelector('.ui-stack, .form-wrapper, .ui-wrap');
-  const [title, category] = container.querySelectorAll('input');
-  const toggle = container.querySelector('#hideToggleBtn, #toggleEyeBtn, #visibilityToggle');
+  const [title, category] = container.querySelectorAll('input:not([type=checkbox])');
+  const fields = [title, category];
   const action = container.querySelector('.ui-action-btn, .search-btn, #mainBtn');
+  action.type = 'button';
+  for (const field of fields) {
+    field.type = 'search';
+    field.autocomplete = 'off';
+    field.enterKeyHint = 'search';
+  }
+
+  function syncButton() {
+    action.disabled = !fields.every(field =>
+      field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
+    );
+  }
+
+  for (const field of fields) {
+    for (const name of ['input', 'change', 'compositionend', 'focus']) {
+      field.addEventListener(name, syncButton);
+    }
+    field.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
+    });
+  }
+  window.addEventListener('pageshow', syncButton);
+  container.addEventListener('reset', () => {
+    action.disabled = true;
+    requestAnimationFrame(syncButton);
+  });
+  container.addEventListener('submit', event => event.preventDefault());
+  syncButton();
+
+  const toggle = container.querySelector('#hideToggleBtn, #toggleEyeBtn, #visibilityToggle');
   const eye = document.getElementById('eyeIcon');
   const eyeOff = document.getElementById('eyeOffIcon');
   const categoryLabel = container.querySelector('label[for="' + category.id + '"]');
 
   categoryLabel.textContent = 'Category';
-  for (const field of [title, category]) {
-    field.type = 'search';
-    field.autocomplete = 'off';
-    field.enterKeyHint = 'search';
-  }
-  action.type = 'button';
 
   // Hide the chosen category as a whole. Editing it always shows the movie filter.
   category.classList.remove('masked-text', 'is-masked');
@@ -191,21 +215,4 @@
   } else {
     window.addEventListener('resize', drawCategory);
   }
-  const fields = [title, category];
-
-  function syncButton() {
-    action.disabled = !fields.every(field =>
-      field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
-    );
-  }
-
-  for (const field of fields) {
-    field.addEventListener('input', syncButton);
-    field.addEventListener('change', syncButton);
-    field.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
-    });
-  }
-  syncButton();
-  container.addEventListener('submit', event => event.preventDefault());
 })();

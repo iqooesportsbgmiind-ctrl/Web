@@ -299,12 +299,12 @@
 
 <form class="form-wrapper" novalidate onsubmit="return false;">
   <div class="input-box">
-    <input type="text" id="moviesInput" minlength="5" maxlength="100" placeholder=" " autocomplete="off">
+    <input type="text" id="moviesInput" minlength="5" maxlength="100" required placeholder=" " autocomplete="off">
     <label for="moviesInput">Movies Series and Episodes</label>
   </div>
 
   <div class="input-box">
-    <input type="text" id="categoryInput" minlength="6" maxlength="100" placeholder=" " autocomplete="off">
+    <input type="text" id="categoryInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off">
     <label for="categoryInput">Cetogery</label>
     <span class="category-eye">
       <input type="checkbox" id="toggleEyeBtn" aria-label="Hide category" aria-controls="categoryInput" autocomplete="off">
@@ -402,9 +402,15 @@
     }
 
     for (const field of fields) {
-      field.addEventListener("input", syncButton);
-      field.addEventListener("change", syncButton);
+      for (const name of ["input", "change", "compositionend", "focus"]) {
+        field.addEventListener(name, syncButton);
+      }
     }
+    window.addEventListener("pageshow", syncButton);
+    panel.addEventListener("reset", () => {
+      action.disabled = true;
+      requestAnimationFrame(syncButton);
+    });
     syncButton();
 
     let layoutWidth, layoutTop;
