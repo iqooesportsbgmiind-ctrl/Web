@@ -63,30 +63,32 @@
     caret-color: #1c1e21;
   }
 
-  #categoryInput.masked-text:not(:placeholder-shown) {
-    -webkit-text-security: disc;
+  /* Use the input's native text layout for both the dots and the caret. */
+  .form-wrapper #categoryInput {
+    color: #1c1e21 !important;
+    -webkit-text-fill-color: currentColor !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+    font-kerning: auto;
+    font-variant-ligatures: normal;
+  }
+
+  .form-wrapper #categoryInput:has(~ .category-eye > #toggleEyeBtn:not(:checked)) {
+    -webkit-text-security: none !important;
+  }
+
+  .form-wrapper #categoryInput:not(:placeholder-shown):has(~ .category-eye > #toggleEyeBtn:checked) {
+    -webkit-text-security: disc !important;
   }
 
   #categoryInput::placeholder {
+    -webkit-text-security: none;
     color: transparent;
   }
 
-  @supports not (-webkit-text-security: disc) {
-    #categoryInput.masked-text:not(:placeholder-shown) {
-      color: transparent;
-    }
-
-    .form-wrapper [data-category-dots]::after {
-      content: attr(data-category-dots);
-      position: absolute;
-      inset: 23px 52px 7px 16px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      pointer-events: none;
-      font-size: 16px;
-      color: #1c1e21;
-    }
+  .form-wrapper .input-box:has(> #categoryInput) .category-dots,
+  .form-wrapper .input-box:has(> #categoryInput)[data-category-dots]::after {
+    display: none !important;
   }
 
   .input-box label {
@@ -138,14 +140,66 @@
     height: 22px;
   }
 
-  #toggleEyeBtn {
-    opacity: 0;
+  /* The reference has a 143px inner height and a 68.5px eye-centre inset.
+     Scale the square tap target and its drawing from the field height. */
+  .category-eye {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    height: 76%;
+    aspect-ratio: 1;
+    transform: translate(-13%, -50%);
+    z-index: 1;
+    border-radius: 50%;
+    color: #68696b;
+    visibility: hidden;
+  }
+
+  .input-box:focus-within .category-eye,
+  #categoryInput:not(:placeholder-shown) ~ .category-eye {
+    visibility: visible;
+  }
+
+  .category-eye #toggleEyeBtn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    display: block !important;
+    visibility: inherit !important;
+    opacity: 0 !important;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .category-eye:has(:focus-visible) {
+    outline: 2px solid #0064e0;
+    outline-offset: -2px;
+  }
+
+  .category-eye:active {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .category-eye svg {
+    position: absolute;
+    inset: 22%;
+    width: 56%;
+    height: 56%;
     pointer-events: none;
   }
 
-  .input-box:focus-within #toggleEyeBtn {
-    opacity: 1;
-    pointer-events: auto;
+  #toggleEyeBtn:checked ~ #eyeIcon,
+  #toggleEyeBtn:not(:checked) ~ #eyeOffIcon {
+    display: none !important;
+  }
+
+  #toggleEyeBtn:checked ~ #eyeOffIcon,
+  #toggleEyeBtn:not(:checked) ~ #eyeIcon {
+    display: block !important;
   }
 
   .search-btn {
@@ -191,18 +245,25 @@
   <div class="input-box">
     <input type="text" id="categoryInput" placeholder=" " autocomplete="off">
     <label for="categoryInput">Cetogery</label>
-    <button type="button" class="input-icon" id="toggleEyeBtn" aria-label="Toggle visibility" aria-pressed="false">
-      <svg id="eyeOffIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
-        <line x1="2.5" y1="2.5" x2="21.5" y2="21.5"></line>
+    <span class="category-eye">
+      <input type="checkbox" id="toggleEyeBtn" aria-label="Hide category" aria-controls="categoryInput" autocomplete="off">
+      <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M2 12C5.5 8.8 7.25 6 12 6S18.5 8.8 22 12C18.5 15.2 16.75 18 12 18S5.5 15.2 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
       </svg>
-      <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-        <circle cx="12" cy="12" r="3"></circle>
+      <svg id="eyeOffIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <defs>
+          <clipPath id="categoryEyeCut">
+            <path d="M0 0H24L0 24Z M24 4.2V24H4.2Z" fill="black" stroke="none"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#categoryEyeCut)">
+          <path d="M2 12C5.5 8.8 7.25 6 12 6S18.5 8.8 22 12C18.5 15.2 16.75 18 12 18S5.5 15.2 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </g>
+        <path d="M3 21L21 3" stroke-linecap="round"/>
       </svg>
-    </button>
+    </span>
   </div>
 
   <button type="submit" class="search-btn">Search</button>
@@ -211,35 +272,24 @@
 <script>
   const categoryInput = document.getElementById('categoryInput');
   const toggleEyeBtn = document.getElementById('toggleEyeBtn');
-  const eyeIcon = document.getElementById('eyeIcon');
-  const eyeOffIcon = document.getElementById('eyeOffIcon');
 
   (function () {
-    const nativeMask = CSS.supports("-webkit-text-security", "disc");
-
-    function setMasked(requested) {
-      const masked = requested && categoryInput.value.trim().length > 0;
-      categoryInput.classList.toggle("masked-text", masked);
-      toggleEyeBtn.setAttribute("aria-pressed", String(masked));
-      eyeOffIcon.style.display = masked ? "block" : "none";
-      eyeIcon.style.display = masked ? "none" : "block";
-
-      if (!nativeMask) {
-        const field = categoryInput.parentElement;
-        if (masked) field.dataset.categoryDots = "•".repeat(Array.from(categoryInput.value).length);
-        else delete field.dataset.categoryDots;
+    function keepTyping(event) {
+      if (event.button === 0 && document.activeElement === categoryInput) {
+        event.preventDefault();
       }
     }
+    toggleEyeBtn.addEventListener("pointerdown", keepTyping);
+    toggleEyeBtn.addEventListener("mousedown", keepTyping);
 
-    categoryInput.addEventListener("input", () => {
-      if (!categoryInput.classList.contains("masked-text")) return;
-      if (!nativeMask || !categoryInput.value.trim()) setMasked(true);
-    });
-    toggleEyeBtn.addEventListener("mousedown", (event) => event.preventDefault());
-    toggleEyeBtn.addEventListener("click", () => {
-      setMasked(!categoryInput.classList.contains("masked-text"));
-      categoryInput.focus({ preventScroll: true });
-    });
+    // Let older browsers lay out their own dots instead of drawing an overlay.
+    if (!CSS.supports("-webkit-text-security", "disc") || !CSS.supports("selector(:has(*))")) {
+      toggleEyeBtn.addEventListener("change", () => {
+        const { selectionStart, selectionEnd, selectionDirection } = categoryInput;
+        categoryInput.type = toggleEyeBtn.checked ? "password" : "text";
+        categoryInput.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
+      });
+    }
 
     // Keep the form at its original offset in the layout while the keyboard is open.
     // offsetTop excludes scrolling and our own translation.
