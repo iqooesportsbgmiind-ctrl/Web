@@ -180,12 +180,12 @@
 
   .ui-input:focus ~ .ui-outline {
     border-width: 2.5px;
-    border-color: #4c5e82;
+    border-color: #2278e4;
     padding: 0 8.5px;
   }
 
   .ui-input:focus ~ .ui-label {
-    color: #4c5e82;
+    color: #2278e4;
   }
 
   .ui-stack > .ui-category-actions {
