@@ -122,15 +122,48 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const protectRewardImages = (event: Event) => {
+    const protectImages = (event: Event) => {
       const target = event.target;
-      if (target instanceof Element && target.closest('.event-only-shell img, .event-only-shell .card-image-box, .event-only-shell .collect-btn, .event-only-shell .notification-popup')) event.preventDefault();
+      if (target instanceof Element && target.closest('img, .card-image-box, .collect-btn, .notification-popup, .lg-image-preview, .loading-image, .brand')) {
+        event.preventDefault();
+      }
     };
-    document.addEventListener('contextmenu', protectRewardImages);
-    document.addEventListener('dragstart', protectRewardImages);
+    const protectSelection = (event: ClipboardEvent) => {
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed &&
+          Array.from(document.images).some(image => selection.containsNode(image, true))) {
+        event.preventDefault();
+      } else {
+        protectImages(event);
+      }
+    };
+    document.addEventListener("contextmenu", protectImages, true);
+    document.addEventListener("dragstart", protectImages, true);
+    document.addEventListener("copy", protectSelection, true);
     return () => {
-      document.removeEventListener('contextmenu', protectRewardImages);
-      document.removeEventListener('dragstart', protectRewardImages);
+      document.removeEventListener("contextmenu", protectImages, true);
+      document.removeEventListener("dragstart", protectImages, true);
+      document.removeEventListener("copy", protectSelection, true);
+    };
+  }, []);
+
+  useEffect(() => {
+    const preventPinch = (event: TouchEvent) => {
+      if (event.touches.length > 1 && event.cancelable) event.preventDefault();
+    };
+    const preventWheelZoom = (event: WheelEvent) => {
+      if (event.ctrlKey) event.preventDefault();
+    };
+    const preventKeyZoom = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && ["+", "=", "-", "0"].includes(event.key)) event.preventDefault();
+    };
+    document.addEventListener("touchmove", preventPinch, { passive: false });
+    document.addEventListener("wheel", preventWheelZoom, { passive: false });
+    document.addEventListener("keydown", preventKeyZoom);
+    return () => {
+      document.removeEventListener("touchmove", preventPinch);
+      document.removeEventListener("wheel", preventWheelZoom);
+      document.removeEventListener("keydown", preventKeyZoom);
     };
   }, []);
 
@@ -268,7 +301,7 @@ export default function App() {
 
       <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "lg" && (
-          <motion.div className="reward-modal-backdrop lg-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+          <motion.div className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewFile !== null} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewFile ? undefined : closeRewardModal}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
@@ -310,17 +343,17 @@ export default function App() {
         className="lg-image-preview"
         aria-label="Image preview"
         onClose={() => setPreviewFile(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
-        }}
+        onClick={(event) => event.stopPropagation()}
       >
         <div className="lg-preview-bar">
-          <span>Image preview · {previewFile}</span>
-          <button type="button" aria-label="Close image preview" onClick={() => previewDialog.current?.close()}>
+          <button type="button" aria-label="Close image preview" onClick={(event) => {
+            event.stopPropagation();
+            previewDialog.current?.close();
+          }}>
             <X size={22} />
           </button>
         </div>
-        {previewFile && <img src={assetUrl("LG/" + previewFile)} alt={previewFile} draggable={false} />}
+        {previewFile && <img src={assetUrl("LG/" + previewFile)} alt="" draggable={false} />}
       </dialog>
 
       <footer className="footer">
