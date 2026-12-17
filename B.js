@@ -40,9 +40,14 @@
     flex-shrink: 0;
   }
 
+  .form-wrapper > .input-box,
+  .form-wrapper > .search-btn {
+    align-self: center;
+    width: calc(100% - 12px);
+  }
+
   .input-box {
     position: relative;
-    width: 100%;
     height: 60px;
     background-color: #ffffff;
     border: 1px solid #cbd2d9;
@@ -265,7 +270,6 @@
   }
 
   .search-btn {
-    width: 100%;
     height: 46px;
     background-color: #0064e0;
     color: #ffffff;

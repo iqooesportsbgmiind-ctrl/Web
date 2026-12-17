@@ -88,9 +88,14 @@
     flex-shrink: 0;
   }
 
+  .ui-wrap > .ui-field,
+  .ui-wrap > .ui-btn {
+    align-self: center;
+    width: calc(100% - 12px);
+  }
+
   .ui-field {
     position: relative;
-    width: 100%;
     margin-bottom: 14px;
   }
 
@@ -297,7 +302,6 @@
   }
 
   .ui-btn {
-    width: 100%;
     height: var(--btn-height);
     box-sizing: border-box;
     border: none;
