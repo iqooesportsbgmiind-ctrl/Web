@@ -47,7 +47,29 @@ export default function App() {
   const [audioEnabled, setAudioEnabled] = useState(false);
 
   useEffect(() => {
-    if (previewFile) previewDialog.current?.showModal();
+    const dialog = previewDialog.current;
+    if (!previewFile || !dialog) return;
+
+    // Size the image and its overlay against the same viewport for the
+    // entire keyboard cycle. Only a new width needs a fresh layout.
+    let layoutWidth = 0;
+    const pinPreview = () => {
+      if (layoutWidth === window.innerWidth) return;
+      layoutWidth = window.innerWidth;
+      const height = window.innerHeight;
+      dialog.style.setProperty("--preview-height", `${height - 100}px`);
+      // Keep the original centering area even if the viewport gets shorter.
+      dialog.style.bottom = `calc(100% - ${height}px)`;
+    };
+
+    pinPreview();
+    dialog.showModal();
+    window.addEventListener("resize", pinPreview);
+    return () => {
+      window.removeEventListener("resize", pinPreview);
+      dialog.style.removeProperty("--preview-height");
+      dialog.style.removeProperty("bottom");
+    };
   }, [previewFile]);
 
   useEffect(() => {
@@ -432,7 +454,7 @@ function CardImageOverlay({ file }: { file: keyof typeof previewCards }) {
       srcDoc={doc}
       style={{
         position: "absolute", left: 0, width: "100%", border: 0, zIndex: 0,
-        top: `${100 * top / imageHeight}%`,
+        top: `calc(${100 * top / imageHeight}% - 25px)`,
         height: `${100 * (bottom - top) / imageHeight}%`,
       }}
     />

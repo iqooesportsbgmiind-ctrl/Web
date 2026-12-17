@@ -120,11 +120,7 @@
 
   function search(event) {
     event.preventDefault();
-    if (!title.value.trim() && !category.value.trim()) {
-      title.focus();
-      notify('Enter a movie title or category.');
-      return;
-    }
+    if (!title.value.trim() && !category.value.trim()) return;
     notify('Movie search ready. No data sent.');
   }
 

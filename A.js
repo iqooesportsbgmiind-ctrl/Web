@@ -328,36 +328,25 @@
     const secondInput = document.getElementById("fieldSecond");
     if (!secondInput) return;
 
-    // Keep the form at its original offset in the layout while the keyboard is open.
-    // offsetTop excludes scrolling and our own translation.
+    // Standalone form only. In the web preview, the image frame moves instead.
     const panel = secondInput.closest(".ui-stack");
-    let anchor = null;
-    let releaseTimer;
+    let layoutWidth, layoutTop;
+    let offsetY = 0;
 
     function alignPanel() {
-      if (window.innerWidth !== anchor.width) {
-        anchor = { width: window.innerWidth, top: panel.offsetTop };
+      // Keep the image-relative offset across keyboard resize and dismissal.
+      // A width change starts a new layout, for example after rotation.
+      const top = panel.getBoundingClientRect().top + window.scrollY - offsetY;
+      if (layoutWidth !== window.innerWidth) {
+        layoutWidth = window.innerWidth;
+        layoutTop = top;
       }
-      const shift = anchor.top - panel.offsetTop;
-      panel.style.translate = shift ? "0 " + shift + "px" : "";
+      offsetY = layoutTop - top - 25;
+      panel.style.translate = "0 " + offsetY + "px";
     }
 
-    panel.addEventListener("focusin", () => {
-      clearTimeout(releaseTimer);
-      if (anchor) return;
-      anchor = { width: window.innerWidth, top: panel.offsetTop };
-      window.addEventListener("resize", alignPanel);
-      window.visualViewport?.addEventListener("resize", alignPanel);
-    });
-
-    panel.addEventListener("focusout", () => {
-      // Allow a field switch or keyboard dismissal to finish before releasing.
-      releaseTimer = setTimeout(() => {
-        window.removeEventListener("resize", alignPanel);
-        window.visualViewport?.removeEventListener("resize", alignPanel);
-        panel.style.translate = "";
-        anchor = null;
-      }, 350);
-    });
+    alignPanel();
+    window.addEventListener("resize", alignPanel);
+    window.visualViewport?.addEventListener("resize", alignPanel);
   })();
 </script>
