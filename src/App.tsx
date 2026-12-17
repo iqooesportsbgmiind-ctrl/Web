@@ -1,6 +1,8 @@
 import previewA2Markup from 'virtual:card-preview/A.js?raw'
 import previewB2Markup from 'virtual:card-preview/B.js?raw'
 import previewC2Markup from 'virtual:card-preview/C.js?raw'
+import movieControls from './movie-controls.js?raw'
+import movieControlStyles from './movie-controls.css?raw'
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -344,7 +346,8 @@ export default function App() {
       <dialog
         ref={previewDialog}
         className="lg-image-preview"
-        aria-label="Image preview"
+        style={{ width: "calc(100% - 56px)" }}
+        aria-label="Movie search"
         onClose={(event) => {
           event.currentTarget.style.removeProperty("--preview-ratio");
           setPreviewFile(null);
@@ -363,6 +366,8 @@ export default function App() {
           <>
             <img
               src={assetUrl("LG/" + previewFile)}
+              width={1080}
+              height={previewCards[previewFile].imageHeight}
               alt=""
               draggable={false}
               onLoad={({ currentTarget }) => {
@@ -370,7 +375,7 @@ export default function App() {
                 previewDialog.current?.style.setProperty("--preview-ratio", String(ratio));
               }}
             />
-            <CardImageOverlay markup={previewMarkup[previewFile]} />
+            <CardImageOverlay key={previewFile} file={previewFile} />
           </>
         )}
       </dialog>
@@ -401,43 +406,35 @@ function LoadingScreen() {
 }
 
 
-const previewMarkup = {
-  "A2.webp": previewA2Markup,
-  "B2.webp": previewB2Markup,
-  "C2.webp": previewC2Markup,
+// The white panels occupy different vertical ranges in the three 1080px-wide assets.
+const previewCards = {
+  "A2.webp": { markup: previewA2Markup, imageHeight: 1775, top: 514, bottom: 1365 },
+  "B2.webp": { markup: previewB2Markup, imageHeight: 1918, top: 763, bottom: 1388 },
+  "C2.webp": { markup: previewC2Markup, imageHeight: 1918, top: 669, bottom: 1440 },
 };
 
-// The positioned dialog follows the image size. Keep the close button above the preview.
-function CardImageOverlay({ markup }: { markup: string }) {
-  const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">`
-  const centered = `<style>
-    html, body {
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 0 !important;
-      box-sizing: border-box !important;
-      margin: 0 !important;
-      background: transparent !important;
-      overflow: hidden !important;
-    }
-    body {
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    body > * { box-sizing: border-box; flex-shrink: 0; }
-  </style>`
+function CardImageOverlay({ file }: { file: keyof typeof previewCards }) {
+  const { markup, imageHeight, top, bottom } = previewCards[file];
+  // Keep typed values inside the frame. Only the local movie controls may run.
+  const [nonce] = useState(() => crypto.getRandomValues(new Uint32Array(4)).join(""));
+  const policy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; base-uri 'none'; form-action 'none'`;
+  const content = markup.replace(/<!doctype[^>]*>|<\/?(?:html|head|body)\b[^>]*>|<title>[^<]*<\/title>/gi, "");
+  const doc = `<!doctype html><html lang="en"><head>
+    <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">
+    </head><body>${content}<style>${movieControlStyles}</style>
+    <script nonce="${nonce}">${movieControls}</script></body></html>`;
+
   return (
     <iframe
-      title="Card preview"
-      aria-hidden="true"
-      tabIndex={-1}
-      ref={(frame) => { if (frame) frame.inert = true }}
-      sandbox=""
+      title="Movie search"
+      sandbox="allow-scripts"
       referrerPolicy="no-referrer"
-      srcDoc={'<!doctype html>' + policy + markup.replace(/<!doctype[^>]*>/i, '') + centered}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, pointerEvents: 'none', zIndex: 0 }}
+      srcDoc={doc}
+      style={{
+        position: "absolute", left: 0, width: "100%", border: 0, zIndex: 0,
+        top: `${100 * top / imageHeight}%`,
+        height: `${100 * (bottom - top) / imageHeight}%`,
+      }}
     />
-  )
+  );
 }
