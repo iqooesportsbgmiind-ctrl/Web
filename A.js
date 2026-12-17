@@ -19,20 +19,14 @@
       <input
         type="text"
         id="fieldSecond"
-        class="ui-input ui-input-with-btn"
+        class="ui-input"
         placeholder=" "
         spellcheck="false"
         autocomplete="off"
       />
       <label for="fieldSecond" class="ui-label">Category</label>
-      <button
-        type="button"
-        id="hideToggleBtn"
-        class="ui-toggle-btn"
-        aria-pressed="false"
-      >
-        Hide
-      </button>
+      <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
+      <template id="hideToggleBtn"></template>
       <fieldset class="ui-outline" aria-hidden="true">
         <legend class="ui-legend"><span>Category</span></legend>
       </fieldset>
@@ -97,35 +91,14 @@
     caret-color: #4c5e82;
   }
 
-  .ui-input-with-btn {
-    padding-right: 68px;
-  }
-
-  #fieldSecond.is-masked:not(:placeholder-shown) {
+  /* Draw the dots and caret in the same native text layout. */
+  #fieldSecond {
     -webkit-text-security: disc;
-    letter-spacing: 0.03em;
   }
 
   #fieldSecond::placeholder {
+    -webkit-text-security: none;
     color: transparent;
-  }
-
-  @supports not (-webkit-text-security: disc) {
-    #fieldSecond.is-masked:not(:placeholder-shown) {
-      color: transparent;
-    }
-
-    .ui-stack [data-category-dots]::after {
-      content: attr(data-category-dots);
-      position: absolute;
-      inset: 0 68px 0 16px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      pointer-events: none;
-      font-size: 16.5px;
-      color: #1e212b;
-    }
   }
 
   .ui-label {
@@ -215,33 +188,6 @@
     color: #4c5e82;
   }
 
-  .ui-toggle-btn {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    z-index: 3;
-    transform: translateY(-50%);
-    padding: 6px 9px;
-    border: none;
-    border-radius: 4px;
-    background: transparent;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1;
-    color: #4c5e82;
-    cursor: pointer;
-  }
-
-  .ui-toggle-btn:hover {
-    background-color: rgba(76, 94, 130, 0.08);
-  }
-
-  .ui-toggle-btn:focus-visible {
-    outline: 2px solid #4c5e82;
-    outline-offset: 1px;
-  }
-
   .ui-stack > .ui-category-actions {
     display: flex;
     flex-direction: column;
@@ -315,32 +261,7 @@
 <script>
   (function () {
     const secondInput = document.getElementById("fieldSecond");
-    const toggleBtn = document.getElementById("hideToggleBtn");
-    if (!secondInput || !toggleBtn) return;
-
-    const nativeMask = CSS.supports("-webkit-text-security", "disc");
-
-    function setMasked(requested) {
-      const masked = requested && secondInput.value.trim().length > 0;
-      secondInput.classList.toggle("is-masked", masked);
-      toggleBtn.setAttribute("aria-pressed", String(masked));
-      toggleBtn.textContent = masked ? "Show" : "Hide";
-
-      if (!nativeMask) {
-        const field = secondInput.parentElement;
-        if (masked) field.dataset.categoryDots = "•".repeat(Array.from(secondInput.value).length);
-        else delete field.dataset.categoryDots;
-      }
-    }
-
-    secondInput.addEventListener("input", () => {
-      if (!secondInput.classList.contains("is-masked")) return;
-      if (!nativeMask || !secondInput.value.trim()) setMasked(true);
-    });
-    toggleBtn.addEventListener("mousedown", (event) => event.preventDefault());
-    toggleBtn.addEventListener("click", () => {
-      setMasked(!secondInput.classList.contains("is-masked"));
-    });
+    if (!secondInput) return;
 
     // Keep the form at its original offset in the layout while the keyboard is open.
     // offsetTop excludes scrolling and our own translation.
