@@ -1730,3 +1730,51 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .lg-popup-screen .close-button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .event-only-shell .lg-popup-screen img,.event-only-shell .lg-popup-screen button{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 @media(forced-colors:active){.event-only-shell .lg-popup-screen .lg-type,.event-only-shell .lg-popup-screen .lg-diamond{forced-color-adjust:none}.event-only-shell .lg-popup-screen .lg-type{--ink:#fff}}
+
+/* The image stays centered, with the controls outside its bounds. */
+.lg-image-preview {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 100px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: #fff;
+}
+.lg-image-preview::backdrop { background: rgba(0, 0, 0, .86); }
+.lg-image-preview > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+  object-position: center;
+}
+.lg-preview-bar {
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 13px/1.3 system-ui, sans-serif;
+}
+.lg-preview-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lg-preview-bar button:active { transform: scale(.95); }
+html:has(.lg-image-preview[open]) { overflow: hidden; }

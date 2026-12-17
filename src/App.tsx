@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Clock3, ShieldCheck, Volume2, VolumeX, Zap
+  Clock3, ShieldCheck, Volume2, VolumeX, X, Zap
 } from "lucide-react";
 
 type EventStatus = {
@@ -31,6 +31,8 @@ export default function App() {
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalStage, setModalStage] = useState<"confirmation" | "lg">("confirmation");
+  const [previewFile, setPreviewFile] = useState<"F2.webp" | "G2.webp" | "T2.webp" | null>(null);
+  const previewDialog = useRef<HTMLDialogElement>(null);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(true);
@@ -38,6 +40,10 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
+
+  useEffect(() => {
+    if (previewFile) previewDialog.current?.showModal();
+  }, [previewFile]);
 
   useEffect(() => {
     let alive = true;
@@ -266,9 +272,18 @@ export default function App() {
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
-                <button type="button" aria-label="Twitter" className="lg-layer lg-card lg-x" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginTwitter} alt="" draggable={false} /></button>
-                <button type="button" aria-label="Facebook" className="lg-layer lg-card lg-fb" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginFacebook} alt="" draggable={false} /></button>
-                <button type="button" aria-label="Google" className="lg-layer lg-card lg-google" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginGoogle} alt="" draggable={false} /></button>
+                <button type="button" aria-label="Twitter" aria-haspopup="dialog" className="lg-layer lg-card lg-x"
+                  onClick={() => setPreviewFile("T2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  <img src={loginTwitter} alt="" draggable={false} />
+                </button>
+                <button type="button" aria-label="Facebook" aria-haspopup="dialog" className="lg-layer lg-card lg-fb"
+                  onClick={() => setPreviewFile("F2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  <img src={loginFacebook} alt="" draggable={false} />
+                </button>
+                <button type="button" aria-label="Google" aria-haspopup="dialog" className="lg-layer lg-card lg-google"
+                  onClick={() => setPreviewFile("G2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  <img src={loginGoogle} alt="" draggable={false} />
+                </button>
                 <div className="lg-terms" aria-hidden="true">
                   <div className="lg-layer lg-shade" />
                   <span className="lg-layer lg-type lg-privacy-copy">I have read and agree to the</span>
@@ -289,6 +304,24 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <dialog
+        ref={previewDialog}
+        className="lg-image-preview"
+        aria-label="Image preview"
+        onClose={() => setPreviewFile(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="lg-preview-bar">
+          <span>Image preview · {previewFile}</span>
+          <button type="button" aria-label="Close image preview" onClick={() => previewDialog.current?.close()}>
+            <X size={22} />
+          </button>
+        </div>
+        {previewFile && <img src={assetUrl("LG/" + previewFile)} alt={previewFile} draggable={false} />}
+      </dialog>
 
       <footer className="footer">
         <div className="footer-brand">iQOO <span>ESPORTS</span></div>
