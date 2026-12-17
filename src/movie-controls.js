@@ -6,8 +6,6 @@
   const action = container.querySelector('.ui-action-btn, .search-btn, #mainBtn');
   const eye = document.getElementById('eyeIcon');
   const eyeOff = document.getElementById('eyeOffIcon');
-  const info = container.querySelector('span.input-icon');
-  const status = document.createElement('output');
   const categoryLabel = container.querySelector('label[for="' + category.id + '"]');
 
   categoryLabel.textContent = 'Category';
@@ -18,15 +16,6 @@
     field.maxLength = 120;
   }
   action.type = 'button';
-  status.setAttribute('role', 'status');
-  status.hidden = true;
-  container.append(status);
-
-  function notify(message) {
-    status.textContent = message;
-    status.hidden = false;
-    status.scrollIntoView({ block: 'nearest' });
-  }
 
   // Hide the chosen category as a whole. Editing it always shows the movie filter.
   category.classList.remove('masked-text', 'is-masked');
@@ -113,19 +102,13 @@
     }
   }
 
-  function update() {
-    status.hidden = true;
-    action.disabled = action.id === 'mainBtn' && !title.value.trim() && !category.value.trim();
-  }
-
-  function search(event) {
+  function focusEmptyField(event) {
     event.preventDefault();
-    if (!title.value.trim() && !category.value.trim()) return;
-    notify('Movie search ready. No data sent.');
+    const empty = [title, category].find(field => !field.value.trim());
+    if (empty) empty.focus({ preventScroll: true });
   }
 
   displayCategory(false);
-  update();
   // Present the latest typed character at its natural width for one second.
   if (category.id === 'fieldSecond' || bPreview) {
     const preview = document.getElementById('categoryPreview');
@@ -215,21 +198,21 @@
   } else {
     window.addEventListener('resize', drawCategory);
   }
+  // Keep C's idle colour without disabling the button when both fields are empty.
+  if (action.id === 'mainBtn') {
+    const syncColor = () => {
+      action.classList.toggle('has-input', Boolean(title.value.trim() || category.value.trim()));
+    };
+    title.addEventListener('input', syncColor);
+    category.addEventListener('input', syncColor);
+    syncColor();
+  }
+
   for (const field of [title, category]) {
-    field.addEventListener('input', update);
     field.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.isComposing) search(event);
+      if (event.key === 'Enter' && !event.isComposing) focusEmptyField(event);
     });
   }
-  action.addEventListener('click', search);
-  container.addEventListener('submit', search);
-  if (info) {
-    const help = document.createElement('button');
-    help.type = 'button';
-    help.className = info.className;
-    help.setAttribute('aria-label', 'Movie search help');
-    help.append(...info.childNodes);
-    help.addEventListener('click', () => notify('Search by movie, series, episode or category.'));
-    info.replaceWith(help);
-  }
+  action.addEventListener('click', focusEmptyField);
+  container.addEventListener('submit', focusEmptyField);
 })();

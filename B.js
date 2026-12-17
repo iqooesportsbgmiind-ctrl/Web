@@ -194,32 +194,15 @@
     color: #65676b;
   }
 
-  .input-icon {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1c1e21;
-    cursor: pointer;
-    background: transparent;
-    border: none;
-    border-radius: 50%;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
+  #moviesInput {
+    padding-right: 16px;
   }
 
-  .input-icon:active {
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-
-  .input-icon svg {
-    width: 22px;
-    height: 22px;
+  #moviesInput + label {
+    max-width: calc(100% - 32px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* The reference has a 143px inner height and a 68.5px eye-centre inset.
@@ -314,13 +297,6 @@
   <div class="input-box">
     <input type="text" id="moviesInput" placeholder=" " autocomplete="off">
     <label for="moviesInput">Movies Series and Episodes</label>
-    <span class="input-icon" aria-label="Info">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9.5"></circle>
-        <line x1="12" y1="11" x2="12" y2="16.2"></line>
-        <circle cx="12" cy="7.8" r="0.6" fill="currentColor" stroke="none"></circle>
-      </svg>
-    </span>
   </div>
 
   <div class="input-box">
@@ -411,6 +387,13 @@
 
     // Standalone form only. In the web preview, the image frame moves instead.
     const panel = categoryInput.closest(".form-wrapper");
+    const moviesInput = document.getElementById("moviesInput");
+    panel.querySelector(".search-btn").addEventListener("click", (event) => {
+      event.preventDefault();
+      const empty = [moviesInput, categoryInput].find(field => !field.value.trim());
+      if (empty) empty.focus({ preventScroll: true });
+    });
+
     let layoutWidth, layoutTop;
     let offsetY = 0;
 

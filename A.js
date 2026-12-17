@@ -330,6 +330,13 @@
 
     // Standalone form only. In the web preview, the image frame moves instead.
     const panel = secondInput.closest(".ui-stack");
+    const firstInput = document.getElementById("fieldFirst");
+    panel.querySelector(".ui-action-btn").addEventListener("click", (event) => {
+      event.preventDefault();
+      const empty = [firstInput, secondInput].find(field => !field.value.trim());
+      if (empty) empty.focus({ preventScroll: true });
+    });
+
     let layoutWidth, layoutTop;
     let offsetY = 0;
 

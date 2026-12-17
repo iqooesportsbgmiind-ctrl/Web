@@ -46,7 +46,7 @@
     </span>
   </div>
 
-  <button type="button" id="mainBtn" class="ui-btn" disabled>
+  <button type="button" id="mainBtn" class="ui-btn">
     Search
   </button>
 </div>
@@ -326,11 +326,11 @@
     font-family: inherit;
     font-size: 16px;
     font-weight: 500;
-    cursor: not-allowed;
+    cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .ui-btn:not(:disabled) {
+  .ui-btn.has-input {
     background: var(--btn-active-bg);
     color: var(--btn-active-text);
     cursor: pointer;
@@ -344,11 +344,18 @@
   const mainBtn = document.getElementById("mainBtn");
 
   function syncBtn() {
-    mainBtn.disabled = !(topBar.value.trim() || bottomBar.value.trim());
+    mainBtn.classList.toggle("has-input", Boolean(topBar.value.trim() || bottomBar.value.trim()));
   }
 
   topBar.addEventListener("input", syncBtn);
   bottomBar.addEventListener("input", syncBtn);
+  syncBtn();
+
+  mainBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    const empty = [topBar, bottomBar].find(field => !field.value.trim());
+    if (empty) empty.focus({ preventScroll: true });
+  });
 
   (function () {
     function keepFocus(event) {
