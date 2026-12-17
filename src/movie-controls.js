@@ -30,21 +30,85 @@
 
   // Hide the chosen category as a whole. Editing it always shows the movie filter.
   category.classList.remove('masked-text', 'is-masked');
-  let hidden = false;
   category.setAttribute('aria-label', 'Category');
+  const dots = document.createElement('canvas');
+  dots.className = 'category-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.hidden = true;
+  category.parentElement.appendChild(dots);
+  const pen = dots.getContext('2d');
+  const letters = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  let hidden = false;
+  let previewEnd = -1;
+  let previewTimer;
+
+  // Keep the real search field in charge of editing, selection and horizontal scrolling.
+  function drawCategory() {
+    if (!hidden) return;
+    const style = getComputedStyle(category);
+    const left = parseFloat(style.paddingLeft);
+    const top = parseFloat(style.paddingTop);
+    const width = category.clientWidth - left - parseFloat(style.paddingRight);
+    const height = category.clientHeight - top - parseFloat(style.paddingBottom);
+    if (width <= 0 || height <= 0) return;
+    const scale = window.devicePixelRatio || 1;
+    dots.style.left = (category.offsetLeft + category.clientLeft + left) + 'px';
+    dots.style.top = (category.offsetTop + category.clientTop + top) + 'px';
+    dots.style.width = width + 'px';
+    dots.style.height = height + 'px';
+    const w = Math.round(width * scale);
+    const h = Math.round(height * scale);
+    if (dots.width !== w) dots.width = w;
+    if (dots.height !== h) dots.height = h;
+    pen.setTransform(w / width, 0, 0, h / height, 0, 0);
+    pen.clearRect(0, 0, width, height);
+    pen.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    pen.textBaseline = 'middle';
+    pen.fillStyle = getComputedStyle(dots).color;
+    const radius = category.id === 'bottomBar' ? 3.6 : 3;
+    const spacing = parseFloat(style.letterSpacing) || 0;
+    const value = category.value;
+    let x = -category.scrollLeft;
+    let end = 0;
+    for (const part of letters ? letters.segment(value) : value) {
+      const letter = letters ? part.segment : part;
+      end += letter.length;
+      const advance = pen.measureText(letter).width + spacing;
+      if (x + advance > 0) {
+        if (end === previewEnd) {
+          pen.fillText(letter, x, height / 2);
+        } else {
+          pen.beginPath();
+          pen.arc(x + advance / 2, height / 2, Math.min(radius, advance * 0.43), 0, Math.PI * 2);
+          pen.fill();
+        }
+      }
+      x += advance;
+      if (x >= width) break;
+    }
+  }
+
+  function endPreview() {
+    clearTimeout(previewTimer);
+    previewEnd = -1;
+    drawCategory();
+  }
+
   function displayCategory(requested) {
-    const hide = requested && category.value.trim().length > 0;
-    hidden = hide;
-    category.classList.toggle('category-hidden', hide);
-    categoryLabel.textContent = hide ? '•'.repeat(Array.from(category.value).length) : 'Category';
+    hidden = requested && !!pen && category.value.trim().length > 0;
+    category.classList.toggle('category-hidden', hidden);
+    dots.hidden = !hidden;
+    if (!hidden) dots.width = 0;
+    endPreview();
     toggle.setAttribute('aria-controls', category.id);
-    toggle.setAttribute('aria-pressed', String(hide));
-    toggle.setAttribute('aria-label', hide ? 'Show category' : 'Hide category');
+    toggle.setAttribute('aria-pressed', String(hidden));
+    toggle.setAttribute('aria-label', hidden ? 'Show category' : 'Hide category');
     if (eye && eyeOff) {
-      eye.style.display = hide ? 'none' : 'block';
-      eyeOff.style.display = hide ? 'block' : 'none';
+      eye.style.display = hidden ? 'none' : 'block';
+      eyeOff.style.display = hidden ? 'block' : 'none';
     } else {
-      toggle.textContent = hide ? 'Show' : 'Hide';
+      toggle.textContent = hidden ? 'Show' : 'Hide';
     }
   }
 
@@ -65,10 +129,46 @@
 
   displayCategory(false);
   update();
-  toggle.addEventListener('click', () => displayCategory(!hidden));
-  category.addEventListener('focus', () => displayCategory(false));
-  category.addEventListener('click', () => displayCategory(false));
-  category.addEventListener('input', () => displayCategory(false));
+  // Keep taps on Hide/Show from moving focus away from the active search field.
+  let editing = null;
+  function keepKeyboard(event) {
+    if (event.button !== 0) return;
+    const active = document.activeElement;
+    if (active === category || active === title) {
+      editing = active;
+      event.preventDefault();
+    } else if (event.type === 'pointerdown') {
+      editing = null;
+    }
+  }
+  toggle.addEventListener('pointerdown', keepKeyboard);
+  toggle.addEventListener('mousedown', keepKeyboard);
+  toggle.addEventListener('pointercancel', () => { editing = null; });
+  toggle.addEventListener('click', (event) => {
+    if (event.detail && editing && document.activeElement !== editing) {
+      editing.focus({ preventScroll: true });
+    }
+    editing = null;
+    displayCategory(!hidden);
+  });
+  category.addEventListener('input', (event) => {
+    if (!hidden) return;
+    if (!category.value.trim()) return displayCategory(false);
+    clearTimeout(previewTimer);
+    previewEnd = -1;
+    if (event.data && ['insertText', 'insertCompositionText', 'insertFromComposition'].includes(event.inputType)) {
+      previewEnd = category.selectionStart;
+      previewTimer = setTimeout(endPreview, 500);
+    }
+    drawCategory();
+  });
+  category.addEventListener('blur', endPreview);
+  category.addEventListener('scroll', drawCategory);
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(drawCategory).observe(category);
+  } else {
+    window.addEventListener('resize', drawCategory);
+  }
   for (const field of [title, category]) {
     field.addEventListener('input', update);
     field.addEventListener('keydown', (event) => {

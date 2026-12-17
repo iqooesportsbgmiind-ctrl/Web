@@ -64,6 +64,7 @@
     gap: 18px;
     width: 100%;
     max-width: 404px;
+    max-height: 100%;
     padding-top: 8px;
     font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   }
@@ -241,19 +242,35 @@
     outline-offset: 1px;
   }
 
-  .ui-category-actions {
+  .ui-stack > .ui-category-actions {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 100px;
+    flex-shrink: 1;
+    min-height: 0;
     width: 100%;
+    container-type: inline-size;
+  }
+
+  .ui-category-actions > .ui-field {
+    flex: none;
+  }
+
+  /* Keep the 100px gap when it fits. Only the spacer shrinks on short cards. */
+  .ui-category-actions::after {
+    content: "";
+    height: 100px;
+    min-height: 12px;
+    flex: 0 1 auto;
   }
 
   .ui-category-actions > .ui-action-btn {
     position: relative;
     flex: none;
-    width: 108.814px;
-    height: 50px;
+    order: 1;
+    --next-height: clamp(36px, 11.4vw, 50px);
+    width: calc(var(--next-height) * 1284 / 590);
+    height: var(--next-height);
     margin: 0;
     padding: 0;
     appearance: none;
@@ -261,12 +278,18 @@
     border-radius: 5.14% / 11.19%;
     background: #2278e4;
     font-family: inherit;
-    font-size: 19.25px;
+    font-size: calc(var(--next-height) * 0.385);
     font-weight: 500;
     line-height: 1;
     text-align: center;
     color: #fff;
     cursor: pointer;
+  }
+
+  @supports (width: 1cqi) {
+    .ui-category-actions > .ui-action-btn {
+      --next-height: clamp(36px, 12.376cqi, 50px);
+    }
   }
 
   /* Use the blue area of the supplied 1560 x 1040 reference, without its transparent margins. */

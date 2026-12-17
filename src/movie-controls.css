@@ -16,11 +16,20 @@ input[type=search] { appearance: none; min-width: 0; user-select: text; }
 input::-webkit-search-cancel-button { display: none; }
 .input-box label { max-width: calc(100% - 66px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #toggleEyeBtn { opacity: 1; pointer-events: auto; }
-input.category-hidden { color: transparent !important; }
-input.category-hidden + label {
-  top: 50% !important; transform: translateY(-50%) !important;
-  font-size: 13px !important; background: white;
+input.category-hidden {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  font-kerning: none;
+  font-variant-ligatures: none;
 }
+.category-dots {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  color: #1e212b;
+}
+.form-wrapper .category-dots { color: #1c1e21; }
+.ui-wrap .category-dots { color: #000; }
 output { color: #334155; text-align: center; font: 500 13px/1.4 system-ui, sans-serif; }
 @media (max-height: 200px) {
   .input-box input, .ui-wrap .ui-input { padding-top: 17px; padding-bottom: 2px; }
