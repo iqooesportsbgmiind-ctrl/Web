@@ -12,8 +12,13 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 
+  :root,
+  :root body,
+  :root .form-wrapper {
+    background: transparent !important;
+  }
+
   body {
-    background-color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -89,6 +94,63 @@
   .form-wrapper .input-box:has(> #categoryInput) .category-dots,
   .form-wrapper .input-box:has(> #categoryInput)[data-category-dots]::after {
     display: none !important;
+  }
+
+  /* Paint only the character being previewed. The input keeps its own dots. */
+  #categoryPreview {
+    display: none;
+    position: absolute;
+    inset: 16px 40px 0 16px;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    white-space: pre;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #1c1e21;
+  }
+
+  .category-eye:has(> #toggleEyeBtn:checked) ~ #categoryPreview:not([hidden]) {
+    display: flex;
+  }
+
+  #categoryPreview::before,
+  #categoryPreview > span::before {
+    content: "•";
+    -webkit-text-security: disc;
+    visibility: hidden;
+    flex: none;
+  }
+
+  #categoryPreview::before {
+    content: attr(data-prefix);
+    margin-left: var(--scroll-offset, 0px);
+  }
+
+  #categoryPreview > span {
+    display: grid;
+    position: relative;
+    flex: none;
+    background: #fff;
+  }
+
+  #categoryPreview > span::before,
+  #categoryPreview > span > span {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+
+  /* The preview can be wider than one dot. Put the caret after the glyph. */
+  #categoryInput:focus:has(~ .category-eye > #toggleEyeBtn:checked):has(~ #categoryPreview:not([hidden])) {
+    caret-color: transparent;
+  }
+
+  #categoryInput:focus ~ #categoryPreview > span::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 100%;
+    border-left: 1px solid currentColor;
   }
 
   .input-box label {
@@ -264,6 +326,7 @@
         <path d="M3 21L21 3" stroke-linecap="round"/>
       </svg>
     </span>
+    <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
   </div>
 
   <button type="submit" class="search-btn">Search</button>
@@ -290,6 +353,42 @@
         categoryInput.setSelectionRange(selectionStart, selectionEnd, selectionDirection);
       });
     }
+
+    // Standalone form. The embedded form gets this timer from movie-controls.js.
+    const preview = document.getElementById('categoryPreview');
+    const glyph = preview.firstElementChild.firstElementChild;
+    const letters = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    let previewTimer;
+
+    function clearPreview() {
+      clearTimeout(previewTimer);
+      preview.hidden = true;
+      glyph.textContent = '';
+      preview.removeAttribute('data-prefix');
+    }
+
+    function alignPreview() {
+      if (!preview.hidden) preview.style.setProperty('--scroll-offset', -categoryInput.scrollLeft + 'px');
+    }
+
+    categoryInput.addEventListener('input', (event) => {
+      clearPreview();
+      if (!toggleEyeBtn.checked || !event.data ||
+          !['insertText', 'insertCompositionText', 'insertFromComposition'].includes(event.inputType)) return;
+      const before = categoryInput.value.slice(0, categoryInput.selectionStart);
+      if (!before.endsWith(event.data)) return;
+      const chars = letters ? Array.from(letters.segment(before), unit => unit.segment) : Array.from(before);
+      glyph.textContent = chars.pop();
+      preview.dataset.prefix = '•'.repeat(chars.length);
+      preview.hidden = false;
+      alignPreview();
+      previewTimer = setTimeout(clearPreview, 1000);
+    });
+    toggleEyeBtn.addEventListener('change', clearPreview);
+    categoryInput.addEventListener('blur', clearPreview);
+    categoryInput.addEventListener('scroll', alignPreview);
+    document.addEventListener('visibilitychange', clearPreview);
 
     // Keep the form at its original offset in the layout while the keyboard is open.
     // offsetTop excludes scrolling and our own translation.

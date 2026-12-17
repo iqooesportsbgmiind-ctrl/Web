@@ -52,6 +52,12 @@
 </div>
 
 <style>
+  :root,
+  :root body,
+  :root .ui-wrap {
+    background: transparent !important;
+  }
+
   .ui-wrap {
     flex-shrink: 0;
     overflow-anchor: none;
@@ -73,7 +79,6 @@
     padding: 16px 20px;
     margin: 0 auto;
     box-sizing: border-box;
-    background: #ffffff;
     font-family: Roboto, system-ui, -apple-system, sans-serif;
     display: flex;
     flex-direction: column;

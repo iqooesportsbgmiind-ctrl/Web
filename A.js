@@ -38,11 +38,11 @@
 </div>
 
 <style>
-  /* Optional: page ka background video jaisa light tint rakhna ho toh uncomment karein
-  body {
-    background-color: #f3f5fb;
+  :root,
+  :root body,
+  :root .ui-stack {
+    background: transparent !important;
   }
-  */
 
   .ui-stack,
   .ui-stack *,
@@ -72,6 +72,8 @@
     position: relative;
     width: 100%;
     height: 56px;
+    background: #fff;
+    border-radius: 6px;
   }
 
   .ui-input {
@@ -227,6 +229,7 @@
   .ui-input:focus ~ .ui-label,
   .ui-input:not(:placeholder-shown) ~ .ui-label {
     top: 0;
+    background: #fff;
     font-size: 12.5px;
     transform: translateY(-50%);
   }

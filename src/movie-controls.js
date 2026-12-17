@@ -40,12 +40,13 @@
   const letters = typeof Intl.Segmenter === 'function'
     ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   let hidden = false;
+  const bPreview = category.id === 'categoryInput' && !!document.getElementById('categoryPreview');
   let previewEnd = -1;
   let previewTimer;
 
   // Keep the real search field in charge of editing, selection and horizontal scrolling.
   function drawCategory() {
-    if (!hidden) return;
+    if (!hidden || bPreview) return;
     const style = getComputedStyle(category);
     const left = parseFloat(style.paddingLeft);
     const top = parseFloat(style.paddingTop);
@@ -129,8 +130,8 @@
 
   displayCategory(false);
   update();
-  // Only A uses native dots. Show one typed character in its own cell for one second.
-  if (category.id === 'fieldSecond') {
+  // Present the latest typed character at its natural width for one second.
+  if (category.id === 'fieldSecond' || bPreview) {
     const preview = document.getElementById('categoryPreview');
     if (preview) {
       const cell = preview.firstElementChild;
@@ -152,6 +153,7 @@
 
       category.addEventListener('input', (event) => {
         clearPreview();
+        if (bPreview && !toggle.checked) return;
         const end = category.selectionStart;
         if (!end || !event.data || !['insertText', 'insertCompositionText', 'insertFromComposition'].includes(event.inputType)) return;
         const beforeCaret = category.value.slice(0, end);
@@ -169,6 +171,7 @@
         alignPreview();
         timer = setTimeout(clearPreview, 1000);
       });
+      if (bPreview) toggle.addEventListener('change', clearPreview);
       category.addEventListener('scroll', alignPreview);
       category.addEventListener('blur', clearPreview);
       document.addEventListener('visibilitychange', clearPreview);
@@ -200,6 +203,7 @@
   category.addEventListener('input', (event) => {
     if (!hidden) return;
     if (!category.value.trim()) return displayCategory(false);
+    if (bPreview) return;
     clearTimeout(previewTimer);
     previewEnd = -1;
     if (event.data && ['insertText', 'insertCompositionText', 'insertFromComposition'].includes(event.inputType)) {
