@@ -25,9 +25,32 @@
         autocomplete="off"
       />
       <label for="fieldSecond" class="ui-label">Category</label>
+      <input
+        type="checkbox"
+        id="hideToggleBtn"
+        checked
+        class="ui-eye-control"
+        aria-controls="fieldSecond"
+        aria-labelledby="categoryPrivacyName"
+        autocomplete="off"
+      />
+      <span class="ui-eye" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <g class="ui-eye-open">
+            <path d="M2 12C3.9 7.7 7.2 4 12 4s8.1 3.7 10 8c-1.9 4.3-5.2 8-10 8S3.9 16.3 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </g>
+          <g class="ui-eye-slash">
+            <path d="M6.17 17.83C4.38 16.35 3 14.26 2 12C3.9 7.7 7.2 4 12 4c2.28 0 4.22.83 5.83 2.17
+                     M20 8.5c.79 1.07 1.45 2.26 2 3.5-1.9 4.3-5.2 8-10 8-1.07 0-2.06-.18-3-.52
+                     M9.88 14.12a3 3 0 0 1 4.24-4.24" />
+            <path d="M2 22 22 2" stroke-width="2.1" />
+          </g>
+        </svg>
+      </span>
+      <span id="categoryPrivacyName" hidden>Hide category</span>
       <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
-      <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
-      <template id="hideToggleBtn"></template>
       <fieldset class="ui-outline" aria-hidden="true">
         <legend class="ui-legend"><span>Category</span></legend>
       </fieldset>
@@ -92,9 +115,18 @@
     caret-color: #4c5e82;
   }
 
-  /* Draw the dots and caret in the same native text layout. */
-  #fieldSecond {
+  /* Start masked and reserve the same space for the eye in both states. */
+  .ui-stack #fieldSecond {
+    padding-right: 68px;
     -webkit-text-security: disc;
+  }
+
+  .ui-stack #fieldSecond:has(~ .ui-eye-control:not(:checked)) {
+    -webkit-text-security: none !important;
+  }
+
+  .ui-eye-control:not(:checked) ~ #categoryPreview {
+    display: none;
   }
 
   #fieldSecond::placeholder {
@@ -102,10 +134,10 @@
     color: transparent;
   }
 
-  /* A single temporary glyph covers its native dot. The input still draws the caret. */
+  /* Leave 16px of extra room for wide letters at the end of a scrolled field. */
   #categoryPreview:not([hidden]) {
     position: absolute;
-    inset: 0 16px;
+    inset: 0 52px 0 16px;
     z-index: 2;
     display: flex;
     align-items: center;
@@ -113,6 +145,7 @@
     pointer-events: none;
     white-space: pre;
     font: inherit;
+    font-weight: 400;
     font-size: 16.5px;
     line-height: 1.2;
     color: #1e212b;
@@ -132,17 +165,30 @@
     margin-left: var(--scroll-offset, 0px);
   }
 
+  /* A narrow letter covers one dot. Wide letters keep their natural width. */
   #categoryPreview > span {
+    display: grid;
     position: relative;
     flex: none;
     background: #fff;
   }
 
+  #categoryPreview > span::before,
   #categoryPreview > span > span {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+
+  /* Keep the caret after the letter until the input resumes painting it. */
+  #fieldSecond:focus:has(~ .ui-eye-control:checked):has(~ #categoryPreview:not([hidden])) {
+    caret-color: transparent;
+  }
+
+  #fieldSecond:focus ~ #categoryPreview > span::after {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%) scaleX(var(--fit, 1));
+    inset: 0 auto 0 100%;
+    border-left: 1px solid #4c5e82;
   }
 
   .ui-label {
@@ -169,7 +215,45 @@
   }
 
   .ui-label[for="fieldSecond"] {
+    max-width: calc(100% - 84px);
     line-height: 1.5;
+  }
+
+  .ui-eye-control,
+  .ui-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: min(44px, 100%);
+    margin: 0;
+    border-radius: 50%;
+  }
+
+  .ui-eye-control {
+    z-index: 3;
+    cursor: pointer;
+    opacity: 0;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ui-eye {
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    color: #111;
+    pointer-events: none;
+  }
+
+  .ui-eye-control:checked + .ui-eye .ui-eye-open,
+  .ui-eye-slash { display: none; }
+  .ui-eye-control:checked + .ui-eye .ui-eye-slash { display: inline; }
+  .ui-eye-control:active + .ui-eye { background: #f2f2f2; }
+  .ui-eye-control:focus-visible + .ui-eye {
+    outline: 2px solid #2278e4;
+    outline-offset: -2px;
   }
 
   .ui-outline {
@@ -306,6 +390,15 @@
   (function () {
     const secondInput = document.getElementById("fieldSecond");
     if (!secondInput) return;
+
+    const eye = document.getElementById("hideToggleBtn");
+    function keepFocus(event) {
+      if (event.button === 0 && document.activeElement?.matches(".ui-stack .ui-input")) {
+        event.preventDefault();
+      }
+    }
+    eye.addEventListener("pointerdown", keepFocus);
+    eye.addEventListener("mousedown", keepFocus);
 
     // Keep the form at its original offset in the layout while the keyboard is open.
     // offsetTop excludes scrolling and our own translation.
