@@ -31,10 +31,12 @@
   // Hide the chosen category as a whole. Editing it always shows the movie filter.
   category.classList.remove('masked-text', 'is-masked');
   let hidden = false;
-  function displayCategory(hide) {
+  category.setAttribute('aria-label', 'Category');
+  function displayCategory(requested) {
+    const hide = requested && category.value.trim().length > 0;
     hidden = hide;
     category.classList.toggle('category-hidden', hide);
-    categoryLabel.textContent = hide ? 'Category hidden' : 'Category';
+    categoryLabel.textContent = hide ? '•'.repeat(Array.from(category.value).length) : 'Category';
     toggle.setAttribute('aria-controls', category.id);
     toggle.setAttribute('aria-pressed', String(hide));
     toggle.setAttribute('aria-label', hide ? 'Show category' : 'Hide category');
