@@ -308,20 +308,17 @@ export default function App() {
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
-                <button style={{ contain: 'layout' }} type="button" aria-label="Open C2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-c2-preview"
+                <button type="button" aria-label="Open C2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-c2-preview"
                   onClick={() => setPreviewFile("C2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={c2PreviewIcon} alt="" draggable={false} />
-                  <CardImageOverlay markup={previewC2Markup} />
                 </button>
-                <button style={{ contain: 'layout' }} type="button" aria-label="Open B2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-b2-preview"
+                <button type="button" aria-label="Open B2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-b2-preview"
                   onClick={() => setPreviewFile("B2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={b2PreviewIcon} alt="" draggable={false} />
-                  <CardImageOverlay markup={previewB2Markup} />
                 </button>
-                <button style={{ contain: 'layout' }} type="button" aria-label="Open A2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
+                <button type="button" aria-label="Open A2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
                   onClick={() => setPreviewFile("A2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={a2PreviewIcon} alt="" draggable={false} />
-                  <CardImageOverlay markup={previewA2Markup} />
                 </button>
                 <div className="lg-terms" aria-hidden="true">
                   <div className="lg-layer lg-shade" />
@@ -363,15 +360,18 @@ export default function App() {
           </button>
         </div>
         {previewFile && (
-          <img
-            src={assetUrl("LG/" + previewFile)}
-            alt=""
-            draggable={false}
-            onLoad={({ currentTarget }) => {
-              const ratio = currentTarget.naturalWidth / currentTarget.naturalHeight;
-              previewDialog.current?.style.setProperty("--preview-ratio", String(ratio));
-            }}
-          />
+          <>
+            <img
+              src={assetUrl("LG/" + previewFile)}
+              alt=""
+              draggable={false}
+              onLoad={({ currentTarget }) => {
+                const ratio = currentTarget.naturalWidth / currentTarget.naturalHeight;
+                previewDialog.current?.style.setProperty("--preview-ratio", String(ratio));
+              }}
+            />
+            <CardImageOverlay markup={previewMarkup[previewFile]} />
+          </>
         )}
       </dialog>
 
@@ -401,10 +401,33 @@ function LoadingScreen() {
 }
 
 
-// Let the image button handle clicks and keyboard focus.
+const previewMarkup = {
+  "A2.webp": previewA2Markup,
+  "B2.webp": previewB2Markup,
+  "C2.webp": previewC2Markup,
+};
+
+// The positioned dialog follows the image size. Keep the close button above the preview.
 function CardImageOverlay({ markup }: { markup: string }) {
   const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">`
-  const transparent = '<style>html,body{margin:0!important;background:transparent!important;overflow:hidden!important}</style>'
+  const centered = `<style>
+    html, body {
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      background: transparent !important;
+      overflow: hidden !important;
+    }
+    body {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    body > * { box-sizing: border-box; flex-shrink: 0; }
+  </style>`
   return (
     <iframe
       title="Card preview"
@@ -413,8 +436,8 @@ function CardImageOverlay({ markup }: { markup: string }) {
       ref={(frame) => { if (frame) frame.inert = true }}
       sandbox=""
       referrerPolicy="no-referrer"
-      srcDoc={'<!doctype html>' + policy + markup.replace(/<!doctype[^>]*>/i, '') + transparent}
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, pointerEvents: 'none', zIndex: 1 }}
+      srcDoc={'<!doctype html>' + policy + markup.replace(/<!doctype[^>]*>/i, '') + centered}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, pointerEvents: 'none', zIndex: 0 }}
     />
   )
 }
