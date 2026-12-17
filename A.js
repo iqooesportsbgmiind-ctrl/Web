@@ -52,7 +52,7 @@
   }
 
   .ui-stack {
-    --field-inset: 11px;
+    --field-inset: 9px;
     flex-shrink: 0;
     overflow-anchor: none;
     display: flex;
