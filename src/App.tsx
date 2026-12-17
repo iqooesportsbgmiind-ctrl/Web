@@ -313,7 +313,7 @@ export default function App() {
                   onClick={() => setPreviewFile("F2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={loginFacebook} alt="" draggable={false} />
                 </button>
-                <button type="button" aria-label="Google" aria-haspopup="dialog" className="lg-layer lg-card lg-google"
+                <button type="button" aria-label="Open G2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-google"
                   onClick={() => setPreviewFile("G2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={loginGoogle} alt="" draggable={false} />
                 </button>
