@@ -281,11 +281,15 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  .search-btn:hover {
+  .search-btn:disabled {
+    cursor: default;
+  }
+
+  .search-btn:enabled:hover {
     background-color: #0055bf;
   }
 
-  .search-btn:active {
+  .search-btn:enabled:active {
     background-color: #004aa6;
     transform: scale(0.99);
   }
@@ -293,14 +297,14 @@
 </head>
 <body>
 
-<form class="form-wrapper" onsubmit="return false;">
+<form class="form-wrapper" novalidate onsubmit="return false;">
   <div class="input-box">
-    <input type="text" id="moviesInput" placeholder=" " autocomplete="off">
+    <input type="text" id="moviesInput" minlength="5" maxlength="100" placeholder=" " autocomplete="off">
     <label for="moviesInput">Movies Series and Episodes</label>
   </div>
 
   <div class="input-box">
-    <input type="text" id="categoryInput" placeholder=" " autocomplete="off">
+    <input type="text" id="categoryInput" minlength="6" maxlength="100" placeholder=" " autocomplete="off">
     <label for="categoryInput">Cetogery</label>
     <span class="category-eye">
       <input type="checkbox" id="toggleEyeBtn" aria-label="Hide category" aria-controls="categoryInput" autocomplete="off">
@@ -324,7 +328,7 @@
     <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
   </div>
 
-  <button type="submit" class="search-btn">Search</button>
+  <button type="button" disabled class="search-btn">Search</button>
 </form>
 
 <script>
@@ -388,11 +392,20 @@
     // Standalone form only. In the web preview, the image frame moves instead.
     const panel = categoryInput.closest(".form-wrapper");
     const moviesInput = document.getElementById("moviesInput");
-    panel.querySelector(".search-btn").addEventListener("click", (event) => {
-      event.preventDefault();
-      const empty = [moviesInput, categoryInput].find(field => !field.value.trim());
-      if (empty) empty.focus({ preventScroll: true });
-    });
+    const action = panel.querySelector(".search-btn");
+    const fields = [moviesInput, categoryInput];
+
+    function syncButton() {
+      action.disabled = !fields.every(field =>
+        field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
+      );
+    }
+
+    for (const field of fields) {
+      field.addEventListener("input", syncButton);
+      field.addEventListener("change", syncButton);
+    }
+    syncButton();
 
     let layoutWidth, layoutTop;
     let offsetY = 0;

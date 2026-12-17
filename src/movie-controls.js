@@ -13,7 +13,6 @@
     field.type = 'search';
     field.autocomplete = 'off';
     field.enterKeyHint = 'search';
-    field.maxLength = 120;
   }
   action.type = 'button';
 
@@ -100,12 +99,6 @@
     } else {
       toggle.textContent = hidden ? 'Show' : 'Hide';
     }
-  }
-
-  function focusEmptyField(event) {
-    event.preventDefault();
-    const empty = [title, category].find(field => !field.value.trim());
-    if (empty) empty.focus({ preventScroll: true });
   }
 
   displayCategory(false);
@@ -198,21 +191,21 @@
   } else {
     window.addEventListener('resize', drawCategory);
   }
-  // Keep C's idle colour without disabling the button when both fields are empty.
-  if (action.id === 'mainBtn') {
-    const syncColor = () => {
-      action.classList.toggle('has-input', Boolean(title.value.trim() || category.value.trim()));
-    };
-    title.addEventListener('input', syncColor);
-    category.addEventListener('input', syncColor);
-    syncColor();
+  const fields = [title, category];
+
+  function syncButton() {
+    action.disabled = !fields.every(field =>
+      field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
+    );
   }
 
-  for (const field of [title, category]) {
+  for (const field of fields) {
+    field.addEventListener('input', syncButton);
+    field.addEventListener('change', syncButton);
     field.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.isComposing) focusEmptyField(event);
+      if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
     });
   }
-  action.addEventListener('click', focusEmptyField);
-  container.addEventListener('submit', focusEmptyField);
+  syncButton();
+  container.addEventListener('submit', event => event.preventDefault());
 })();

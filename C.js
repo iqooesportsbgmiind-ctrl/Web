@@ -2,7 +2,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="topBar"
+      id="topBar" minlength="5" maxlength="100"
       class="ui-input"
       placeholder=" "
     />
@@ -12,7 +12,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="fieldSecond"
+      id="fieldSecond" minlength="6" maxlength="100"
       class="ui-input ui-input-with-toggle"
       placeholder=" "
     />
@@ -46,7 +46,7 @@
     </span>
   </div>
 
-  <button type="button" id="mainBtn" class="ui-btn">
+  <button type="button" disabled id="mainBtn" class="ui-btn">
     Search
   </button>
 </div>
@@ -326,11 +326,11 @@
     font-family: inherit;
     font-size: 16px;
     font-weight: 500;
-    cursor: pointer;
+    cursor: default;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
 
-  .ui-btn.has-input {
+  .ui-btn:enabled {
     background: var(--btn-active-bg);
     color: var(--btn-active-text);
     cursor: pointer;
@@ -343,19 +343,19 @@
   const visibilityToggle = document.getElementById("visibilityToggle");
   const mainBtn = document.getElementById("mainBtn");
 
-  function syncBtn() {
-    mainBtn.classList.toggle("has-input", Boolean(topBar.value.trim() || bottomBar.value.trim()));
+  const fields = [topBar, bottomBar];
+
+  function syncButton() {
+    mainBtn.disabled = !fields.every(field =>
+      field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
+    );
   }
 
-  topBar.addEventListener("input", syncBtn);
-  bottomBar.addEventListener("input", syncBtn);
-  syncBtn();
-
-  mainBtn.addEventListener("click", (event) => {
-    event.preventDefault();
-    const empty = [topBar, bottomBar].find(field => !field.value.trim());
-    if (empty) empty.focus({ preventScroll: true });
-  });
+  for (const field of fields) {
+    field.addEventListener("input", syncButton);
+    field.addEventListener("change", syncButton);
+  }
+  syncButton();
 
   (function () {
     function keepFocus(event) {
