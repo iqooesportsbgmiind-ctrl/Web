@@ -55,6 +55,8 @@
   }
 
   .ui-stack {
+    flex-shrink: 0;
+    overflow-anchor: none;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -62,6 +64,10 @@
     max-width: 404px;
     padding-top: 8px;
     font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+
+  .ui-stack > * {
+    flex-shrink: 0;
   }
 
   .ui-field {
@@ -92,9 +98,31 @@
     padding-right: 68px;
   }
 
-  .ui-input.is-masked {
+  #fieldSecond.is-masked:not(:placeholder-shown) {
     -webkit-text-security: disc;
     letter-spacing: 0.03em;
+  }
+
+  #fieldSecond::placeholder {
+    color: transparent;
+  }
+
+  @supports not (-webkit-text-security: disc) {
+    #fieldSecond.is-masked:not(:placeholder-shown) {
+      color: transparent;
+    }
+
+    .ui-stack [data-category-dots]::after {
+      content: attr(data-category-dots);
+      position: absolute;
+      inset: 0 68px 0 16px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      pointer-events: none;
+      font-size: 16.5px;
+      color: #1e212b;
+    }
   }
 
   .ui-label {
@@ -242,65 +270,60 @@
     const toggleBtn = document.getElementById("hideToggleBtn");
     if (!secondInput || !toggleBtn) return;
 
-    const supportsMaskCss =
-      typeof CSS !== "undefined" &&
-      typeof CSS.supports === "function" &&
-      CSS.supports("-webkit-text-security", "disc");
+    const nativeMask = CSS.supports("-webkit-text-security", "disc");
 
-    let isMasked = false;
-    let rawText = secondInput.value;
-    let selStart = 0;
+    function setMasked(requested) {
+      const masked = requested && secondInput.value.trim().length > 0;
+      secondInput.classList.toggle("is-masked", masked);
+      toggleBtn.setAttribute("aria-pressed", String(masked));
+      toggleBtn.textContent = masked ? "Show" : "Hide";
 
-    function syncCursor() {
-      selStart = secondInput.selectionStart ?? secondInput.value.length;
-    }
-
-    function updateView() {
-      toggleBtn.textContent = isMasked ? "Show" : "Hide";
-      toggleBtn.setAttribute("aria-pressed", String(isMasked));
-
-      if (supportsMaskCss) {
-        secondInput.classList.toggle("is-masked", isMasked);
-      } else {
-        const pos = secondInput.selectionStart ?? rawText.length;
-        const end = secondInput.selectionEnd ?? rawText.length;
-        secondInput.value = isMasked ? "•".repeat(rawText.length) : rawText;
-        if (document.activeElement === secondInput) {
-          secondInput.setSelectionRange(pos, end);
-        }
-        syncCursor();
+      if (!nativeMask) {
+        const field = secondInput.parentElement;
+        if (masked) field.dataset.categoryDots = "•".repeat(Array.from(secondInput.value).length);
+        else delete field.dataset.categoryDots;
       }
     }
 
-    ["keydown", "keyup", "click", "focus", "mouseup", "select"].forEach((ev) => {
-      secondInput.addEventListener(ev, syncCursor);
+    secondInput.addEventListener("input", () => {
+      if (!secondInput.classList.contains("is-masked")) return;
+      if (!nativeMask || !secondInput.value.trim()) setMasked(true);
+    });
+    toggleBtn.addEventListener("mousedown", (event) => event.preventDefault());
+    toggleBtn.addEventListener("click", () => {
+      setMasked(!secondInput.classList.contains("is-masked"));
     });
 
-    secondInput.addEventListener("input", function () {
-      if (supportsMaskCss || !isMasked) {
-        rawText = secondInput.value;
-        syncCursor();
-        return;
-      }
+    // Keep the form at its original offset in the layout while the keyboard is open.
+    // offsetTop excludes scrolling and our own translation.
+    const panel = secondInput.closest(".ui-stack");
+    let anchor = null;
+    let releaseTimer;
 
-      const curVal = secondInput.value;
-      const caret = secondInput.selectionStart ?? curVal.length;
-      const prefixLen = Math.min(selStart, caret, rawText.length);
-      const suffixLen = Math.max(0, curVal.length - caret);
-      const oldEnd = Math.max(prefixLen, Math.min(rawText.length, rawText.length - suffixLen));
-      const inserted = curVal.slice(prefixLen, caret);
-
-      rawText = rawText.slice(0, prefixLen) + inserted + rawText.slice(oldEnd);
-      secondInput.value = "•".repeat(rawText.length);
-      if (document.activeElement === secondInput) {
-        secondInput.setSelectionRange(caret, caret);
+    function alignPanel() {
+      if (window.innerWidth !== anchor.width) {
+        anchor = { width: window.innerWidth, top: panel.offsetTop };
       }
-      selStart = caret;
+      const shift = anchor.top - panel.offsetTop;
+      panel.style.translate = shift ? "0 " + shift + "px" : "";
+    }
+
+    panel.addEventListener("focusin", () => {
+      clearTimeout(releaseTimer);
+      if (anchor) return;
+      anchor = { width: window.innerWidth, top: panel.offsetTop };
+      window.addEventListener("resize", alignPanel);
+      window.visualViewport?.addEventListener("resize", alignPanel);
     });
 
-    toggleBtn.addEventListener("click", function () {
-      isMasked = !isMasked;
-      updateView();
+    panel.addEventListener("focusout", () => {
+      // Allow a field switch or keyboard dismissal to finish before releasing.
+      releaseTimer = setTimeout(() => {
+        window.removeEventListener("resize", alignPanel);
+        window.visualViewport?.removeEventListener("resize", alignPanel);
+        panel.style.translate = "";
+        anchor = null;
+      }, 350);
     });
   })();
 </script>
