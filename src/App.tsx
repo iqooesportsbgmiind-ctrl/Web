@@ -342,7 +342,10 @@ export default function App() {
         ref={previewDialog}
         className="lg-image-preview"
         aria-label="Image preview"
-        onClose={() => setPreviewFile(null)}
+        onClose={(event) => {
+          event.currentTarget.style.removeProperty("--preview-ratio");
+          setPreviewFile(null);
+        }}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="lg-preview-bar">
@@ -353,7 +356,17 @@ export default function App() {
             <X size={22} />
           </button>
         </div>
-        {previewFile && <img src={assetUrl("LG/" + previewFile)} alt="" draggable={false} />}
+        {previewFile && (
+          <img
+            src={assetUrl("LG/" + previewFile)}
+            alt=""
+            draggable={false}
+            onLoad={({ currentTarget }) => {
+              const ratio = currentTarget.naturalWidth / currentTarget.naturalHeight;
+              previewDialog.current?.style.setProperty("--preview-ratio", String(ratio));
+            }}
+          />
+        )}
       </dialog>
 
       <footer className="footer">

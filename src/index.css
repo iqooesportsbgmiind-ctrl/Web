@@ -1731,12 +1731,13 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .lg-popup-screen img,.event-only-shell .lg-popup-screen button{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 @media(forced-colors:active){.event-only-shell .lg-popup-screen .lg-type,.event-only-shell .lg-popup-screen .lg-diamond{forced-color-adjust:none}.event-only-shell .lg-popup-screen .lg-type{--ink:#fff}}
 
-/* The image stays centered, with the controls outside its bounds. */
+/* Match the dialog to the painted image even when viewport height limits it. */
 .lg-image-preview {
   position: fixed;
   inset: 0;
   width: calc(100% - 100px);
-  max-width: none;
+  --preview-height: calc(100vh - 100px);
+  max-width: calc(var(--preview-height) * var(--preview-ratio));
   max-height: none;
   margin: auto;
   padding: 0;
@@ -1744,6 +1745,9 @@ button{-webkit-tap-highlight-color:transparent}
   overflow: visible;
   background: transparent;
   color: #fff;
+}
+@supports (height: 100dvh) {
+  .lg-image-preview { --preview-height: calc(100dvh - 100px); }
 }
 .lg-image-preview::backdrop {
   background: rgba(0, 0, 0, .4);
@@ -1753,18 +1757,16 @@ button{-webkit-tap-highlight-color:transparent}
   display: block;
   width: 100%;
   height: auto;
-  max-height: calc(100vh - 100px);
-  max-height: calc(100dvh - 100px);
+  max-height: var(--preview-height);
   object-fit: contain;
   object-position: center;
 }
 .lg-preview-bar {
   position: absolute;
-  bottom: 100%;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  z-index: 1;
   pointer-events: none;
 }
 .lg-preview-bar button {
@@ -1774,9 +1776,11 @@ button{-webkit-tap-highlight-color:transparent}
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: rgba(12, 16, 22, .88);
+  color: #fff;
   cursor: pointer;
   touch-action: manipulation;
 }
