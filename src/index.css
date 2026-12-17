@@ -1519,7 +1519,7 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .event-banner::after{
  content:"" !important;display:block !important;position:absolute;z-index:0;top:calc(100% - 20px);left:0;width:100%;
  height:max(1320px,calc(100svh + 820px));pointer-events:none;
- background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-1");
+ background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-4");
  background-repeat:repeat-y;background-position:top center;background-size:100% auto;
 }
 .event-only-shell .event-banner img{position:relative;z-index:1}
