@@ -18,9 +18,9 @@ const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
-const loginTwitter = assetUrl("LG/twitter.webp");
-const loginFacebook = assetUrl("LG/facebook.webp");
-const loginGoogle = assetUrl("LG/google.webp");
+const loginTwitter = assetUrl("LG/T-LG.webp");
+const loginFacebook = assetUrl("LG/F-LG.webp");
+const loginGoogle = assetUrl("LG/G-LG.webp");
 
 
 
@@ -266,9 +266,9 @@ export default function App() {
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
-                <div className="lg-layer lg-card lg-x" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginTwitter} alt="" draggable={false} /></div>
-                <div className="lg-layer lg-card lg-fb" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginFacebook} alt="" draggable={false} /></div>
-                <div className="lg-layer lg-card lg-google" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginGoogle} alt="" draggable={false} /></div>
+                <button type="button" aria-label="Twitter" className="lg-layer lg-card lg-x" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginTwitter} alt="" draggable={false} /></button>
+                <button type="button" aria-label="Facebook" className="lg-layer lg-card lg-fb" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginFacebook} alt="" draggable={false} /></button>
+                <button type="button" aria-label="Google" className="lg-layer lg-card lg-google" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}><img src={loginGoogle} alt="" draggable={false} /></button>
                 <div className="lg-terms" aria-hidden="true">
                   <div className="lg-layer lg-shade" />
                   <span className="lg-layer lg-type lg-privacy-copy">I have read and agree to the</span>
