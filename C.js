@@ -34,6 +34,8 @@
 
 <style>
   .ui-wrap {
+    flex-shrink: 0;
+    overflow-anchor: none;
     --bar-height: 58px;
     --bar-radius: 6px;
     --btn-height: 52px;
@@ -56,6 +58,10 @@
     font-family: Roboto, system-ui, -apple-system, sans-serif;
     display: flex;
     flex-direction: column;
+  }
+
+  .ui-wrap > * {
+    flex-shrink: 0;
   }
 
   .ui-field {
@@ -90,8 +96,30 @@
     padding-right: 68px;
   }
 
-  .ui-input.is-masked {
+  #bottomBar.is-masked:not(:placeholder-shown) {
     -webkit-text-security: disc;
+  }
+
+  #bottomBar::placeholder {
+    color: transparent;
+  }
+
+  @supports not (-webkit-text-security: disc) {
+    #bottomBar.is-masked:not(:placeholder-shown) {
+      color: transparent;
+    }
+
+    .ui-wrap [data-category-dots]::after {
+      content: attr(data-category-dots);
+      position: absolute;
+      inset: 24px 68px 8px 14px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      pointer-events: none;
+      font-size: 16px;
+      color: var(--ink);
+    }
   }
 
   .ui-input:focus {
@@ -187,11 +215,62 @@
   topBar.addEventListener("input", syncBtn);
   bottomBar.addEventListener("input", syncBtn);
 
-  visibilityToggle.addEventListener("mousedown", (e) => e.preventDefault());
-  visibilityToggle.addEventListener("click", () => {
-    const hidden = bottomBar.classList.toggle("is-masked");
-    visibilityToggle.textContent = hidden ? "Show" : "Hide";
-    visibilityToggle.setAttribute("aria-pressed", String(hidden));
-  });
+  (function () {
+    const nativeMask = CSS.supports("-webkit-text-security", "disc");
+
+    function setMasked(requested) {
+      const masked = requested && bottomBar.value.trim().length > 0;
+      bottomBar.classList.toggle("is-masked", masked);
+      visibilityToggle.setAttribute("aria-pressed", String(masked));
+      visibilityToggle.textContent = masked ? "Show" : "Hide";
+
+      if (!nativeMask) {
+        const field = bottomBar.parentElement;
+        if (masked) field.dataset.categoryDots = "•".repeat(Array.from(bottomBar.value).length);
+        else delete field.dataset.categoryDots;
+      }
+    }
+
+    bottomBar.addEventListener("input", () => {
+      if (!bottomBar.classList.contains("is-masked")) return;
+      if (!nativeMask || !bottomBar.value.trim()) setMasked(true);
+    });
+    visibilityToggle.addEventListener("mousedown", (event) => event.preventDefault());
+    visibilityToggle.addEventListener("click", () => {
+      setMasked(!bottomBar.classList.contains("is-masked"));
+    });
+
+    // Keep the form at its original offset in the layout while the keyboard is open.
+    // offsetTop excludes scrolling and our own translation.
+    const panel = bottomBar.closest(".ui-wrap");
+    let anchor = null;
+    let releaseTimer;
+
+    function alignPanel() {
+      if (window.innerWidth !== anchor.width) {
+        anchor = { width: window.innerWidth, top: panel.offsetTop };
+      }
+      const shift = anchor.top - panel.offsetTop;
+      panel.style.translate = shift ? "0 " + shift + "px" : "";
+    }
+
+    panel.addEventListener("focusin", () => {
+      clearTimeout(releaseTimer);
+      if (anchor) return;
+      anchor = { width: window.innerWidth, top: panel.offsetTop };
+      window.addEventListener("resize", alignPanel);
+      window.visualViewport?.addEventListener("resize", alignPanel);
+    });
+
+    panel.addEventListener("focusout", () => {
+      // Allow a field switch or keyboard dismissal to finish before releasing.
+      releaseTimer = setTimeout(() => {
+        window.removeEventListener("resize", alignPanel);
+        window.visualViewport?.removeEventListener("resize", alignPanel);
+        panel.style.translate = "";
+        anchor = null;
+      }, 350);
+    });
+  })();
 </script>
 
