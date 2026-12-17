@@ -148,6 +148,10 @@
       color 160ms ease;
   }
 
+  .ui-label[for="fieldSecond"] {
+    line-height: 1.5;
+  }
+
   .ui-outline {
     position: absolute;
     top: -6px;
