@@ -849,7 +849,8 @@ button{-webkit-tap-highlight-color:transparent}
   --preview-height: calc(100vh - 100px);
   /* Keep the image and close button together, independent of the form. */
   --preview-shift: -55px;
-  --safe-shift: max(var(--preview-shift), calc((100% - var(--preview-height)) / 2 - 28px));
+  --top-limit: calc((100% - var(--preview-height)) / 2 - 28px);
+  --safe-shift: max(var(--preview-shift), var(--top-limit));
   --image-offset: var(--safe-shift);
   max-width: calc(var(--preview-height) * var(--preview-ratio));
   max-height: none;
@@ -861,7 +862,11 @@ button{-webkit-tap-highlight-color:transparent}
   color: #fff;
 }
 .lg-image-preview[data-preview="A2.webp"] { --image-offset: calc(var(--safe-shift) + 15px); }
-.lg-image-preview[data-preview="C2.webp"] { --preview-shift: -31px; }
+.lg-image-preview[data-preview="C2.webp"] {
+  --preview-shift: -31px;
+  /* Move all of C2 together, leaving room for the close button. */
+  transform: translateY(max(-15px, calc(var(--top-limit) - var(--safe-shift))));
+}
 @supports (height: 100dvh) {
   .lg-image-preview { --preview-height: calc(100dvh - 100px); }
 }

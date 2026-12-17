@@ -52,7 +52,7 @@
   }
 
   .ui-stack {
-    --field-inset: 6px;
+    --field-inset: 11px;
     flex-shrink: 0;
     overflow-anchor: none;
     display: flex;
@@ -73,7 +73,7 @@
     position: relative;
     align-self: center;
     width: calc(100% - 2 * var(--field-inset));
-    height: 56px;
+    height: 46px;
     background: #fff;
     border-radius: 6px;
   }

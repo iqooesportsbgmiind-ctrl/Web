@@ -10,7 +10,8 @@ body {
   flex: none; min-width: 0; margin: auto; padding: 0; gap: clamp(5px, 5vh, 14px);
 }
 .ui-wrap .ui-field, .ui-wrap .ui-field:last-of-type { margin: 0; }
-.ui-stack .ui-field, .input-box, .ui-wrap .ui-input { height: clamp(40px, 25vh, 58px); }
+.ui-stack .ui-field { height: calc(clamp(40px, 25vh, 58px) - 10px); }
+.input-box, .ui-wrap .ui-input { height: clamp(40px, 25vh, 58px); }
 .ui-action-btn, .search-btn, .ui-btn { height: clamp(35px, 22vh, 50px); }
 input[type=search] { appearance: none; min-width: 0; user-select: text; }
 input::-webkit-search-cancel-button { display: none; }
