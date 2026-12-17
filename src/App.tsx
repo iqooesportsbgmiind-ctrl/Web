@@ -18,9 +18,9 @@ const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/Collect.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
-const loginTwitter = assetUrl("LG/T-LG.webp");
-const loginFacebook = assetUrl("LG/F-LG.webp");
-const g2PreviewIcon = assetUrl("LG/G-LG.webp");
+const loginTwitter = assetUrl("LG/C1.webp");
+const loginFacebook = assetUrl("LG/B1.webp");
+const a2PreviewIcon = assetUrl("LG/A1.webp");
 
 
 
@@ -31,7 +31,7 @@ export default function App() {
   const [selectedCardId, setSelectedCardId] = useState<number | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [modalStage, setModalStage] = useState<"confirmation" | "lg">("confirmation");
-  const [previewFile, setPreviewFile] = useState<"F2.webp" | "G2.webp" | "T2.webp" | null>(null);
+  const [previewFile, setPreviewFile] = useState<"B2.webp" | "A2.webp" | "C2.webp" | null>(null);
   const previewDialog = useRef<HTMLDialogElement>(null);
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
@@ -61,7 +61,7 @@ export default function App() {
       loginArtwork,
       loginTwitter,
       loginFacebook,
-      g2PreviewIcon
+      a2PreviewIcon
     ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
@@ -306,16 +306,16 @@ export default function App() {
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
                 <button type="button" aria-label="Twitter" aria-haspopup="dialog" className="lg-layer lg-card lg-x"
-                  onClick={() => setPreviewFile("T2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  onClick={() => setPreviewFile("C2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={loginTwitter} alt="" draggable={false} />
                 </button>
                 <button type="button" aria-label="Facebook" aria-haspopup="dialog" className="lg-layer lg-card lg-fb"
-                  onClick={() => setPreviewFile("F2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  onClick={() => setPreviewFile("B2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                   <img src={loginFacebook} alt="" draggable={false} />
                 </button>
-                <button type="button" aria-label="Open G2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
-                  onClick={() => setPreviewFile("G2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
-                  <img src={g2PreviewIcon} alt="" draggable={false} />
+                <button type="button" aria-label="Open A2 image preview" aria-haspopup="dialog" className="lg-layer lg-card lg-g2-preview"
+                  onClick={() => setPreviewFile("A2.webp")} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
+                  <img src={a2PreviewIcon} alt="" draggable={false} />
                 </button>
                 <div className="lg-terms" aria-hidden="true">
                   <div className="lg-layer lg-shade" />
