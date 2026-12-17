@@ -52,6 +52,7 @@
   }
 
   .ui-stack {
+    --field-inset: 6px;
     flex-shrink: 0;
     overflow-anchor: none;
     display: flex;
@@ -68,9 +69,10 @@
     flex-shrink: 0;
   }
 
-  .ui-field {
+  .ui-stack .ui-field {
     position: relative;
-    width: 100%;
+    align-self: center;
+    width: calc(100% - 2 * var(--field-inset));
     height: 56px;
     background: #fff;
     border-radius: 6px;
@@ -273,6 +275,8 @@
 
   .ui-category-actions > .ui-action-btn {
     position: relative;
+    right: var(--field-inset);
+    top: 10px;
     flex: none;
     order: 1;
     --next-height: clamp(36px, 11.4vw, 50px);
