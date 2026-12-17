@@ -1789,12 +1789,13 @@ button{-webkit-tap-highlight-color:transparent}
   content: "";
   position: absolute;
   inset: 0;
-  border: 2px solid currentColor;
+  border: 3px solid currentColor;
   border-radius: 50%;
   pointer-events: none;
 }
 .lg-preview-bar button::before,
 .lg-preview-bar button svg { transform: scale(.7); }
+.lg-preview-bar button svg { stroke-width: 3.5; }
 .lg-preview-bar button:active { transform: scale(.95); }
 /* Keep LG mounted so closing the native dialog restores the original controls. */
 .lg-modal-backdrop[data-preview-open="true"] { opacity: 0 !important; pointer-events: none; }
