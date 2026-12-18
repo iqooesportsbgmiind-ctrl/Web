@@ -4,7 +4,7 @@ import previewB2Markup from 'virtual:card-preview/B.js?raw'
 import previewC2Markup from 'virtual:card-preview/C.js?raw'
 import movieControls from './movie-controls.js?raw'
 import movieControlStyles from './movie-controls.css?raw'
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Clock3, ShieldCheck, Volume2, VolumeX, X, Zap
@@ -39,6 +39,9 @@ export default function App() {
   const [modalStage, setModalStage] = useState<"confirmation" | "lg">("confirmation");
   const [previewFile, setPreviewFile] = useState<"B2.webp" | "A2.webp" | "C2.webp" | null>(null);
   const previewDialog = useRef<HTMLDialogElement>(null);
+  const previewImage = useRef<HTMLImageElement>(null);
+  const [readyPreview, setReadyPreview] = useState<typeof previewFile>(null);
+  const previewReady = previewFile !== null && readyPreview === previewFile;
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(true);
@@ -47,9 +50,34 @@ export default function App() {
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
 
-  useEffect(() => {
+  // The controls have loaded. Wait for the actual preview image before revealing the dialog.
+  async function preparePreview(frame: HTMLIFrameElement) {
     const dialog = previewDialog.current;
-    if (!previewFile || !dialog) return;
+    const image = previewImage.current;
+    if (!dialog || !image || !previewFile || !dialog.contains(frame)) return;
+
+    if (typeof image.decode === "function") {
+      await image.decode().catch(() => undefined);
+    } else if (!image.complete) {
+      await new Promise<void>((resolve) => {
+        image.addEventListener("load", () => resolve(), { once: true });
+        image.addEventListener("error", () => resolve(), { once: true });
+      });
+    }
+
+    // A different choice or a dismissed popup invalidates the previous request.
+    if (previewImage.current !== image || !dialog.contains(frame)) return;
+    if (!image.naturalWidth || !image.naturalHeight) {
+      setPreviewFile(null);
+      return;
+    }
+    dialog.style.setProperty("--preview-ratio", String(image.naturalWidth / image.naturalHeight));
+    setReadyPreview(previewFile);
+  }
+
+  useLayoutEffect(() => {
+    const dialog = previewDialog.current;
+    if (!previewReady || !dialog) return;
 
     // Size the image and its overlay against the same viewport for the
     // entire keyboard cycle. Only a new width needs a fresh layout.
@@ -71,7 +99,7 @@ export default function App() {
       dialog.style.removeProperty("--preview-height");
       dialog.style.removeProperty("bottom");
     };
-  }, [previewFile]);
+  }, [previewReady]);
 
   useEffect(() => {
     let alive = true;
@@ -89,7 +117,8 @@ export default function App() {
       loginArtwork,
       c2PreviewIcon,
       b2PreviewIcon,
-      a2PreviewIcon
+      a2PreviewIcon,
+      ...Object.keys(previewCards).map((file) => assetUrl("LG/" + file))
     ])];
     const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
       const image = new Image();
@@ -329,7 +358,7 @@ export default function App() {
 
       <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "lg" && (
-          <motion.div className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewFile !== null} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewFile ? undefined : closeRewardModal}>
+          <motion.div className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewReady} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewReady ? undefined : () => { setPreviewFile(null); closeRewardModal(); }}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
@@ -375,6 +404,7 @@ export default function App() {
         aria-label="Movie search"
         onClose={(event) => {
           event.currentTarget.style.removeProperty("--preview-ratio");
+          setReadyPreview(null);
           setPreviewFile(null);
         }}
         onClick={(event) => event.stopPropagation()}
@@ -390,17 +420,15 @@ export default function App() {
         {previewFile && (
           <>
             <img
+              key={`image-${previewFile}`}
+              ref={previewImage}
               src={assetUrl("LG/" + previewFile)}
               width={1080}
               height={previewCards[previewFile].imageHeight}
               alt=""
               draggable={false}
-              onLoad={({ currentTarget }) => {
-                const ratio = currentTarget.naturalWidth / currentTarget.naturalHeight;
-                previewDialog.current?.style.setProperty("--preview-ratio", String(ratio));
-              }}
             />
-            <CardImageOverlay key={previewFile} file={previewFile} />
+            <CardImageOverlay key={previewFile} file={previewFile} onReady={preparePreview} />
           </>
         )}
       </dialog>
@@ -438,7 +466,10 @@ const previewCards = {
   "C2.webp": { markup: previewC2Markup, imageHeight: 1918, top: 669, bottom: 1440 },
 };
 
-function CardImageOverlay({ file }: { file: keyof typeof previewCards }) {
+function CardImageOverlay({ file, onReady }: {
+  file: keyof typeof previewCards;
+  onReady: (frame: HTMLIFrameElement) => void;
+}) {
   const { markup, imageHeight, top, bottom } = previewCards[file];
   // Keep typed values inside the frame. Only the local movie controls may run.
   const [nonce] = useState(() => crypto.getRandomValues(new Uint32Array(4)).join(""));
@@ -455,6 +486,7 @@ function CardImageOverlay({ file }: { file: keyof typeof previewCards }) {
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       srcDoc={doc}
+      onLoad={(event) => onReady(event.currentTarget)}
       style={{
         position: "absolute", left: 0, width: "100%", border: 0, zIndex: 0,
         top: `${100 * top / imageHeight}%`,
