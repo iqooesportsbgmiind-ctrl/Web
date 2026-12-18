@@ -543,10 +543,26 @@ function showArtwork(dialog, artwork, result) {
   dialog.append(artwork);
   const unmountFields = mountPanelFields(artwork, result);
   dialog.focus();
-  artwork.addEventListener('click', (tap) => {
-    if (tap.target === artwork) dialog.close();
-  });
+  // PP and PPP share the panel. Outside taps can also land on the native dialog backdrop.
+  const panel = artwork.querySelector('.notification-popup');
+  const root = document.documentElement;
+  const { overflowX, overflowY, scrollbarGutter } = root.style;
+  if (root.clientWidth < window.innerWidth) root.style.scrollbarGutter = 'stable';
+  root.style.overflow = 'hidden';
+
+  const guard = new AbortController();
+  const blockOutside = (event) => {
+    if (!dialog.open || !artwork.isConnected || panel.contains(event.target)) return;
+    if (event.cancelable) event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  for (const type of ['pointerdown', 'pointerup', 'click', 'touchstart', 'touchmove', 'touchend', 'wheel']) {
+    document.addEventListener(type, blockOutside, { capture: true, passive: false, signal: guard.signal });
+  }
+
   dialog.addEventListener('close', () => {
+    guard.abort();
+    Object.assign(root.style, { overflowX, overflowY, scrollbarGutter });
     unmountFields();
     artwork.remove();
     dialog.style.transform = previousTransform;
