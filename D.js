@@ -31,6 +31,7 @@ function createArtwork(baseUrl) {
 const popupPreviews = new Map([
   ['movie:A2:next', 'A2.webp'],
   ['movie:B2:search', 'B2.webp'],
+  ['movie:C2:open', 'C2.webp'],
 ]);
 
 window.addEventListener('message', (event) => {

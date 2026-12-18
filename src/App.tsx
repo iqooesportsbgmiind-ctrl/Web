@@ -370,7 +370,7 @@ export default function App() {
         ref={previewDialog}
         className="lg-image-preview"
         data-preview={previewFile ?? undefined}
-        data-artwork-base={(previewFile === "A2.webp" || previewFile === "B2.webp") ? assetUrl("LG/") : undefined}
+        data-artwork-base={previewFile ? assetUrl("LG/") : undefined}
         style={{ width: "calc(100% - 56px)" }}
         aria-label="Movie search"
         onClose={(event) => {

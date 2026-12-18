@@ -6,17 +6,20 @@
   const action = container.querySelector('.ui-action-btn, .search-btn, #mainBtn');
   action.type = 'button';
   // Register popup taps in the allowed script because card markup is sanitized.
+  const isA2Next = action.hasAttribute('data-a2-next');
   const isB2Search = action.classList.contains('search-btn');
-  if (isB2Search || action.hasAttribute('data-a2-next')) {
+  let popupSignal;
+  if (isA2Next) popupSignal = 'movie:A2:next';
+  else if (isB2Search) popupSignal = 'movie:B2:search';
+  else if (action.id === 'mainBtn') popupSignal = 'movie:C2:open';
+
+  if (popupSignal) {
     action.addEventListener('click', () => {
-      if (isB2Search) {
-        // An empty bar keeps Search enabled for the existing focus action.
-        syncButton();
-        if (firstEmpty()) return;
-      }
+      if (!isA2Next) syncButton();
+      // Search remains enabled on empty bars for its existing focus action.
+      if (isB2Search && firstEmpty()) return;
       if (action.disabled || !action.getClientRects().length) return;
-      const signal = isB2Search ? 'movie:B2:search' : 'movie:A2:next';
-      window.parent.postMessage(signal, '*');
+      window.parent.postMessage(popupSignal, '*');
     });
   }
   for (const field of fields) {
