@@ -4,7 +4,7 @@
       type="text"
       id="fieldFirst" minlength="5" maxlength="100" required pattern="\s*\S.{3,}\S\s*"
       class="ui-input"
-      oninput="if (this.validity.valid) this.removeAttribute('aria-invalid')"
+      oninput="const movie = this.value; if (this.validity.valid) this.removeAttribute('aria-invalid')"
       placeholder=" "
       spellcheck="false"
       autocomplete="off"
