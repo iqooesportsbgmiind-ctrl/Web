@@ -13,10 +13,10 @@
     <fieldset class="ui-outline" aria-hidden="true">
       <legend class="ui-legend"><span>Movies Series and Episodes</span></legend>
     </fieldset>
-    <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
-      <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
-    </svg>
     <span class="ui-category-error" role="alert">
+      <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
+        <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
+      </svg>
       <span>Couldn't find this movie.</span>
     </span>
   </div>
@@ -39,11 +39,11 @@
       <fieldset class="ui-outline" aria-hidden="true">
         <legend class="ui-legend"><span>Category</span></legend>
       </fieldset>
-      <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
-        <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
-      </svg>
       <span class="ui-category-error" role="alert">
-        <span>Invalid Category. Try Again or Click 'Multi Category?' for more<br>options.</span>
+        <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
+          <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
+        </svg>
+        <span class="ui-error-multiline">Invalid Category. Try Again or Click 'Multi Category?' for more<br>options.</span>
       </span>
     </div>
 
@@ -282,36 +282,45 @@
     color: #2278e4;
   }
 
-  .ui-category-error,
-  .ui-error-icon {
+  .ui-category-error {
     display: none;
     position: absolute;
     z-index: 3;
-    left: 0;
+    left: 4px;
+    right: 4px;
     top: calc(100% + (var(--field-gap) + var(--second-field-offset)) / 2 - 3px);
-    transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
-    overflow: visible;
+    transform: translateY(max(-50%, 5px - (var(--field-gap) + var(--second-field-offset)) / 2));
+    container-type: inline-size;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
     color: var(--error-color);
     pointer-events: none;
   }
 
-  .ui-category-error {
-    left: 20px;
-    right: 20px;
-    width: auto;
-    height: auto;
-    container-type: inline-size;
-    text-align: center;
+  .ui-category-error > .ui-error-icon {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    overflow: visible;
   }
 
   .ui-category-error > span {
-    display: block;
+    min-width: 0;
+    text-align: left;
     white-space: nowrap;
-    font: 400 min(2.65vw, 12px)/1.12 Roboto, Arial, sans-serif;
-    font-size: min(3.55cqi, 13px, max(8px, (var(--field-gap) + var(--second-field-offset) - 8px) / 2.24));
+    font: 400 min(3.3125vw, 15px)/1.06 Roboto, Arial, sans-serif;
+    /* The previous text area was inset 20px on each side, now 4px. */
+    font-size: calc(1.25 * min((100cqi - 32px) * .0355, 13px, max(8px, (var(--field-gap) + var(--second-field-offset) - 8px) / 2.24)));
     letter-spacing: normal;
+    font-kerning: normal;
+  }
+
+  /* Keep the explicit second line. Only narrow the long text when needed. */
+  .ui-category-error > .ui-error-multiline {
+    transform-origin: left center;
+    transform: scaleX(.85);
+    transform: scaleX(min(1, tan(atan2(100cqi - 20px, 27.06em))));
   }
 
   /* A native details toggle keeps validation visible in markup-only previews. */
@@ -326,10 +335,8 @@
   }
 
   .ui-input[aria-invalid="true"]:invalid ~ .ui-category-error,
-  .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-category-error,
-  .ui-input[aria-invalid="true"]:invalid ~ .ui-error-icon,
-  .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-error-icon {
-    display: block;
+  .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-category-error {
+    display: flex;
   }
 
   .ui-stack > .ui-category-actions {
