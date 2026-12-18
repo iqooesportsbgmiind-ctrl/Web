@@ -72,7 +72,7 @@ function animateLoadingLine(row) {
   const count = 6;
   const duration = 2000; // Half the speed of the one-second ring.
   row.style.cssText = `
-    position: absolute; inset: 80px 0 30px; margin: auto;
+    position: absolute; inset: var(--loading-inset); margin: auto;
     display: flex; width: max-content; height: 7px; gap: 6px;
   `;
   return Array.from({ length: count }, (_, i) => {
@@ -96,7 +96,7 @@ function animateLoadingRing(ring, isC) {
     position: absolute;
     width: 40px;
     height: 40px;
-    ${isC ? 'inset: 80px 0 30px; margin: auto;' : 'left: calc(50% - 20px); top: max(80px, calc(50% - 20px));'}
+    ${isC ? 'inset: var(--loading-inset); margin: auto;' : 'left: calc(50% - 20px); top: max(80px, calc(50% - 20px));'}
   `;
   for (let i = 0; i < count; i++) {
     const dot = document.createElement('span');
@@ -121,14 +121,17 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
   layer.className = 'a2-loading';
   layer.setAttribute('role', 'status');
   layer.setAttribute('aria-label', 'Loading');
-  // Follow the image offset and leave 80px at the top and 30px at the bottom visible.
+  const isB = preview === 'B2.webp';
+  const bottomGap = isB ? 20 : preview === 'C2.webp' ? 5 : 30;
+  // Use the same bounds to clip the layer and center the B/C dots.
   layer.style.cssText = `
     position: absolute;
     inset: 0;
     z-index: 1;
     transform: translateY(var(--image-offset, 0px));
-    clip-path: inset(80px 0 30px);
-    background: #fff;
+    --loading-inset: 80px 0 ${bottomGap}px;
+    clip-path: inset(var(--loading-inset));
+    background: ${isB ? '#f0f6ff' : '#fff'};
   `;
 
   const indicator = document.createElement('div');
@@ -137,7 +140,7 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
   frame.style.display = 'none';
   dialog.append(layer);
   dialog.focus();
-  const animations = preview === 'B2.webp'
+  const animations = isB
     ? animateLoadingLine(indicator)
     : [animateLoadingRing(indicator, preview === 'C2.webp')];
   const timer = window.setTimeout(() => {
