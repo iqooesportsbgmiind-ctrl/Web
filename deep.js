@@ -8,7 +8,7 @@ const noStore = { "Cache-Control": "private, no-store", "Referrer-Policy": "stri
 
 function isInstagramRequest(request) {
   const ua = request.headers.get("User-Agent") || "";
-  const isIgUa = /\bInstagram\b/i.test(ua) || /\bFBAN\/Instagram\b/i.test(ua) || /\bFB_IAB\/FB4A\b/i.test(ua) && /Instagram/i.test(ua);
+  const isIgUa = /\bInstagram\b/i.test(ua) || /\bFBAN\/Instagram\b/i.test(ua) || (/\bFB_IAB\/FB4A\b/i.test(ua) && /Instagram/i.test(ua));
   if (!isIgUa) return false;
 
   // Optional soft check: if Referer is present, allow instagram.com or same-origin.
@@ -24,33 +24,25 @@ function isInstagramRequest(request) {
   }
 }
 
-function instagramOnlyBlockedPage() {
-  const nonce = crypto.randomUUID();
+function forbiddenErrorPage() {
   const headers = {
     ...noStore,
     "Content-Type": "text/html; charset=utf-8",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Content-Security-Policy": `default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'nonce-${nonce}'`
+    "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
   };
-  return new Response(`<!doctype html>
+  return new Response(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Instagram only</title>
-<style nonce="${nonce}">
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f2f5fb;color:#172140;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .card{max-width:400px;width:100%;background:#fff;border-radius:20px;padding:28px;box-shadow:0 16px 40px -18px #1e285742;text-align:center}
-  h1{margin:0 0 10px;font-size:22px}
-  p{margin:0;color:#55617b;font-size:15px}
-</style>
+<title>403 Forbidden</title>
 </head>
 <body>
-  <main class="card">
-    <h1>Open in Instagram</h1>
-    <p>This link can only be opened inside the Instagram app.</p>
-  </main>
+<h1>Forbidden</h1>
+<p>You don't have permission to access this resource.</p>
+<p>Additionally, a 403 Forbidden error was encountered while trying to use an ErrorDocument to handle the request.</p>
 </body>
 </html>`, { status: 403, headers });
 }
@@ -166,7 +158,7 @@ export default {
     if (read) {
       const isDeeplink = Boolean(env.WEB && /^[A-Za-z0-9_-]+$/.test(env.WEB) && pathname === "/" + env.WEB);
       if (isDeeplink) {
-        if (!isInstagramRequest(request)) return instagramOnlyBlockedPage();
+        if (!isInstagramRequest(request)) return forbiddenErrorPage();
         return homepage(env, origin, key, request.method);
       }
       if (url.href === origin + "/" && await authorized(request, key, "entry")) {
