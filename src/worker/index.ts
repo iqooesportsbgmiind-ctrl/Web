@@ -41,6 +41,13 @@ app.use("*", secureHeaders({
   strictTransportSecurity: "max-age=31536000; includeSubDomains; preload"
 }));
 
+// Make downstream response headers mutable before secureHeaders runs.
+app.use("*", async (c, next) => {
+  await next();
+  const response = c.res;
+  c.res = new Response(response.body, response);
+});
+
 app.get("/api/health", (c) => jsonNoStore(c, {
   ok: true,
   service: "iqoobgmievent",
