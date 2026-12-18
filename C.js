@@ -12,7 +12,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="fieldSecond" minlength="6" maxlength="100" required
+      id="fieldSecond" minlength="10" maxlength="100" required
       class="ui-input ui-input-with-toggle"
       placeholder=" "
     />
