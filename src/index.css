@@ -473,6 +473,8 @@ button{-webkit-tap-highlight-color:transparent}
 
 /* Miravix homepage artwork, matching blurred backdrop and full-width yellow timer strip. */
 .event-only-shell{
+  --miravix-width:680px;
+  --cards-background:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-4");
   isolation:isolate;
   position:relative;
   overflow:hidden;
@@ -483,7 +485,9 @@ button{-webkit-tap-highlight-color:transparent}
   position:fixed;
   z-index:-2;
   inset:-54px;
-  background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Confirmation/Miravix-2K.webp?v=20261216-2");
+  background-image:var(--cards-background);
+  mask-image:none;
+  pointer-events:none;
   background-size:cover;
   background-position:center;
   filter:blur(42px) saturate(1.08);
@@ -505,7 +509,7 @@ button{-webkit-tap-highlight-color:transparent}
 .event-only-shell .event-cards-shell,
 .event-only-shell .event-panel{
   width:100%;
-  max-width:680px;
+  max-width:var(--miravix-width);
   min-height:0 !important;
   height:auto !important;
   margin:0 auto;
@@ -554,8 +558,14 @@ button{-webkit-tap-highlight-color:transparent}
   align-items:center;
   justify-content:center;
   padding:18px 50px;
+}
+/* PP and PPP share the native preview backdrop. Tint it only once. */
+.event-only-shell .reward-modal-backdrop:not(.lg-image-preview *),
+.lg-image-preview::backdrop{
   background:rgba(0,0,0,.62);
+  -webkit-backdrop-filter:blur(3px);
   backdrop-filter:blur(3px);
+  touch-action:none;
 }
 .event-only-shell .notification-popup{
   position:relative;
@@ -743,13 +753,14 @@ button{-webkit-tap-highlight-color:transparent}
 }
 
 /* New Background-6 asset: full width, natural ratio, top-centred and uncropped below Miravix. */
-.event-only-shell::before,.event-only-shell::after{content:none !important;display:none !important}
+.event-only-shell::before{content:none;display:none}
+.event-only-shell::after{content:none !important;display:none !important}
 .event-only-shell .event-panel{position:relative;isolation:isolate;overflow:visible !important;background:transparent !important;clip-path:none !important}
 .event-only-shell .event-banner{position:relative;z-index:auto !important;isolation:auto !important;overflow:visible !important}
 .event-only-shell .event-banner::after{
  content:"" !important;display:block !important;position:absolute;z-index:0;top:calc(100% - 20px);left:0;width:100%;
  height:max(1320px,calc(100svh + 820px));pointer-events:none;
- background-image:url("https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/Background-6.webp?v=20261216-4");
+ background-image:var(--cards-background);
  background-repeat:repeat-y;background-position:top center;background-size:100% auto;
 }
 .event-only-shell .event-banner img{position:relative;z-index:1}
@@ -870,10 +881,6 @@ button{-webkit-tap-highlight-color:transparent}
 @supports (height: 100dvh) {
   .lg-image-preview { --preview-height: calc(100dvh - 100px); }
 }
-.lg-image-preview::backdrop {
-  background: rgba(0, 0, 0, .4);
-  touch-action: none;
-}
 .lg-image-preview > img {
   display: block;
   width: 100%;
@@ -926,10 +933,31 @@ button{-webkit-tap-highlight-color:transparent}
 .lg-preview-bar button svg { stroke-width: 3.5; }
 .lg-preview-bar button:active { transform: scale(.95); }
 /* Keep LG mounted so closing the native dialog restores the original controls. */
-.lg-modal-backdrop[data-preview-open="true"] { opacity: 0 !important; pointer-events: none; }
-html:has(.lg-image-preview[open]), html:has(.lg-image-preview[open]) body {
+.lg-modal-backdrop[data-preview-open="true"],
+.event-only-shell:has(.lg-image-preview[open]) .lg-modal-backdrop {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+html:has(.reward-modal-backdrop, .lg-image-preview[open]),
+html:has(.reward-modal-backdrop, .lg-image-preview[open]) body {
   overflow: hidden;
   overscroll-behavior: none;
+}
+.event-only-shell:has(.reward-modal-backdrop, .lg-image-preview[open]) .event-cards-shell {
+  pointer-events: none;
+}
+
+/* Keep the phone layout within the Miravix banner on wider screens. */
+@media (min-width: 681px) and (any-pointer: fine), (min-width: 1024px) {
+  html:has(.event-only-shell) { scrollbar-gutter: stable; }
+  .event-only-shell::before { content: ""; display: block; }
+  .event-only-shell .notification-popup:not(.lg-popup) {
+    max-width: calc(var(--miravix-width) - 100px);
+  }
+  .event-only-shell .lg-popup { max-width: var(--miravix-width); }
+  .event-only-shell .lg-image-preview {
+    max-width: min(calc(var(--miravix-width) - 56px), calc(var(--preview-height) * var(--preview-ratio, 1)));
+  }
 }
 html, body { touch-action: pan-x pan-y; }
 img, .brand, .lg-image-preview, .loading-image {
