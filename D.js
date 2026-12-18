@@ -4,6 +4,10 @@ function createArtwork(baseUrl) {
   layer.className = 'reward-modal-backdrop';
   layer.style.background = 'transparent';
   layer.style.backdropFilter = 'none';
+  // Use the full height recorded before the keyboard opened, on all three routes.
+  layer.style.boxSizing = 'border-box';
+  layer.style.bottom = 'auto';
+  layer.style.height = 'calc(var(--preview-height) + 100px)';
 
   const panel = document.createElement('section');
   panel.className = 'notification-popup';
@@ -12,7 +16,10 @@ function createArtwork(baseUrl) {
     const img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
-    img.src = new URL(file, baseUrl).href;
+    // Keep the shared asset version so the service worker checks for updates.
+    const url = new URL(baseUrl);
+    url.pathname += file;
+    img.src = url.href;
     return img;
   };
 
@@ -267,6 +274,9 @@ function mountPanelFields(artwork) {
 }
 
 function showArtwork(dialog, artwork) {
+  // A transformed preview would make the fixed popup relative to the preview.
+  const previousTransform = dialog.style.transform;
+  dialog.style.transform = 'none';
   const previous = new Map();
   for (const child of dialog.children) {
     previous.set(child, child.style.display);
@@ -281,6 +291,7 @@ function showArtwork(dialog, artwork) {
   dialog.addEventListener('close', () => {
     unmountFields();
     artwork.remove();
+    dialog.style.transform = previousTransform;
     previous.forEach((display, child) => { child.style.display = display; });
   }, { once: true });
 }
