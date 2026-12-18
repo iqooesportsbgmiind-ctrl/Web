@@ -84,7 +84,7 @@ function showA2Loading(dialog, frame, artwork) {
       border-radius: 50%;
       background: #1a73e8;
       opacity: ${(i + 1) / 10};
-      transform: rotate(${i * 36}deg) translateY(-16px);
+      transform: rotate(${i * 36}deg) translateY(-19.1459px);
     `;
     ring.append(dot);
   }
