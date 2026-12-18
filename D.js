@@ -322,6 +322,39 @@ function addLevelPicker(bars) {
   return () => Boolean(selected);
 }
 
+function showResultLoader(pictures) {
+  const svg = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
+  const ring = svg('svg');
+  ring.setAttribute('viewBox', '-122 -122 244 244');
+  ring.setAttribute('role', 'status');
+  ring.setAttribute('aria-label', 'Loading');
+  ring.setAttribute('stroke-width', '7');
+  ring.setAttribute('stroke-linecap', 'round');
+  ring.style.cssText = `
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(20%, 80px); height: auto; max-height: 60%; pointer-events: none;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, .45));
+  `;
+
+  // The spokes stay fixed while the highlight travels clockwise, one spoke every 50 ms.
+  for (let i = 0; i < 24; i++) {
+    const spoke = svg('path');
+    spoke.setAttribute('d', 'M59 0H118');
+    spoke.setAttribute('transform', `rotate(${146 + i * 15})`);
+    const pulse = svg('animate');
+    pulse.setAttribute('attributeName', 'stroke');
+    pulse.setAttribute('values', '#fff;#fff;#191919;#191919;#fff');
+    pulse.setAttribute('keyTimes', '0;0.3;0.46;0.98;1');
+    pulse.setAttribute('dur', '1200ms');
+    pulse.setAttribute('begin', `${(i - 24) * 50}ms`);
+    pulse.setAttribute('repeatCount', 'indefinite');
+    spoke.append(pulse);
+    ring.append(spoke);
+  }
+  pictures.append(ring);
+  return ring;
+}
+
 function mountPanelFields(artwork, result) {
   const base = artwork.querySelector('.popup-base-image');
   const button = artwork.querySelector('.collect-button');
@@ -439,6 +472,7 @@ function mountPanelFields(artwork, result) {
 
   let transitioning = false;
   let resultTimer;
+  let resultLoader;
   function requestResult() {
     if (transitioning || !hasLevel()) return;
     fields.contentWindow?.postMessage('panel:validate', '*');
@@ -450,8 +484,11 @@ function mountPanelFields(artwork, result) {
     transitioning = true;
     button.style.visibility = 'hidden';
     clip.hidden = true;
+    resultLoader = showResultLoader(pictures);
     resultTimer = window.setTimeout(async () => {
       const ready = await result.ready;
+      resultLoader.remove();
+      resultLoader = null;
       if (!artwork.isConnected) return;
       if (!ready) {
         // Never leave a partial result on screen if either download failed.
@@ -486,6 +523,7 @@ function mountPanelFields(artwork, result) {
   positionFields();
   return () => {
     window.clearTimeout(resultTimer);
+    resultLoader?.remove();
     window.removeEventListener('message', onValidated);
     observer.disconnect();
     base.removeEventListener('load', positionFields);
