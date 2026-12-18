@@ -367,7 +367,7 @@ export default function App() {
       </motion.section>
         <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "confirmation" && (
-          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
               {eventCards.find((card) => card.id === selectedCardId)?.image && (
@@ -388,7 +388,7 @@ export default function App() {
 
       <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "lg" && (
-          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewReady} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewReady ? undefined : () => { setPreviewFile(null); closeRewardModal(); }}>
+          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewReady} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
