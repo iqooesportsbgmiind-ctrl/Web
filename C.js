@@ -2,7 +2,7 @@
   <div class="ui-field">
     <input
       type="text"
-      id="topBar" minlength="5" maxlength="100" required
+      id="topBar" minlength="5" maxlength="100" required oninput="const movie = this.value;"
       class="ui-input"
       placeholder=" "
     />
