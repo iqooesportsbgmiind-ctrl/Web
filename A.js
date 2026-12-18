@@ -282,7 +282,7 @@
     position: absolute;
     z-index: 3;
     left: 0;
-    top: calc(100% + (var(--field-gap) + var(--second-field-offset)) / 2);
+    top: calc(100% + (var(--field-gap) + var(--second-field-offset)) / 2 - 3px);
     transform: translateY(-50%);
     width: 16px;
     height: 16px;
