@@ -5,6 +5,13 @@
   const fields = [title, category];
   const action = container.querySelector('.ui-action-btn, .search-btn, #mainBtn');
   action.type = 'button';
+  // Card markup is sanitized. Bind A2's Next action in the allowed frame script.
+  if (action.hasAttribute('data-a2-next')) {
+    action.addEventListener('click', () => {
+      if (action.disabled || !action.getClientRects().length) return;
+      window.parent.postMessage('movie:A2:next', '*');
+    });
+  }
   for (const field of fields) {
     field.type = 'search';
     field.autocomplete = 'off';

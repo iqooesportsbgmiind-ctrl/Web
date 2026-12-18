@@ -42,8 +42,7 @@
     </div>
 
     <div class="ui-next">
-      <button type="button" class="ui-action-btn" aria-label="Next"
-        onclick="if (!this.disabled && this.getClientRects().length) window.parent.postMessage('movie:A2:next', '*')">Next</button>
+      <button type="button" class="ui-action-btn" aria-label="Next" data-a2-next>Next</button>
       <details class="ui-validation">
         <summary role="button" onclick="
           const fields = Array.from(this.closest('.ui-stack').querySelectorAll('.ui-input'));
