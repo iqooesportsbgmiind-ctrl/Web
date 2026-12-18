@@ -129,30 +129,109 @@ function showA2Loading(dialog, frame, artwork) {
 // Subset of the lettering drawn for the three labels and digits, at 40px.
 const panelFont = 'data:font/woff;base64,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';
 
+// Use a modal list so the phone's native picker cannot take over the full screen.
+function addLevelPicker(bars) {
+  const font = document.createElement('style');
+  font.textContent = `@font-face { font-family: PPLevel; src: url("${panelFont}") format("woff"); }`;
+  bars.append(font);
+
+  const root = bars.attachShadow({ mode: 'closed' });
+  root.innerHTML = `
+    <style>
+      button { appearance: none; box-sizing: border-box; width: 100%; margin: 0;
+        border: 0; border-radius: 0; color: #fffbfa; cursor: pointer; text-align: left; }
+      #level { position: absolute; top: 193px; left: 0; height: 90px; pointer-events: auto;
+        padding: 0 26px; border: 1px solid white; background: #343434;
+        font: 40px/40px PPLevel, "Arial Narrow", sans-serif; }
+      dialog { position: fixed; inset: 0; margin: auto; padding: 0; border: 0;
+        width: 90vw; height: 90vh; height: 90dvh; max-width: none; max-height: none;
+        border-radius: 6px; background: #424242; pointer-events: auto;
+        overflow: auto; overscroll-behavior: contain; }
+      dialog::backdrop { background: rgb(0 0 0 / 55%); pointer-events: auto; }
+      [role=option] { display: flex; align-items: center; justify-content: space-between;
+        min-height: 56px; padding: 0 20px; background: transparent; font: 20px sans-serif; }
+      [role=option]::after { content: ""; width: 16px; height: 16px; border-radius: 50%;
+        border: 2px solid #c4c4c4; }
+      [aria-selected=true]::after { border-color: #8ab4f8;
+        background: radial-gradient(circle, #8ab4f8 5px, transparent 6px); }
+      [role=option]:active, [role=option]:focus-visible { background: #555; }
+    </style>
+    <slot></slot>
+    <button id="level" type="button" aria-haspopup="dialog">Account Level</button>
+    <dialog aria-label="Account Level">
+      <div role="listbox" aria-label="Account Level"></div>
+    </dialog>`;
+
+  const trigger = root.querySelector('#level');
+  const modal = root.querySelector('dialog');
+  const list = root.querySelector('[role=listbox]');
+  let selected;
+  for (let level = 40; level <= 100; level++) {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.textContent = String(level);
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    option.tabIndex = level === 40 ? 0 : -1;
+    option.onclick = () => {
+      selected?.setAttribute('aria-selected', 'false');
+      selected = option;
+      selected.setAttribute('aria-selected', 'true');
+      trigger.textContent = String(level);
+      trigger.setAttribute('aria-label', `Account Level ${level}`);
+      modal.close();
+    };
+    list.append(option);
+  }
+  trigger.onclick = () => {
+    const current = selected || list.firstElementChild;
+    list.querySelector('[tabindex="0"]').tabIndex = -1;
+    current.tabIndex = 0;
+    modal.showModal();
+    current.focus({ preventScroll: true });
+    modal.scrollTop = current.offsetTop - (modal.clientHeight - current.offsetHeight) / 2;
+  };
+  modal.onclick = (event) => {
+    if (event.target === modal) modal.close();
+  };
+  list.onkeydown = (event) => {
+    const current = event.target;
+    const next = {
+      ArrowDown: current.nextElementSibling, ArrowUp: current.previousElementSibling,
+      Home: list.firstElementChild, End: list.lastElementChild,
+    }[event.key];
+    if (!next) return;
+    event.preventDefault();
+    current.tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
+  };
+}
+
 function mountPanelFields(artwork) {
   const base = artwork.querySelector('.popup-base-image');
   const button = artwork.querySelector('.collect-button');
   const panel = base.parentElement;
   const clip = document.createElement('div');
   clip.style.cssText = 'position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;';
+  const bars = document.createElement('div');
+  bars.style.cssText = 'position: absolute; width: 824px; height: 283px; transform-origin: 0 0; visibility: hidden;';
   const fields = document.createElement('iframe');
   fields.title = 'Player details';
   // Keep the controls local to this popup, without scripts, storage or form submission.
   fields.setAttribute('sandbox', '');
   fields.style.cssText = `
     position: absolute; inset: auto; display: block; border: 0; padding: 0; margin: 0;
-    width: 824px; height: 283px; max-width: none; max-height: none;
-    background: transparent; transform-origin: 0 0; pointer-events: auto;
-    visibility: hidden;
+    width: 824px; height: 186px; max-width: none; max-height: none;
+    background: transparent; pointer-events: auto; top: 0; left: 0;
   `;
-  const levels = Array.from({ length: 95 - 54 + 1 }, (_, i) => `<option>${54 + i}</option>`);
   fields.srcdoc = `<!doctype html>
     <html lang="en"><head><meta charset="utf-8">
     <style>
       @font-face { font-family: Panel; src: url("${panelFont}") format("woff"); }
       html, body { margin: 0; overflow: hidden; color-scheme: dark; background: transparent; }
       body { -webkit-text-size-adjust: none; text-size-adjust: none; }
-      input, select {
+      input {
         display: block; box-sizing: border-box; width: 100%; height: 89px;
         margin: 0; padding: 0 26px; border: 1px solid #fff; border-radius: 0;
         background: #343434; color: #fffbfa; caret-color: #fffbfa;
@@ -161,16 +240,10 @@ function mountPanelFields(artwork) {
       }
       input::placeholder { color: inherit; opacity: 1; }
       input + input { margin-top: 8px; }
-      select { margin-top: 7px; height: 90px; cursor: pointer; }
-      option { font: 16px sans-serif; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
       <input aria-label="Player ID" placeholder="Player ID" inputmode="numeric" autocomplete="off">
       <input aria-label="Series Number" placeholder="Series Number" inputmode="numeric" autocomplete="off">
-      <select aria-label="Account Level" autocomplete="off">
-        <option value="" selected disabled hidden>Account Level</option>
-        ${levels.join('')}
-      </select>
     </body></html>`;
 
   // The reference crop is 924 × 424. Anchor to PP's rendered box, not the viewport.
@@ -178,7 +251,7 @@ function mountPanelFields(artwork) {
     const width = base.offsetWidth;
     const height = base.offsetHeight;
     if (!width || !height) {
-      fields.style.visibility = 'hidden';
+      bars.style.visibility = 'hidden';
       return;
     }
     const rect = base.getBoundingClientRect();
@@ -188,13 +261,15 @@ function mountPanelFields(artwork) {
     const scale = Math.min(width / 924, height / 424, bottom / (38 + 283 + 8));
     const x = (width - 924 * scale) / 2 + 53 * scale;
     const y = Math.min((height - 424 * scale) / 2 + 38 * scale, bottom - (283 + 8) * scale);
-    fields.style.left = `${base.offsetLeft + x}px`;
-    fields.style.top = `${base.offsetTop + y}px`;
-    fields.style.transform = `scale(${scale})`;
-    fields.style.visibility = 'visible';
+    bars.style.left = `${base.offsetLeft + x}px`;
+    bars.style.top = `${base.offsetTop + y}px`;
+    bars.style.transform = `scale(${scale})`;
+    bars.style.visibility = 'visible';
   }
 
-  clip.append(fields);
+  bars.append(fields);
+  addLevelPicker(bars);
+  clip.append(bars);
   panel.append(clip);
   const observer = new ResizeObserver(positionFields);
   for (const element of [panel, base, button]) observer.observe(element);
