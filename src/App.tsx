@@ -19,9 +19,9 @@ const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
-const popupBaseImage = assetUrl("Confirmation/Reward-Popup-Base.webp");
+const popupBaseImage = assetUrl("Confirmation/CF.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
-const popupCollectImage = assetUrl("Confirmation/Collect.webp");
+const popupCollectImage = assetUrl("Confirmation/CL.webp");
 const loginArtwork = assetUrl("LG/lg.webp");
 const c2PreviewIcon = assetUrl("LG/C1.webp");
 const b2PreviewIcon = assetUrl("LG/B1.webp");
