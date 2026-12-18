@@ -101,6 +101,7 @@
 
   .ui-stack .ui-field {
     position: relative;
+    top: -5px;
     overflow: visible;
     align-self: center;
     width: calc(100% - 2 * var(--field-inset));
@@ -298,6 +299,12 @@
     pointer-events: none;
   }
 
+  .ui-stack > .ui-field > .ui-category-error {
+    left: 0;
+    right: 8px;
+    justify-content: flex-start;
+  }
+
   .ui-category-error > .ui-error-icon {
     flex: 0 0 16px;
     width: 16px;
@@ -352,7 +359,7 @@
   .ui-category-actions > .ui-field {
     flex: none;
     /* Move only the second field, keeping Next in its original position. */
-    top: var(--second-field-offset);
+    top: calc(var(--second-field-offset) - 5px);
   }
 
   /* Keep the 100px gap when it fits. Only the spacer shrinks on short cards. */
