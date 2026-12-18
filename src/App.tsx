@@ -193,7 +193,7 @@ export default function App() {
       void tapAudio.play().catch(() => undefined);
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Element && event.target.closest("button")) playTap();
+      if (event.target instanceof Element && event.target.closest("button, span.collect-button[role=button], a.collect-button")) playTap();
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element && event.target.closest("button")) playTap();
