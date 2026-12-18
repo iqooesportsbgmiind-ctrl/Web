@@ -6,14 +6,18 @@ const HOME_ARTWORK = [
   "Background-6.webp",
   "Home.Bottom.webp",
   "Confirmation/Miravix-2K.webp",
-  "Cards/Cards-Button.webp",
+  "Cards/CB.webp",
+  "Confirmation/CF.webp",
+  "Confirmation/Close.webp",
+  "Confirmation/CL.webp",
+  "LG/lg.webp",
+  "LG/A1.webp",
+  "LG/B1.webp",
+  "LG/C1.webp",
   ...Array.from({ length: 6 }, (_, i) => "Cards/Card-" + String(i + 1).padStart(2, "0") + ".webp"),
 ].map((name) => ASSET_ROOT + name + "?v=" + ASSET_VERSION);
 const PRECACHE_URLS = [
   ...HOME_ARTWORK,
-  ASSET_ROOT + "Confirmation/Reward-Popup-Base.webp?v=" + ASSET_VERSION,
-  ASSET_ROOT + "Confirmation/Close.webp?v=" + ASSET_VERSION,
-  ASSET_ROOT + "Confirmation/Collect.webp?v=" + ASSET_VERSION,
   ASSET_ROOT + "audio/Always.mp3?v=" + ASSET_VERSION,
   ASSET_ROOT + "audio/Tap%20Sound.mp3?v=" + ASSET_VERSION
 ];

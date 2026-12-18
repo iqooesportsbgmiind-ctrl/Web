@@ -20,6 +20,7 @@ const assetUrl = (path: string) =>
   `https://raw.githubusercontent.com/iqooesportsbgmiind-ctrl/Assets/main/${path}?v=20261216-4`;
 const miravixImage = assetUrl("Confirmation/Miravix-2K.webp");
 const eventBackgroundImage = assetUrl("Background-6.webp");
+const cardsButtonImage = assetUrl("Cards/CB.webp");
 const popupBaseImage = assetUrl("Confirmation/CF.webp");
 const popupCloseImage = assetUrl("Confirmation/Close.webp");
 const popupCollectImage = assetUrl("Confirmation/CL.webp");
@@ -28,7 +29,28 @@ const c2PreviewIcon = assetUrl("LG/C1.webp");
 const b2PreviewIcon = assetUrl("LG/B1.webp");
 const a2PreviewIcon = assetUrl("LG/A1.webp");
 
+async function waitForArtwork(image: HTMLImageElement, decode = true) {
+  if (!image.complete) {
+    await new Promise<void>((resolve) => {
+      image.addEventListener("load", () => resolve(), { once: true });
+      image.addEventListener("error", () => resolve(), { once: true });
+    });
+  }
+  if (decode && image.naturalWidth && typeof image.decode === "function") {
+    await image.decode().catch(() => undefined);
+  }
+}
 
+// A browser can evict cached images. Keep a cold popup together until its images settle.
+function revealPopupTogether(popup: HTMLDivElement | null) {
+  if (!popup) return;
+  const images = Array.from(popup.querySelectorAll("img"));
+  if (images.every((image) => image.complete && image.naturalWidth)) return;
+  popup.style.visibility = "hidden";
+  void Promise.all(images.map((image) => waitForArtwork(image))).then(() => {
+    if (popup.isConnected) popup.style.visibility = "";
+  });
+}
 
 export default function App() {
   const [status, setStatus] = useState<EventStatus | null>(null);
@@ -106,34 +128,42 @@ export default function App() {
     const cardAssets = Array.from({ length: 6 }, (_, index) =>
       assetUrl("Cards/Card-" + String(index + 1).padStart(2, "0") + ".webp")
     );
-    const assetsToLoad = [...new Set([
+    const popupAssets = new Set([
       ...cardAssets,
-      assetUrl("Cards/Cards-Button.webp"),
-      miravixImage,
-      eventBackgroundImage,
+      cardsButtonImage,
       popupBaseImage,
       popupCloseImage,
       popupCollectImage,
       loginArtwork,
       c2PreviewIcon,
       b2PreviewIcon,
-      a2PreviewIcon,
+      a2PreviewIcon
+    ]);
+    const assetsToLoad = [...new Set([
+      ...popupAssets,
+      miravixImage,
+      eventBackgroundImage,
       ...Object.keys(previewCards).map((file) => assetUrl("LG/" + file))
     ])];
-    const imageLoad = Promise.all(assetsToLoad.map((src) => new Promise<void>((resolve) => {
+    // Retain the decoded artwork for both taps while the home screen is mounted.
+    const prepared: HTMLImageElement[] = [];
+    const imageLoad = Promise.all(assetsToLoad.map((src) => {
       const image = new Image();
-      image.onload = () => resolve();
-      image.onerror = () => resolve();
+      const forPopup = popupAssets.has(src);
+      if (forPopup) prepared.push(image);
       image.src = src;
-      if (image.complete) resolve();
-    })));
+      return waitForArtwork(image, forPopup);
+    }));
     const eventLoad = fetch("/api/event", { headers: { Accept: "application/json" } })
       .then((r) => r.ok ? r.json() as Promise<EventStatus> : Promise.reject(new Error("status unavailable")))
       .then((data) => { if (alive) setStatus(data); })
       .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); });
     Promise.allSettled([imageLoad, eventLoad, document.fonts?.ready || Promise.resolve()])
       .finally(() => { if (alive) setLoading(false); });
-    return () => { alive = false; };
+    return () => {
+      alive = false;
+      prepared.length = 0;
+    };
   }, []);
 
   useEffect(() => {
@@ -325,7 +355,7 @@ export default function App() {
                         {card.image ? <img src={card.image} alt="" aria-hidden="true" draggable={false} /> : null}
                       </div>
                       <button className="collect-btn" type="button" onClick={() => handleCollect(card.id)} aria-label="Collect reward">
-                        <img src={assetUrl("Cards/Cards-Button.webp")} alt="" draggable={false} />
+                        <img src={cardsButtonImage} alt="" draggable={false} />
                       </button>
                     </div>
                   ))}
@@ -337,7 +367,7 @@ export default function App() {
       </motion.section>
         <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "confirmation" && (
-          <motion.div className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
+          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeRewardModal}>
             <motion.section className="notification-popup" role="dialog" aria-modal="true" aria-label="Reward confirmation" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <img className="popup-base-image" src={popupBaseImage} alt="" draggable={false} />
               {eventCards.find((card) => card.id === selectedCardId)?.image && (
@@ -358,7 +388,7 @@ export default function App() {
 
       <AnimatePresence>
         {selectedCardId !== null && modalVisible && modalStage === "lg" && (
-          <motion.div className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewReady} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewReady ? undefined : () => { setPreviewFile(null); closeRewardModal(); }}>
+          <motion.div ref={revealPopupTogether} className="reward-modal-backdrop lg-modal-backdrop" data-preview-open={previewReady} role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={previewReady ? undefined : () => { setPreviewFile(null); closeRewardModal(); }}>
             <motion.section className="notification-popup lg-popup" role="dialog" aria-modal="true" aria-label="Account options" initial={{ opacity: 0, scale: .985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .99 }} transition={{ duration: .12 }} onClick={(event) => event.stopPropagation()}>
               <div className="lg-screen lg-popup-screen" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()}>
                 <img className="lg-art" src={loginArtwork} alt="" draggable={false} />
