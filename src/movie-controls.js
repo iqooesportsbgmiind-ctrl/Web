@@ -24,8 +24,9 @@
   for (const field of fields) {
     field.type = 'search';
     field.autocomplete = 'off';
-    field.enterKeyHint = 'search';
   }
+  title.enterKeyHint = 'next';
+  category.enterKeyHint = isA2Next ? 'go' : 'search';
 
   const focusOnEmpty = action.matches('.ui-action-btn, .search-btn');
   const firstEmpty = () => fields.find(field => !field.value.trim());
@@ -69,13 +70,29 @@
     action.disabled = !(focusOnEmpty && firstEmpty()) && !fields.every(meetsRequirements);
   }
 
+  function handleEnter(event) {
+    if (event.defaultPrevented || event.isComposing) return;
+    const enter = event.type === 'keydown'
+      ? event.key === 'Enter' || event.keyCode === 13
+      : event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph';
+    if (!enter) return;
+
+    event.preventDefault();
+    if (event.repeat) return;
+    if (event.currentTarget === title) {
+      category.focus({ preventScroll: true });
+    } else if (!action.disabled) {
+      action.click();
+    }
+  }
+
   for (const field of fields) {
     for (const name of ['input', 'change', 'compositionend', 'focus']) {
       field.addEventListener(name, syncButton);
     }
-    field.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.isComposing) event.preventDefault();
-    });
+    field.addEventListener('keydown', handleEnter);
+    // Some Android keyboards send a line break without an Enter keydown.
+    field.addEventListener('beforeinput', handleEnter);
   }
   window.addEventListener('pageshow', syncButton);
   container.addEventListener('reset', () => {
