@@ -53,19 +53,63 @@ window.addEventListener('message', (event) => {
       dialog.querySelector('.reward-modal-backdrop, .a2-loading')) return;
 
   const artwork = createArtwork(dialog.dataset.artworkBase);
-  if (preview === 'A2.webp') {
-    showA2Loading(dialog, frame, artwork);
-  } else {
-    showArtwork(dialog, artwork);
-  }
+  showPreviewLoading(dialog, frame, artwork, preview);
 });
 
-function showA2Loading(dialog, frame, artwork) {
+function animateLoadingLine(row) {
+  const count = 6;
+  const duration = 2000; // Half the speed of the one-second ring.
+  row.style.cssText = `
+    position: absolute; inset: 80px 0 30px; margin: auto;
+    display: flex; width: max-content; height: 7px; gap: 6px;
+  `;
+  return Array.from({ length: count }, (_, i) => {
+    const dot = document.createElement('span');
+    dot.style.cssText = 'width: 7px; height: 7px; border-radius: 50%; background: #8ab4f8;';
+    row.append(dot);
+    // Stagger brightness from left to right without shifting the row.
+    return dot.animate(
+      [{ opacity: 1 }, { opacity: 0.25, offset: 0.6 }, { opacity: 0.25, offset: 0.84 }, { opacity: 1 }],
+      { duration, delay: (i / count - 1) * duration, iterations: Infinity, easing: 'linear' }
+    );
+  });
+}
+
+function animateLoadingRing(ring, isC) {
+  const count = 10;
+  const size = isC ? 7 : 6;
+  // Increase the radius just enough to keep the gap between adjacent dot edges.
+  const radius = 19.1459 + (size - 6) / (2 * Math.sin(Math.PI / count));
+  ring.style.cssText = `
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    ${isC ? 'inset: 80px 0 30px; margin: auto;' : 'left: calc(50% - 20px); top: max(80px, calc(50% - 20px));'}
+  `;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('span');
+    dot.style.cssText = `
+      position: absolute;
+      inset: ${(40 - size) / 2}px;
+      border-radius: 50%;
+      background: ${isC ? '#000' : '#1a73e8'};
+      opacity: ${(i + 1) / count};
+      transform: rotate(${i * 360 / count}deg) translateY(-${radius}px);
+    `;
+    ring.append(dot);
+  }
+  return ring.animate(
+    [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+    { duration: 1000, iterations: 3, easing: 'linear' }
+  );
+}
+
+function showPreviewLoading(dialog, frame, artwork, preview) {
   const layer = document.createElement('div');
   layer.className = 'a2-loading';
   layer.setAttribute('role', 'status');
   layer.setAttribute('aria-label', 'Loading');
-  // Follow the image offset and leave the top 80 CSS pixels visible.
+  // Follow the image offset and leave 80px at the top and 30px at the bottom visible.
   layer.style.cssText = `
     position: absolute;
     inset: 0;
@@ -75,39 +119,18 @@ function showA2Loading(dialog, frame, artwork) {
     background: #fff;
   `;
 
-  const ring = document.createElement('div');
-  ring.style.cssText = `
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    left: calc(50% - 20px);
-    top: max(80px, calc(50% - 20px));
-  `;
-  for (let i = 0; i < 10; i++) {
-    const dot = document.createElement('span');
-    dot.style.cssText = `
-      position: absolute;
-      inset: 17px;
-      border-radius: 50%;
-      background: #1a73e8;
-      opacity: ${(i + 1) / 10};
-      transform: rotate(${i * 36}deg) translateY(-19.1459px);
-    `;
-    ring.append(dot);
-  }
-  layer.append(ring);
-
+  const indicator = document.createElement('div');
+  layer.append(indicator);
   const display = frame.style.display;
   frame.style.display = 'none';
   dialog.append(layer);
   dialog.focus();
-  const spin = ring.animate(
-    [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
-    { duration: 1000, iterations: 3, easing: 'linear' }
-  );
+  const animations = preview === 'B2.webp'
+    ? animateLoadingLine(indicator)
+    : [animateLoadingRing(indicator, preview === 'C2.webp')];
   const timer = window.setTimeout(() => {
     cleanup();
-    if (dialog.open && dialog.dataset.preview === 'A2.webp' && dialog.contains(frame)) {
+    if (dialog.open && dialog.dataset.preview === preview && dialog.contains(frame)) {
       showArtwork(dialog, artwork);
     }
   }, 3000);
@@ -115,7 +138,7 @@ function showA2Loading(dialog, frame, artwork) {
   function cleanup() {
     window.clearTimeout(timer);
     dialog.removeEventListener('close', cleanup);
-    spin.cancel();
+    for (const animation of animations) animation.cancel();
     layer.remove();
     frame.style.display = display;
   }
