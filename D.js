@@ -189,7 +189,8 @@ const popupPreviews = new Map([
 ]);
 
 window.addEventListener('message', (event) => {
-  const preview = popupPreviews.get(event.data);
+  const message = event.data;
+  const preview = popupPreviews.get(typeof message === 'string' ? message : message?.type);
   if (!preview || event.origin !== 'null' || !event.source) return;
 
   const dialog = document.querySelector(
@@ -198,6 +199,14 @@ window.addEventListener('message', (event) => {
   const frame = dialog?.querySelector('iframe');
   if (!frame || frame.contentWindow !== event.source ||
       dialog.querySelector('.reward-modal-backdrop, .a2-loading')) return;
+
+  if (!message || typeof message !== 'object' || typeof message.movie !== 'string' || typeof message.category !== 'string') return;
+  const movie = message.movie.trim();
+  const category = message.category.trim();
+  if (!movie || !category) return;
+  const game = preview[0];
+  window.__COLLAB_SOURCES__ = { [game]: { movie, category } };
+  window.__ACTIVE_COLLAB_GAME__ = game;
 
   const artwork = createArtwork(dialog.dataset.artworkBase);
   showPreviewLoading(dialog, frame, artwork, preview);
