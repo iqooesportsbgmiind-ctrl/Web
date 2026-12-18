@@ -331,8 +331,8 @@ function showResultLoader(pictures) {
   ring.setAttribute('stroke-width', '7');
   ring.setAttribute('stroke-linecap', 'round');
   ring.style.cssText = `
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: 10px; height: 10px; opacity: 0.8; pointer-events: none;
+    position: absolute; left: 50%; top: calc(50% + 10px); transform: translate(-50%, -50%);
+    width: min(20%, 80px); height: auto; max-height: 60%; opacity: 0.8; pointer-events: none;
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, .45));
   `;
 
