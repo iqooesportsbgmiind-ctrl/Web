@@ -39,6 +39,9 @@
       <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
         <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
       </svg>
+      <span class="ui-category-error" role="alert">
+        <span>Invalid Category. Try Again or Click 'Multi Category?' for more<br>options.</span>
+      </span>
     </div>
 
     <div class="ui-next">
@@ -276,6 +279,7 @@
     color: #2278e4;
   }
 
+  .ui-category-error,
   .ui-error-icon {
     display: none;
     position: absolute;
@@ -290,6 +294,23 @@
     pointer-events: none;
   }
 
+  .ui-category-error {
+    left: 20px;
+    right: 20px;
+    width: auto;
+    height: auto;
+    container-type: inline-size;
+    text-align: center;
+  }
+
+  .ui-category-error > span {
+    display: block;
+    white-space: nowrap;
+    font: 400 min(2.65vw, 12px)/1.12 Roboto, Arial, sans-serif;
+    font-size: min(3.55cqi, 13px, max(8px, (var(--field-gap) + var(--second-field-offset) - 8px) / 2.24));
+    letter-spacing: normal;
+  }
+
   /* A native details toggle keeps validation visible in markup-only previews. */
   .ui-input[aria-invalid="true"]:invalid ~ .ui-outline,
   .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-outline {
@@ -301,6 +322,8 @@
     color: var(--error-color);
   }
 
+  .ui-input[aria-invalid="true"]:invalid ~ .ui-category-error,
+  .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-category-error,
   .ui-input[aria-invalid="true"]:invalid ~ .ui-error-icon,
   .ui-stack:has(.ui-validation[open]) .ui-input:invalid ~ .ui-error-icon {
     display: block;
