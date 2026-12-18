@@ -67,7 +67,6 @@ export default function App() {
   const [secondsLeft, setSecondsLeft] = useState(23 * 3600 + 59 * 60 + 53);
   const [consent, setConsent] = useState(true);
   const [termsAccepted, setTermsAccepted] = useState(true);
-  const [, setNotice] = useState("");
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const tapAudioRef = useRef<HTMLAudioElement | null>(null);
   const [audioEnabled, setAudioEnabled] = useState(false);
@@ -156,8 +155,7 @@ export default function App() {
     }));
     const eventLoad = fetch("/api/event", { headers: { Accept: "application/json" } })
       .then((r) => r.ok ? r.json() as Promise<EventStatus> : Promise.reject(new Error("status unavailable")))
-      .then((data) => { if (alive) setStatus(data); })
-      .catch(() => { if (alive) setNotice("Event arena is in preview mode. Please refresh in a moment for the latest event status."); });
+      .then((data) => { if (alive) setStatus(data); });
     Promise.allSettled([imageLoad, eventLoad, document.fonts?.ready || Promise.resolve()])
       .finally(() => { if (alive) setLoading(false); });
     return () => {
@@ -286,10 +284,7 @@ export default function App() {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play().then(() => setAudioEnabled(true)).catch(() => {
-        setAudioEnabled(false);
-        setNotice("Tap the sound control again to enable event music.");
-      });
+      audio.play().then(() => setAudioEnabled(true)).catch(() => setAudioEnabled(false));
     } else {
       audio.pause();
       setAudioEnabled(false);
