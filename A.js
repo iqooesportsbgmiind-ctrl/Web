@@ -43,7 +43,7 @@
         <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
           <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
         </svg>
-        <span class="ui-error-multiline">Invalid Category. Try Again or Click 'Multi Category?' for more<br>options.</span>
+        <span class="ui-error-multiline">Invalid Category. Try Again or Click 'Multi Category?' for Moreaa<br>options.</span>
       </span>
     </div>
 
@@ -316,9 +316,9 @@
     min-width: 0;
     text-align: left;
     white-space: nowrap;
-    font: 400 min(3.3125vw, 15px)/1.06 Roboto, Arial, sans-serif;
+    font: 400 min(3.18vw, 14.4px)/calc(1.06 / .96) Roboto, Arial, sans-serif;
     /* The previous text area was inset 20px on each side, now 4px. */
-    font-size: calc(1.25 * min((100cqi - 32px) * .0355, 13px, max(8px, (var(--field-gap) + var(--second-field-offset) - 8px) / 2.24)));
+    font-size: calc(1.2 * min((100cqi - 32px) * .0355, 13px, max(8px, (var(--field-gap) + var(--second-field-offset) - 8px) / 2.24)));
     letter-spacing: normal;
     font-kerning: normal;
   }
@@ -328,7 +328,7 @@
     translate: 0 2px;
     transform-origin: left center;
     transform: scaleX(.85);
-    transform: scaleX(min(1, tan(atan2(100cqi - 20px, 27.06em))));
+    transform: scaleX(min(1, tan(atan2(100cqi - 20px, 28.16em))));
   }
 
   /* A native details toggle keeps validation visible in markup-only previews. */
