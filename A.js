@@ -74,12 +74,14 @@
 
   .ui-stack {
     --field-inset: 9px;
+    --field-gap: 18px;
+    --second-field-offset: 10px;
     --error-color: #E64C3C;
     flex-shrink: 0;
     overflow-anchor: none;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: var(--field-gap);
     width: 100%;
     max-width: 404px;
     max-height: 100%;
@@ -93,6 +95,7 @@
 
   .ui-stack .ui-field {
     position: relative;
+    overflow: visible;
     align-self: center;
     width: calc(100% - 2 * var(--field-inset));
     height: 46px;
@@ -276,10 +279,13 @@
   .ui-error-icon {
     display: none;
     position: absolute;
+    z-index: 3;
     left: 0;
-    top: calc(100% + 2px);
-    width: 14px;
-    height: 14px;
+    top: calc(100% + (var(--field-gap) + var(--second-field-offset)) / 2);
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    overflow: visible;
     color: var(--error-color);
     pointer-events: none;
   }
@@ -312,6 +318,8 @@
 
   .ui-category-actions > .ui-field {
     flex: none;
+    /* Move only the second field, keeping Next in its original position. */
+    top: var(--second-field-offset);
   }
 
   /* Keep the 100px gap when it fits. Only the spacer shrinks on short cards. */
