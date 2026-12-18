@@ -210,91 +210,202 @@ function accessPage(status = 200) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Private access</title>
+<title>Sign in</title>
 <style nonce="${nonce}">
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 16px;
-    background:radial-gradient(ellipse at top,#e0e6ff,transparent 65%),#f2f5fb;color:#172140;
-    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  main{width:min(100%,420px);min-width:0;overflow:hidden;background:white;border-radius:26px;
-    box-shadow:0 22px 64px -20px #1e285742,0 3px 9px #2737670b}
-  .header{display:block;width:100%;height:auto;background:#253477}
-  form{padding:28px clamp(22px,7vw,38px) 36px}
-  h1{margin:0;font-size:clamp(26px,7vw,30px);letter-spacing:-.035em;line-height:1.25}
-  p{margin:8px 0 26px;color:#55617b;font-size:15px}
-  .field{position:relative;margin-top:20px}
-  input,button{font:inherit;color:inherit;appearance:none;-webkit-tap-highlight-color:transparent}
-  input{width:100%;min-width:0;height:56px;background:#fff;padding:0 15px;border-radius:12px;
-    border:1px solid #b7c0d2;transition:box-shadow .14s,border-color .14s}
-  input:focus{outline:0;border-color:#394bcc;box-shadow:0 0 0 1px #394bcc}
-  input[type=password],#password{padding-right:54px}
-  label{position:absolute;left:11px;top:50%;transform:translateY(-50%);padding:0 5px;color:#58647c;
-    background:#fff;cursor:text;transition:top .14s,font-size .14s,color .14s}
-  input:focus+label,input:not(:placeholder-shown)+label,input:autofill+label{top:0;font-size:13px;font-weight:600}
-  input:focus+label{color:#394bcc}
-  button{display:flex;align-items:center;justify-content:center;cursor:pointer;border:0}
-  button:focus-visible{outline:3px solid #768aff;outline-offset:3px}
-  button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  #reveal{position:absolute;right:5px;top:5px;height:46px;width:44px;padding:0;border-radius:9px;background:transparent;color:#56637c}
-  #reveal:hover{background:#f1f4fc}
-  #reveal[aria-pressed=false] .slash{display:none}
-  #reveal[hidden]{display:none}
-  .go{width:100%;height:54px;margin-top:26px;border-radius:12px;gap:10px;font-weight:600;color:#fff;
-    background:#3648c8;box-shadow:0 7px 15px -7px #223cb780}
-  .go:hover{background:#2d3db5}
-  .go:active{background:#243396}
-  [role=alert]{font-size:14px;line-height:1.4;color:#ad2537;margin:14px 0 -4px}
-  @media(max-height:640px){body{padding-block:12px}.header{height:88px;object-fit:cover}form{padding-block:21px}p{margin-bottom:20px}}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px 16px;
+    display: flex; color: #142f3f;
+    background: radial-gradient(ellipse at 12% 0, #fff3e4, transparent 54%),
+                radial-gradient(ellipse at 95% 100%, #d3eaeb, transparent 58%), #f0f5f7;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main {
+    margin: auto; width: min(100%, 432px); min-width: 0; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    border-radius: 26px; background: #fff;
+    box-shadow: 0 28px 72px -30px #123c5052, 0 4px 14px #1637460a;
+  }
+  .landscape { position: relative; width: 100%; aspect-ratio: 8 / 3; background: #b9d9d8; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  form { align-self: center; min-width: 0; padding: 28px clamp(22px, 7vw, 38px) 36px; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.04em; }
+  form svg {
+    width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .site { display: flex; gap: 7px; align-items: center; margin: 7px 0 0; color: #516978; font-size: 14px; }
+  .site svg { width: 16px; height: 16px; }
+  .site bdi { overflow-wrap: anywhere; min-width: 0; }
+  .field { margin-top: 18px; }
+  .site + .field { margin-top: 26px; }
+  label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+  .control { position: relative; color: #627986; }
+  .control > svg { position: absolute; left: 15px; top: 16px; pointer-events: none; }
+  .control:focus-within { color: #076876; }
+  input, button { font: inherit; color: inherit; appearance: none; -webkit-tap-highlight-color: transparent; }
+  input {
+    display: block; width: 100%; height: 52px; padding: 0 14px 0 46px;
+    border: 1px solid #c5d3d9; border-radius: 12px; background: #fbfdfe;
+    color: #142f3f; caret-color: #076876; transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus { outline: none; background: #fff; border-color: #087586; box-shadow: 0 0 0 3px #08758620; }
+  #password { padding-right: 50px; }
+  button { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #2497ac; outline-offset: 3px; }
+  #reveal { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border-radius: 9px; background: none; }
+  #reveal[aria-pressed="false"] .slash, #reveal[hidden], .site[hidden] { display: none; }
+  .go {
+    width: 100%; height: 52px; margin-top: 26px; gap: 10px;
+    border-radius: 12px; background: #075b66; color: #fff; font-weight: 600;
+    box-shadow: 0 5px 12px -5px #08546366; transition: background .15s;
+  }
+  @media (hover: hover) {
+    #reveal:hover { background: #e8f2f4; }
+    .go:hover { background: #064d58; }
+  }
+  .go:active { background: #073f48; }
+  [role="alert"] { margin: 16px 0 -6px; padding: 10px 12px; color: #982d31; background: #fff2f0; border-radius: 9px; font-size: 14px; }
+  @media (min-width: 820px) {
+    main { width: min(100%, 884px); min-height: 510px; grid-template-columns: 46% minmax(0, 1fr); }
+    .landscape { aspect-ratio: auto; }
+    form { padding: 44px clamp(40px, 6vw, 58px); }
+    h1 { font-size: 36px; }
+  }
+  @media (max-height: 670px) {
+    body { padding-block: 12px; }
+    main { min-height: 0; }
+    form { padding-block: 22px; }
+    .site + .field, .go { margin-top: 18px; }
+  }
+  @media (max-width: 819px) and (max-height: 560px) {
+    .landscape { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    input, .go { transition: none; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <svg aria-hidden="true" class="header" viewBox="0 0 420 144" preserveAspectRatio="xMidYMid slice" fill="none">
-    <defs>
-      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#19285f"/><stop offset="1" stop-color="#7374e6"/></linearGradient>
-      <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#ffc987"/></linearGradient>
-      <linearGradient id="path" x2="0" y2="1"><stop stop-color="#ffda90"/><stop offset="1" stop-color="#f8a981"/></linearGradient>
-      <path id="spark" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
-    </defs>
-    <path fill="url(#sky)" d="M0 0h420v144H0z"/>
-    <g stroke="#c4ccff" opacity=".19"><circle cx="210" cy="90" r="63"/><circle cx="210" cy="90" r="91"/><circle cx="210" cy="90" r="121"/></g>
-    <g fill="#f6f4ff"><use href="#spark" x="65" y="42"/><use href="#spark" x="155" y="68"/>
-      <use href="#spark" x="274" y="31"/><use href="#spark" x="353" y="58"/>
-      <circle cx="29" cy="62" r="1.3"/><circle cx="107" cy="23" r="1.6"/><circle cx="125" cy="52" r="1"/>
-      <circle cx="194" cy="19" r="1.2"/><circle cx="306" cy="57" r="1.3"/><circle cx="387" cy="26" r="1.7"/></g>
-    <path fill="#9097f1" d="M0 63Q43 59 96 90T213 96Q275 98 339 70T420 63V144H0Z"/>
-    <path fill="#5659bc" d="M0 92Q37 88 75 75T175 97L262 97Q299 71 352 88T420 76V144H0Z"/>
-    <path fill="#343989" d="M0 104Q46 80 119 98T247 104Q313 87 345 98T420 90V144H0Z"/>
-    <path fill="#1f2d68" d="M0 109Q46 135 129 114T286 114Q349 132 420 107V144H0Z"/>
-    <path fill="#8995ec" d="M175 104V66a35 35 0 0 1 70 0v38z"/>
-    <path fill="url(#light)" d="M181 104V66a29 29 0 0 1 58 0v38z"/>
-    <path fill="#4148ad" d="M181 104V66a29 29 0 0 1 29-29v61z"/>
-    <circle fill="#fff3ba" cx="203" cy="75" r="2.2"/>
-    <path fill="url(#path)" d="M181 104H239C165 116 299 121 271 144H181C245 122 136 121 181 104"/>
-  </svg>
-  <form method="post" action="${LOGIN}">
-    <h1>Private access</h1>
-    <p>Enter the username and password shared by the site owner.</p>
+  <div class="landscape">
+    <svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#478da8"/><stop offset=".48" stop-color="#addee0"/>
+          <stop offset=".78" stop-color="#ffdfb5"/><stop offset="1" stop-color="#ffa589"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="#fff7c9"/><stop offset="1" stop-color="#ffd599" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lake" x2="0" y2="1">
+          <stop stop-color="#fde1ba"/><stop offset=".19" stop-color="#92c9c9"/>
+          <stop offset=".58" stop-color="#4694a3"/><stop offset="1" stop-color="#155168"/>
+        </linearGradient>
+        <linearGradient id="ridge" x2="0" y2="1">
+          <stop stop-color="#396884"/><stop offset="1" stop-color="#709eaa"/>
+        </linearGradient>
+        <path id="pine" d="M0 0l-4 14 2-1-5 11 4-2-6 12 5-2-7 13 10-2v5h2v-5l10 2-7-13 5 2-6-12 4 2-5-11 2 1z"/>
+        <g id="grove">
+          <use href="#pine" transform="translate(0 14) scale(.7)"/><use href="#pine" x="10"/>
+          <use href="#pine" transform="translate(21 10) scale(.8)"/><use href="#pine" transform="translate(28 19) scale(.6)"/>
+        </g>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h480v280H0z"/>
+      <circle fill="url(#glow)" cx="279" cy="209" r="130"/>
+      <circle fill="#fff9d8" cx="279" cy="209" r="32"/>
+      <g fill="#fff7df" opacity=".65">
+        <path d="M30 112l51-4 17-5 18 1 33 6 61 2zm282 50 48-3 25-6 10 3 14-2 44 8zM0 175l73-7 70 7zm188 31 37-3 23 2 65 1z"/>
+      </g>
+      <path fill="#eaa487" d="M0 230l93-32 55 27 40-28 13 7 15-10 32 26 9-3 20 13 32-21 10 4 28-24 38 29 95-29v85H0z"/>
+      <path fill="#fbceb0" d="M154 222l34-25 13 7 15-10 32 26-31-17 6 8-14-5-17 9 5-8-9-4zm155-13 10 4 28-24 23 18-23-10-13 14 2-7-17 15z"/>
+      <path fill="#ac8990" d="M0 195l100 29 42-14 20 12 22-4 36 20 19-6 35 13 41-21 10 2 59-32 96 12v70H0z"/>
+      <path fill="url(#ridge)" d="M0 184l38 19 46-36 23 17 10-3 35 35 24 7 23 17 52 22H0zm480-14-27 19-23-11-55 41-16-6-66 38-32 14h219z"/>
+      <path fill="#ffd9b3" d="M38 203l46-36 23 17 10-3 35 35-33-23 5 10-23-10-18-17-13 19 1-9zm337 16 55-41 23 11-22-3-17 21 1-11-15 16 1-7z"/>
+      <path fill="#335b75" opacity=".65" d="M0 224l84-57-33 57 47-20 30 19 36 9 43 26H0zm480-12-50-34 12 36-28-7-31 26-40 15 63-7 74 21z"/>
+      <path fill="url(#lake)" d="M0 260h480v220H0z"/>
+      <path fill="#fff0bd" opacity=".65" d="M224 260h107l-21 5 10 3-52 5 39 3-6 3-28 2 23 3-16 5-36-4 11-3-24-3 24-4-16-3 10-4z"/>
+      <path fill="#6aa8af" opacity=".5" d="M0 260h216l-44 9 17 4-60 15 29 3-64 21L0 347zm480 0H323l95 15-35 5 24 4-69 26 44 1 98 44z"/>
+      <path fill="#27576b" d="M0 197q43 7 76 25l44 9 40 18 67 13H0zm480 16-39 2-33 17-42 7-58 23h172z"/>
+      <g fill="#163e52">
+        <path d="M0 225l70 20 94 23H0zm480-7-59 22-79 27h138z"/>
+        <use href="#grove" transform="translate(24 195) scale(1.35)"/>
+        <use href="#grove" transform="translate(70 222) scale(.8)"/>
+        <use href="#grove" transform="translate(97 239) scale(.54)"/>
+        <use href="#grove" transform="translate(381 238) scale(.53)"/>
+        <use href="#grove" transform="translate(400 218) scale(.85)"/>
+        <use href="#grove" transform="translate(432 190) scale(1.45)"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path stroke="#fff2c8" stroke-width="2" d="M210 268h76m-25 6h43m-116 10h58m-22 6h62m-17 7h47m-120 12h41m20 7h29m-64 11h49m-37 13h14m25 17h28"/>
+        <path stroke="#d4f1e7" opacity=".64" d="M91 279h69m15-11h22m127 6h58m-89 15h67m-284 8h45m190 9h75m-271 9h46m94 28h72m-178 35h52m5 17h22m55-14h43m-89 41h88"/>
+        <path stroke="#364d5b" stroke-width="1.8" d="M174 168q6-1 10 4 3-7 10-9m1 17q4-1 7 2 2-5 7-6m-44 5q4 0 6 3 2-4 6-5"/>
+      </g>
+      <g transform="translate(242 301)">
+        <path fill="#195063" opacity=".45" d="M-16 2h33l-8 3-6 1 6 2-14 1 4 2-5 3-8-5 8-3z"/>
+        <path fill="#123447" d="M-22-6h44l-6 6h-30zM0-46h1.5v41H0z"/>
+        <path fill="#fff8df" d="M-2-44v36h-16q13-16 16-36z"/>
+        <path fill="#ed7651" d="M4-36 18-8H4z"/>
+      </g>
+      <g fill="#102f41">
+        <path d="M0 276l43 9 40 33 41 14 28 37 32 16 19 27H0zm480 33-49 11-17 31-53 22-45 47-48 12-22 18h234z"/>
+        <use href="#grove" transform="translate(0 209) scale(2.9)"/>
+        <use href="#grove" transform="translate(88 291) scale(1.3)"/>
+        <use href="#grove" transform="translate(369 310) scale(1.55)"/>
+        <use href="#grove" transform="translate(420 233) scale(2.6)"/>
+        <use href="#grove" transform="translate(128 337) scale(1.3)"/>
+        <use href="#grove" transform="translate(314 345) scale(1.65)"/>
+      </g>
+      <path fill="#0b2637" d="M0 317l64 48 53 31 28 33 31 11 19 17 48 23H0zm480 41-65 33-48 43-31 9-41 37h185z"/>
+      <path stroke="#97d2d4" stroke-linecap="round" opacity=".55" d="M170 415h40m10 13h16m34 25h52m-119 6h45"/>
+    </svg>
+  </div>
+  <form method="post" action="${LOGIN}" aria-labelledby="heading">
+    <h1 id="heading">Sign in</h1>
+    <p class="site" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+      </svg>
+      <bdi id="host" dir="ltr"></bdi>
+    </p>
     <div class="field">
-      <input required id="user" name="user" placeholder=" " maxlength="128" autocomplete="username"
-        autocapitalize="none" spellcheck="false" enterkeyhint="next">
       <label for="user">Username</label>
+      <div class="control">
+        <input required id="user" name="user" maxlength="128" autocomplete="username"
+          autocapitalize="none" spellcheck="false" enterkeyhint="next">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+        </svg>
+      </div>
     </div>
     <div class="field">
-      <input required id="password" name="password" type="password" placeholder=" " maxlength="256"
-        autocomplete="current-password" enterkeyhint="go">
       <label for="password">Password</label>
-      <button hidden id="reveal" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S5.5 5.5 12 5.5 22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
-          <circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4 20 20"/></svg>
-      </button>
+      <div class="control">
+        <input required id="password" name="password" type="password" maxlength="256"
+          autocomplete="current-password" enterkeyhint="go">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+        </svg>
+        <button hidden id="reveal" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M2 12S5.5 5.5 12 5.5 22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4 20 20"/>
+          </svg>
+        </button>
+      </div>
     </div>
     ${error ? '<p role="alert">' + error + '</p>' : ''}
-    <button class="go" type="submit">Continue<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button class="go" type="submit">
+      Continue
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
   </form>
 </main>
 <script nonce="${nonce}">
+  const host = document.getElementById("host");
+  host.textContent = location.hostname;
+  host.parentElement.hidden = !host.textContent;
+
   const toggle = document.getElementById("reveal");
   const field = document.getElementById("password");
   toggle.hidden = false;
