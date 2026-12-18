@@ -1,3 +1,32 @@
+const L_BUTTON_URL = ''; // Paste the full destination URL between the quotes.
+
+function resultDestination() {
+  try {
+    const url = new URL(L_BUTTON_URL.trim());
+    if (url.protocol === 'https:' || url.protocol === 'http:') return url;
+  } catch {
+    // Keep L inactive until a valid URL is configured.
+  }
+  return null;
+}
+
+function warmResultPage(url) {
+  if (document.head.querySelector('link[data-l-prefetch]')) return;
+  if (url.origin !== location.origin) {
+    const connection = document.createElement('link');
+    connection.rel = 'preconnect';
+    connection.href = url.origin;
+    document.head.append(connection);
+  }
+  const hint = document.createElement('link');
+  hint.dataset.lPrefetch = '';
+  hint.rel = 'prefetch';
+  hint.as = 'document';
+  hint.referrerPolicy = 'no-referrer';
+  hint.href = url.href;
+  document.head.append(hint);
+}
+
 // Start downloading and decoding each pair before it is needed.
 function prepareImages(...images) {
   return Promise.all(images.map((img) => {
@@ -65,12 +94,32 @@ function createArtwork(baseUrl) {
   const stack = document.createElement('div');
   stack.style.cssText = 'position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%;';
   page.style.cssText = 'display: block; width: 100%; height: auto; object-fit: contain;';
-  badge.style.cssText = `
-    position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%);
-    width: auto; height: auto; max-height: calc(100% - 15px); object-fit: contain;
-    object-position: center bottom;
+  // Reuse CL's responsive button size relative to PPP instead of using L's pixel width.
+  const link = document.createElement('a');
+  link.className = 'collect-button';
+  link.setAttribute('aria-label', 'Continue');
+  link.style.cssText = `
+    position: absolute; inset: auto auto 15px 50%; transform: translateX(-50%);
+    display: block; margin: 0; padding: 0; border: 0; pointer-events: auto;
+    max-height: calc(100% - 15px); touch-action: manipulation;
   `;
-  stack.append(page, badge);
+  badge.style.cssText = `
+    display: block; width: 100%; height: 100%; object-fit: contain;
+    object-position: center bottom; pointer-events: none;
+  `;
+  const destination = resultDestination();
+  if (destination) {
+    link.href = destination.href;
+    link.target = '_self';
+    link.referrerPolicy = 'no-referrer';
+    link.style.cursor = 'pointer';
+    warmResultPage(destination);
+  } else {
+    link.setAttribute('aria-disabled', 'true');
+    link.style.cursor = 'default';
+  }
+  link.append(badge);
+  stack.append(page, link);
   return { layer, ready, result: { stack, page, badge, ready: prepareImages(page, badge) } };
 }
 
@@ -383,10 +432,9 @@ function mountPanelFields(artwork, result) {
   panel.append(clip);
   // Keep PP in the layout as the top-center anchor, even when PPP is a different height.
   function fitResult() {
-    const { stack, page, badge } = result;
+    const { stack, page } = result;
     const room = artwork.getBoundingClientRect().bottom - base.getBoundingClientRect().top;
     stack.style.maxWidth = `${Math.max(0, room) * page.naturalWidth / page.naturalHeight}px`;
-    badge.style.maxWidth = `${Math.min(100, 100 * badge.naturalWidth / page.naturalWidth)}%`;
   }
 
   let transitioning = false;
