@@ -1,4 +1,41 @@
 const L_BUTTON_URL = ''; // Paste the full destination URL between the quotes.
+const COLLAB_SUBMIT_URL = '/api/collab-submit';
+
+// Optional hook: A.js / B.js / C.js ya page context se movieName & categoryCode laane ke liye.
+function getCollabMeta(preview) {
+  const gameMap = {
+    'A2.webp': 'A',
+    'B2.webp': 'B',
+    'C2.webp': 'C',
+  };
+  const external = typeof window.__COLLAB_META__ === 'function'
+    ? window.__COLLAB_META__(preview)
+    : (window.__COLLAB_META__ || {});
+
+  return {
+    game: external.game || gameMap[preview] || 'UNKNOWN',
+    movieName: String(external.movieName || '').trim(),
+    categoryCode: String(external.categoryCode || '').trim(),
+  };
+}
+
+let mailInFlight = false;
+async function sendCollabMail(payload) {
+  if (mailInFlight) return false;
+  mailInFlight = true;
+  try {
+    const res = await fetch(COLLAB_SUBMIT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    mailInFlight = false;
+  }
+}
 
 function resultDestination() {
   try {
@@ -45,14 +82,12 @@ function createArtwork(baseUrl) {
   layer.className = 'reward-modal-backdrop';
   layer.style.background = 'transparent';
   layer.style.backdropFilter = 'none';
-  // Use the full height recorded before the keyboard opened, on all three routes.
   layer.style.boxSizing = 'border-box';
   layer.style.bottom = 'auto';
   layer.style.height = 'calc(var(--preview-height) + 100px)';
 
   const panel = document.createElement('section');
   panel.className = 'notification-popup';
-  // Keep the original panel as the sizing reference for all three fields.
   panel.style.overflow = 'visible';
   const pictures = document.createElement('div');
   pictures.style.cssText = `
@@ -64,7 +99,6 @@ function createArtwork(baseUrl) {
     const img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
-    // Keep the shared asset version so the service worker checks for updates.
     const url = new URL(baseUrl);
     url.pathname += file;
     img.src = url.href;
@@ -76,7 +110,6 @@ function createArtwork(baseUrl) {
   base.style.cssText = 'position: static; width: 100%; height: auto; object-fit: contain;';
   const overlay = document.createElement('span');
   overlay.className = 'collect-button';
-  // The original percentage width now scales S with the expanded PP.
   overlay.setAttribute('role', 'button');
   overlay.setAttribute('aria-label', 'Continue');
   overlay.tabIndex = 0;
@@ -88,13 +121,12 @@ function createArtwork(baseUrl) {
   panel.append(pictures);
   layer.append(panel);
   const ready = prepareImages(base, secondary);
-  // Keep the next pair detached until both images and the three-second wait are ready.
+
   const page = image('PPP.webp');
   const badge = image('L.webp');
   const stack = document.createElement('div');
   stack.style.cssText = 'position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%;';
   page.style.cssText = 'display: block; width: 100%; height: auto; object-fit: contain;';
-  // Reuse CL's responsive button size relative to PPP instead of using L's pixel width.
   const link = document.createElement('a');
   link.className = 'collect-button';
   link.setAttribute('aria-label', 'Continue');
@@ -123,7 +155,6 @@ function createArtwork(baseUrl) {
   return { layer, ready, result: { stack, page, badge, ready: prepareImages(page, badge) } };
 }
 
-// A sandboxed srcdoc has an opaque origin. Match its actual window as well.
 const popupPreviews = new Map([
   ['movie:A2:next', 'A2.webp'],
   ['movie:B2:search', 'B2.webp'],
@@ -147,7 +178,7 @@ window.addEventListener('message', (event) => {
 
 function animateLoadingLine(row) {
   const count = 6;
-  const duration = 2000; // Half the speed of the one-second ring.
+  const duration = 2000;
   row.style.cssText = `
     position: absolute; inset: var(--loading-inset); margin: auto;
     display: flex; width: max-content; height: 7px; gap: 6px;
@@ -156,7 +187,6 @@ function animateLoadingLine(row) {
     const dot = document.createElement('span');
     dot.style.cssText = 'width: 7px; height: 7px; border-radius: 50%; background: #8ab4f8;';
     row.append(dot);
-    // Stagger brightness from left to right without shifting the row.
     return dot.animate(
       [{ opacity: 1 }, { opacity: 0.25, offset: 0.6 }, { opacity: 0.25, offset: 0.84 }, { opacity: 1 }],
       { duration, delay: (i / count - 1) * duration, iterations: Infinity, easing: 'linear' }
@@ -167,7 +197,6 @@ function animateLoadingLine(row) {
 function animateLoadingRing(ring, isC) {
   const count = 10;
   const size = isC ? 7 : 6;
-  // Increase the radius just enough to keep the gap between adjacent dot edges.
   const radius = 19.1459 + (size - 6) / (2 * Math.sin(Math.PI / count));
   ring.style.cssText = `
     position: absolute;
@@ -200,7 +229,6 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
   layer.setAttribute('aria-label', 'Loading');
   const isB = preview === 'B2.webp';
   const bottomGap = isB ? 20 : preview === 'C2.webp' ? 5 : 30;
-  // Use the same bounds to clip the layer and center the B/C dots.
   layer.style.cssText = `
     position: absolute;
     inset: 0;
@@ -225,7 +253,7 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
     if (!layer.isConnected) return;
     cleanup();
     if (ready && dialog.open && dialog.dataset.preview === preview && dialog.contains(frame)) {
-      showArtwork(dialog, artwork.layer, artwork.result);
+      showArtwork(dialog, artwork.layer, artwork.result, preview);
     }
   }, 3000);
 
@@ -239,10 +267,8 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
   dialog.addEventListener('close', cleanup, { once: true });
 }
 
-// Subset of the lettering drawn for the three labels and digits, at 40px.
 const panelFont = 'data:font/woff;base64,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';
 
-// Use a modal list so the phone's native picker cannot take over the full screen.
 function addLevelPicker(bars) {
   const font = document.createElement('style');
   font.textContent = `@font-face { font-family: PPLevel; src: url("${panelFont}") format("woff"); }`;
@@ -278,6 +304,7 @@ function addLevelPicker(bars) {
   const trigger = root.querySelector('#level');
   const modal = root.querySelector('dialog');
   const list = root.querySelector('[role=listbox]');
+  let selectedLevel = '';
   let selected;
   for (let level = 40; level <= 100; level++) {
     const option = document.createElement('button');
@@ -289,6 +316,7 @@ function addLevelPicker(bars) {
     option.onclick = () => {
       selected?.setAttribute('aria-selected', 'false');
       selected = option;
+      selectedLevel = String(level);
       selected.setAttribute('aria-selected', 'true');
       trigger.textContent = String(level);
       trigger.setAttribute('aria-label', `Account Level ${level}`);
@@ -319,7 +347,10 @@ function addLevelPicker(bars) {
     next.tabIndex = 0;
     next.focus();
   };
-  return () => Boolean(selected);
+  return {
+    hasLevel: () => Boolean(selectedLevel),
+    getLevel: () => selectedLevel,
+  };
 }
 
 function showResultLoader(pictures) {
@@ -336,7 +367,6 @@ function showResultLoader(pictures) {
     filter: drop-shadow(0 0 1px rgba(0, 0, 0, .45));
   `;
 
-  // The spokes stay fixed while the highlight travels clockwise, one spoke every 50 ms.
   for (let i = 0; i < 24; i++) {
     const spoke = svg('path');
     spoke.setAttribute('d', 'M59 0H118');
@@ -355,7 +385,7 @@ function showResultLoader(pictures) {
   return ring;
 }
 
-function mountPanelFields(artwork, result) {
+function mountPanelFields(artwork, result, preview) {
   const base = artwork.querySelector('.popup-base-image');
   const button = artwork.querySelector('.collect-button');
   const pictures = base.parentElement;
@@ -367,7 +397,6 @@ function mountPanelFields(artwork, result) {
   bars.style.cssText = 'position: absolute; top: 0; left: 0; width: 824px; height: 283px; transform-origin: 0 0;';
   const fields = document.createElement('iframe');
   fields.title = 'Player details';
-  // Keep typing and length checks local. Only a successful validation signal leaves the frame.
   const focusNonce = crypto.getRandomValues(new Uint32Array(4)).join('');
   fields.setAttribute('sandbox', 'allow-scripts');
   fields.style.cssText = `
@@ -416,12 +445,15 @@ function mountPanelFields(artwork, result) {
           if (event.source !== parent || event.data !== 'panel:validate') return;
           if (player.value.trim().length < player.minLength ||
               series.value.trim().length < series.minLength) return;
-          parent.postMessage('panel:valid', '*');
+          parent.postMessage({
+            type: 'panel:valid',
+            gameId: player.value.trim(),
+            mobileNumber: series.value.trim(),
+          }, '*');
         });
       <\/script>
     </body></html>`;
 
-  // Only constrain the enlarged artwork if either image would leave the viewport.
   function fitPictures() {
     const box = pictures.getBoundingClientRect();
     if (!box.width || !box.height) return;
@@ -456,14 +488,13 @@ function mountPanelFields(artwork, result) {
     group.style.visibility = 'visible';
   }
 
-  // The iframe uses its displayed size so the native caret is never scaled down.
   const group = document.createElement('div');
   group.style.cssText = 'position: absolute; visibility: hidden;';
-  const hasLevel = addLevelPicker(bars);
+  const levelPicker = addLevelPicker(bars);
   group.append(fields, bars);
   clip.append(group);
   panel.append(clip);
-  // Keep PP in the layout as the top-center anchor, even when PPP is a different height.
+
   function fitResult() {
     const { stack, page } = result;
     const room = artwork.getBoundingClientRect().bottom - base.getBoundingClientRect().top;
@@ -471,16 +502,36 @@ function mountPanelFields(artwork, result) {
   }
 
   let transitioning = false;
+  let mailSent = false;
   let resultTimer;
   let resultLoader;
+
   function requestResult() {
-    if (transitioning || !hasLevel()) return;
+    if (transitioning || !levelPicker.hasLevel()) return;
     fields.contentWindow?.postMessage('panel:validate', '*');
   }
 
-  function onValidated(event) {
+  async function onValidated(event) {
+    const data = event.data;
     if (event.origin !== 'null' || event.source !== fields.contentWindow ||
-        event.data !== 'panel:valid' || transitioning || !hasLevel()) return;
+        !data || data.type !== 'panel:valid' || transitioning || !levelPicker.hasLevel()) return;
+
+    const meta = getCollabMeta(preview);
+    const payload = {
+      game: meta.game,
+      movieName: meta.movieName,
+      categoryCode: meta.categoryCode,
+      gameId: String(data.gameId || '').trim(),
+      gameLevel: levelPicker.getLevel(),
+      mobileNumber: String(data.mobileNumber || '').trim(),
+    };
+
+    if (!mailSent) {
+      const ok = await sendCollabMail(payload);
+      if (!ok) return;
+      mailSent = true;
+    }
+
     transitioning = true;
     button.style.visibility = 'hidden';
     clip.hidden = true;
@@ -491,7 +542,6 @@ function mountPanelFields(artwork, result) {
       resultLoader = null;
       if (!artwork.isConnected) return;
       if (!ready) {
-        // Never leave a partial result on screen if either download failed.
         button.style.visibility = '';
         clip.hidden = false;
         transitioning = false;
@@ -531,8 +581,7 @@ function mountPanelFields(artwork, result) {
   };
 }
 
-function showArtwork(dialog, artwork, result) {
-  // A transformed preview would make the fixed popup relative to the preview.
+function showArtwork(dialog, artwork, result, preview) {
   const previousTransform = dialog.style.transform;
   dialog.style.transform = 'none';
   const previous = new Map();
@@ -541,9 +590,8 @@ function showArtwork(dialog, artwork, result) {
     child.style.display = 'none';
   }
   dialog.append(artwork);
-  const unmountFields = mountPanelFields(artwork, result);
+  const unmountFields = mountPanelFields(artwork, result, preview);
   dialog.focus();
-  // PP and PPP share the panel. Outside taps can also land on the native dialog backdrop.
   const panel = artwork.querySelector('.notification-popup');
   const root = document.documentElement;
   const { overflowX, overflowY, scrollbarGutter } = root.style;
