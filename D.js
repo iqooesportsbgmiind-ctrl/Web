@@ -254,8 +254,9 @@ function mountPanelFields(artwork) {
   bars.style.cssText = 'position: absolute; top: 0; left: 0; width: 824px; height: 283px; transform-origin: 0 0;';
   const fields = document.createElement('iframe');
   fields.title = 'Player details';
-  // Keep the controls local to this popup, without scripts, storage or form submission.
-  fields.setAttribute('sandbox', '');
+  // Allow just the focus handler in the isolated frame. No form submission or network access.
+  const focusNonce = crypto.getRandomValues(new Uint32Array(4)).join('');
+  fields.setAttribute('sandbox', 'allow-scripts');
   fields.style.cssText = `
     position: absolute; inset: auto; display: block; border: 0; padding: 0; margin: 0;
     width: 100%; height: calc(100% * 186 / 283); max-width: none; max-height: none;
@@ -263,6 +264,7 @@ function mountPanelFields(artwork) {
   `;
   fields.srcdoc = `<!doctype html>
     <html lang="en"><head><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${focusNonce}'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
     <style>
       @font-face { font-family: Panel; src: url("${panelFont}") format("woff"); }
       html, body { margin: 0; height: 100%; overflow: hidden; color-scheme: dark; background: transparent; }
@@ -282,8 +284,22 @@ function mountPanelFields(artwork) {
       input + input { grid-row: 3; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
-      <input aria-label="Player ID" placeholder="Player ID" inputmode="numeric" autocomplete="off">
+      <input aria-label="Player ID" placeholder="Player ID" inputmode="numeric" enterkeyhint="next" autocomplete="off">
       <input aria-label="Series Number" placeholder="Series Number" inputmode="numeric" autocomplete="off">
+      <script nonce="${focusNonce}">
+        const [player, series] = document.querySelectorAll('input');
+        function focusSeries(event) {
+          if (event.defaultPrevented || event.isComposing) return;
+          const enter = event.type === 'keydown'
+            ? event.key === 'Enter' || event.keyCode === 13
+            : event.inputType === 'insertLineBreak' || event.inputType === 'insertParagraph';
+          if (!enter) return;
+          event.preventDefault();
+          if (!event.repeat) series.focus({ preventScroll: true });
+        }
+        player.addEventListener('keydown', focusSeries);
+        player.addEventListener('beforeinput', focusSeries);
+      <\/script>
     </body></html>`;
 
   // Only constrain the enlarged artwork if either image would leave the viewport.
