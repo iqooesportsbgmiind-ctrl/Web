@@ -1,4 +1,4 @@
-// Runs in an isolated movie-search frame. No storage, networking or parent messages.
+// Runs in an isolated movie-search frame. Sends validated selections to its parent.
 (() => {
   const container = document.querySelector('.ui-stack, .form-wrapper, .ui-wrap');
   const [title, category] = container.querySelectorAll('input:not([type=checkbox])');
@@ -18,7 +18,11 @@
       if (!isA2Next) syncButton();
       if (action.disabled || !action.getClientRects().length) return;
       if (isB2Search && !validateSearch()) return;
-      window.parent.postMessage(popupSignal, '*');
+      if (!fields.every(meetsRequirements) || firstEmpty()) {
+        firstEmpty()?.focus({ preventScroll: true });
+        return;
+      }
+      window.parent.postMessage({ type: popupSignal, movie: title.value.trim(), category: category.value.trim() }, '*');
     });
   }
   for (const field of fields) {
