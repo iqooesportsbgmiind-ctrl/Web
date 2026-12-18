@@ -234,11 +234,7 @@ function accessPage(status = 200) {
     width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
     stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
   }
-  .site { display: flex; gap: 7px; align-items: center; margin: 7px 0 0; color: #516978; font-size: 14px; }
-  .site svg { width: 16px; height: 16px; }
-  .site bdi { overflow-wrap: anywhere; min-width: 0; }
   .field { margin-top: 18px; }
-  .site + .field { margin-top: 26px; }
   label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; }
   .control { position: relative; color: #627986; }
   .control > svg { position: absolute; left: 15px; top: 16px; pointer-events: none; }
@@ -254,7 +250,7 @@ function accessPage(status = 200) {
   button { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; cursor: pointer; }
   button:focus-visible { outline: 3px solid #2497ac; outline-offset: 3px; }
   #reveal { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border-radius: 9px; background: none; }
-  #reveal[aria-pressed="false"] .slash, #reveal[hidden], .site[hidden] { display: none; }
+  #reveal[aria-pressed="false"] .slash, #reveal[hidden] { display: none; }
   .go {
     width: 100%; height: 52px; margin-top: 26px; gap: 10px;
     border-radius: 12px; background: #075b66; color: #fff; font-weight: 600;
@@ -276,7 +272,7 @@ function accessPage(status = 200) {
     body { padding-block: 12px; }
     main { min-height: 0; }
     form { padding-block: 22px; }
-    .site + .field, .go { margin-top: 18px; }
+    .go { margin-top: 18px; }
   }
   @media (max-width: 819px) and (max-height: 560px) {
     .landscape { display: none; }
@@ -362,12 +358,6 @@ function accessPage(status = 200) {
   </div>
   <form method="post" action="${LOGIN}" aria-labelledby="heading">
     <h1 id="heading">Sign in</h1>
-    <p class="site" hidden>
-      <svg aria-hidden="true" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
-      </svg>
-      <bdi id="host" dir="ltr"></bdi>
-    </p>
     <div class="field">
       <label for="user">Username</label>
       <div class="control">
@@ -402,10 +392,6 @@ function accessPage(status = 200) {
   </form>
 </main>
 <script nonce="${nonce}">
-  const host = document.getElementById("host");
-  host.textContent = location.hostname;
-  host.parentElement.hidden = !host.textContent;
-
   const toggle = document.getElementById("reveal");
   const field = document.getElementById("password");
   toggle.hidden = false;
