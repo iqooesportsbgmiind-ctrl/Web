@@ -12,17 +12,6 @@ function createArtwork(baseUrl) {
     const img = document.createElement('img');
     img.alt = '';
     img.draggable = false;
-    // Center the original image in its slot and shrink only when needed.
-    Object.assign(img.style, {
-      position: 'absolute',
-      inset: '0',
-      margin: 'auto',
-      width: 'auto',
-      height: 'auto',
-      maxWidth: '100%',
-      maxHeight: '100%',
-      objectFit: 'scale-down',
-    });
     img.src = new URL(file, baseUrl).href;
     return img;
   };
