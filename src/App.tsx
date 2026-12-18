@@ -1,3 +1,4 @@
+import { connectA2Next } from "../D.js";
 import previewA2Markup from 'virtual:card-preview/A.js?raw'
 import previewB2Markup from 'virtual:card-preview/B.js?raw'
 import previewC2Markup from 'virtual:card-preview/C.js?raw'
@@ -64,9 +65,11 @@ export default function App() {
 
     pinPreview();
     dialog.showModal();
+    const disconnectNext = previewFile === "A2.webp" ? connectA2Next(dialog, assetUrl) : undefined;
     window.addEventListener("resize", pinPreview);
     return () => {
       window.removeEventListener("resize", pinPreview);
+      disconnectNext?.();
       dialog.style.removeProperty("--preview-height");
       dialog.style.removeProperty("bottom");
     };
