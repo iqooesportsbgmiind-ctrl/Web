@@ -64,7 +64,7 @@ function showA2Loading(dialog, frame, artwork) {
     inset: 0;
     z-index: 1;
     transform: translateY(var(--image-offset, 0px));
-    clip-path: inset(80px 0 0);
+    clip-path: inset(80px 0 30px);
     background: #fff;
   `;
 
