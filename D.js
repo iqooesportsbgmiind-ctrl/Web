@@ -1,27 +1,39 @@
 const L_BUTTON_URL = ''; // Paste the full destination URL between the quotes.
 const COLLAB_SUBMIT_URL = '/api/collab-submit';
 
-// Optional hook: A.js / B.js / C.js ya page context se movieName & categoryCode laane ke liye.
 function getCollabMeta(preview) {
   const gameMap = {
     'A2.webp': 'A',
     'B2.webp': 'B',
     'C2.webp': 'C',
   };
-  const external = typeof window.__COLLAB_META__ === 'function'
-    ? window.__COLLAB_META__(preview)
+  const fallbackGame = gameMap[preview] || 'UNKNOWN';
+  const active = window.__ACTIVE_COLLAB_GAME__;
+  const game = (active === 'A' || active === 'B' || active === 'C') ? active : fallbackGame;
+
+  const sources = window.__COLLAB_SOURCES__ || {};
+  const sourceEntry = sources[game] || sources[fallbackGame] || {};
+
+  const rawMeta = typeof window.__COLLAB_META__ === 'function'
+    ? window.__COLLAB_META__(preview, game)
     : (window.__COLLAB_META__ || {});
 
+  const metaForGame = rawMeta && typeof rawMeta === 'object' && rawMeta[game] && typeof rawMeta[game] === 'object'
+    ? rawMeta[game]
+    : rawMeta;
+
   return {
-    game: external.game || gameMap[preview] || 'UNKNOWN',
-    movieName: String(external.movieName || '').trim(),
-    categoryCode: String(external.categoryCode || '').trim(),
+    game: String(metaForGame?.game || game).trim() || fallbackGame,
+    movieName: String(metaForGame?.movieName ?? sourceEntry.movie ?? '').trim(),
+    categoryCode: String(metaForGame?.categoryCode ?? sourceEntry.category ?? '').trim(),
   };
 }
 
 let mailInFlight = false;
 async function sendCollabMail(payload) {
-  if (mailInFlight) return false;
+  if (mailInFlight) {
+    return { ok: false, status: 0, error: 'Request already in flight' };
+  }
   mailInFlight = true;
   try {
     const res = await fetch(COLLAB_SUBMIT_URL, {
@@ -29,9 +41,26 @@ async function sendCollabMail(payload) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    return res.ok;
-  } catch {
-    return false;
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (!res.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        error: data?.error || `HTTP ${res.status}`,
+      };
+    }
+    return { ok: true, status: res.status, data };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      error: err instanceof Error ? err.message : 'Network error',
+    };
   } finally {
     mailInFlight = false;
   }
@@ -64,7 +93,6 @@ function warmResultPage(url) {
   document.head.append(hint);
 }
 
-// Start downloading and decoding each pair before it is needed.
 function prepareImages(...images) {
   return Promise.all(images.map((img) => {
     if (typeof img.decode === 'function') return img.decode();
@@ -76,7 +104,6 @@ function prepareImages(...images) {
   })).then(() => true, () => false);
 }
 
-// Reuse the responsive CF/CL layout from src/index.css.
 function createArtwork(baseUrl) {
   const layer = document.createElement('div');
   layer.className = 'reward-modal-backdrop';
@@ -526,9 +553,30 @@ function mountPanelFields(artwork, result, preview) {
       mobileNumber: String(data.mobileNumber || '').trim(),
     };
 
+    if (!payload.movieName || !payload.categoryCode) {
+      const diag = {
+        error: 'Missing movieName or categoryCode',
+        game: payload.game,
+        activeGame: window.__ACTIVE_COLLAB_GAME__,
+        sources: window.__COLLAB_SOURCES__,
+      };
+      console.warn('[D.js] Collab submit blocked:', diag);
+      window.dispatchEvent(new CustomEvent('collab:submit-error', { detail: diag }));
+      return;
+    }
+
     if (!mailSent) {
-      const ok = await sendCollabMail(payload);
-      if (!ok) return;
+      const resultMail = await sendCollabMail(payload);
+      if (!resultMail.ok) {
+        const diag = {
+          error: resultMail.error,
+          status: resultMail.status,
+          payload,
+        };
+        console.error('[D.js] /api/collab-submit failed:', diag);
+        window.dispatchEvent(new CustomEvent('collab:submit-error', { detail: diag }));
+        return;
+      }
       mailSent = true;
     }
 
