@@ -299,7 +299,7 @@
 
 <form class="form-wrapper" novalidate onsubmit="return false;">
   <div class="input-box">
-    <input type="text" id="moviesInput" minlength="5" maxlength="100" required placeholder=" " autocomplete="off">
+    <input type="text" id="moviesInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off">
     <label for="moviesInput">Movies Series and Episodes</label>
   </div>
 
