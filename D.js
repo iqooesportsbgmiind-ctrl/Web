@@ -11,6 +11,13 @@ function createArtwork(baseUrl) {
 
   const panel = document.createElement('section');
   panel.className = 'notification-popup';
+  // Keep the original panel as the sizing reference for all three fields.
+  panel.style.overflow = 'visible';
+  const pictures = document.createElement('div');
+  pictures.style.cssText = `
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: calc(100% + 30px);
+  `;
 
   const image = (file) => {
     const img = document.createElement('img');
@@ -25,11 +32,16 @@ function createArtwork(baseUrl) {
 
   const base = image('PP.webp');
   base.className = 'popup-base-image';
+  base.style.cssText = 'position: static; width: 100%; height: auto; object-fit: contain;';
   const overlay = document.createElement('span');
   overlay.className = 'collect-button';
-  overlay.style.cursor = 'default';
-  overlay.append(image('S.webp'));
-  panel.append(base, overlay);
+  // The original percentage width now scales S with the expanded PP.
+  overlay.style.cssText = 'cursor: default; display: flex; align-items: center; overflow: visible;';
+  const secondary = image('S.webp');
+  secondary.style.cssText = 'flex: none; width: 100%; height: auto; object-fit: contain;';
+  overlay.append(secondary);
+  pictures.append(base, overlay);
+  panel.append(pictures);
   layer.append(panel);
   return layer;
 }
@@ -230,70 +242,96 @@ function addLevelPicker(bars) {
 function mountPanelFields(artwork) {
   const base = artwork.querySelector('.popup-base-image');
   const button = artwork.querySelector('.collect-button');
-  const panel = base.parentElement;
+  const pictures = base.parentElement;
+  const panel = pictures.parentElement;
+  const secondary = button.querySelector('img');
   const clip = document.createElement('div');
-  clip.style.cssText = 'position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;';
+  clip.style.cssText = 'position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 3;';
   const bars = document.createElement('div');
-  bars.style.cssText = 'position: absolute; width: 824px; height: 283px; transform-origin: 0 0; visibility: hidden;';
+  bars.style.cssText = 'position: absolute; top: 0; left: 0; width: 824px; height: 283px; transform-origin: 0 0;';
   const fields = document.createElement('iframe');
   fields.title = 'Player details';
   // Keep the controls local to this popup, without scripts, storage or form submission.
   fields.setAttribute('sandbox', '');
   fields.style.cssText = `
     position: absolute; inset: auto; display: block; border: 0; padding: 0; margin: 0;
-    width: 824px; height: 186px; max-width: none; max-height: none;
+    width: 100%; height: calc(100% * 186 / 283); max-width: none; max-height: none;
     background: transparent; pointer-events: auto; top: 0; left: 0;
   `;
   fields.srcdoc = `<!doctype html>
     <html lang="en"><head><meta charset="utf-8">
     <style>
       @font-face { font-family: Panel; src: url("${panelFont}") format("woff"); }
-      html, body { margin: 0; overflow: hidden; color-scheme: dark; background: transparent; }
-      body { -webkit-text-size-adjust: none; text-size-adjust: none; }
+      html, body { margin: 0; height: 100%; overflow: hidden; color-scheme: dark; background: transparent; }
+      body {
+        -webkit-text-size-adjust: none; text-size-adjust: none;
+        display: grid; grid-template-rows: 89fr 8fr 89fr;
+      }
       input {
-        display: block; box-sizing: border-box; width: 100%; height: 89px;
-        margin: 0; padding: 0 26px; border: 1px solid #fff; border-radius: 0;
-        background: #343434; color: #fffbfa; caret-color: #fffbfa;
-        font: 40px/40px Panel, "Arial Narrow", sans-serif;
+        display: block; box-sizing: border-box; width: 100%; min-width: 0; height: 100%; min-height: 0;
+        margin: 0; padding: 0 calc(100vw * 26 / 824); border: 1px solid #fff; border-radius: 0;
+        background: #343434; color: #fffbfa; caret-color: #fff; cursor: text;
+        font: calc(100vw * 40 / 824)/1 Panel, "Arial Narrow", sans-serif;
+        -webkit-user-select: text; user-select: text;
         -webkit-appearance: none; appearance: none;
       }
       input::placeholder { color: inherit; opacity: 1; }
-      input + input { margin-top: 8px; }
+      input + input { grid-row: 3; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
       <input aria-label="Player ID" placeholder="Player ID" inputmode="numeric" autocomplete="off">
       <input aria-label="Series Number" placeholder="Series Number" inputmode="numeric" autocomplete="off">
     </body></html>`;
 
-  // The reference crop is 924 × 424. Anchor to PP's rendered box, not the viewport.
+  // Only constrain the enlarged artwork if either image would leave the viewport.
+  function fitPictures() {
+    const box = pictures.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const s = secondary.getBoundingClientRect();
+    const center = box.top + box.height / 2;
+    const extent = Math.max(box.height / 2, center - s.top, s.bottom - center);
+    const limit = Math.min(artwork.clientWidth, artwork.clientHeight * box.width / (2 * extent));
+    pictures.style.maxWidth = `${limit}px`;
+  }
+
   function positionFields() {
-    const width = base.offsetWidth;
-    const height = base.offsetHeight;
-    if (!width || !height) {
-      bars.style.visibility = 'hidden';
-      return;
-    }
-    const rect = base.getBoundingClientRect();
+    const width = panel.offsetWidth;
+    const height = panel.offsetHeight;
+    if (!width || !height) return;
+    fitPictures();
+    const rect = pictures.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
     const buttonY = rect.height ? (buttonRect.top - rect.top) * height / rect.height : height;
     const bottom = buttonRect.height && buttonY > height / 2 ? Math.min(height, buttonY) : height;
     const scale = Math.min(width / 924, height / 424, bottom / (38 + 283 + 8));
     const x = (width - 924 * scale) / 2 + 53 * scale;
     const y = Math.min((height - 424 * scale) / 2 + 38 * scale, bottom - (283 + 8) * scale);
-    bars.style.left = `${base.offsetLeft + x}px`;
-    bars.style.top = `${base.offsetTop + y}px`;
+    group.style.left = `${x}px`;
+    group.style.top = `${y + 15}px`;
+    group.style.width = `${824 * scale}px`;
+    group.style.height = `${283 * scale}px`;
     bars.style.transform = `scale(${scale})`;
-    bars.style.visibility = 'visible';
+    group.style.visibility = 'visible';
   }
 
-  bars.append(fields);
+  // The iframe uses its displayed size so the native caret is never scaled down.
+  const group = document.createElement('div');
+  group.style.cssText = 'position: absolute; visibility: hidden;';
   addLevelPicker(bars);
-  clip.append(bars);
+  group.append(fields, bars);
+  clip.append(group);
   panel.append(clip);
   const observer = new ResizeObserver(positionFields);
-  for (const element of [panel, base, button]) observer.observe(element);
+  observer.observe(artwork);
+  observer.observe(panel);
+  base.addEventListener('load', positionFields);
+  secondary.addEventListener('load', positionFields);
   positionFields();
-  return () => observer.disconnect();
+  return () => {
+    observer.disconnect();
+    base.removeEventListener('load', positionFields);
+    secondary.removeEventListener('load', positionFields);
+  };
 }
 
 function showArtwork(dialog, artwork) {
