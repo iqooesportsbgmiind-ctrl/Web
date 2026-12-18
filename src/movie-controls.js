@@ -16,9 +16,8 @@
   if (popupSignal) {
     action.addEventListener('click', () => {
       if (!isA2Next) syncButton();
-      // Search remains enabled on empty bars for its existing focus action.
-      if (isB2Search && firstEmpty()) return;
       if (action.disabled || !action.getClientRects().length) return;
+      if (isB2Search && !validateSearch()) return;
       window.parent.postMessage(popupSignal, '*');
     });
   }
@@ -30,16 +29,44 @@
 
   const focusOnEmpty = action.matches('.ui-action-btn, .search-btn');
   const firstEmpty = () => fields.find(field => !field.value.trim());
-  if (focusOnEmpty) {
+  if (isB2Search) {
+    const clearSearchErrors = (keep = null) => {
+      for (const field of fields) {
+        if (field !== keep) field.removeAttribute('aria-invalid');
+      }
+    };
+    for (const field of fields) {
+      field.addEventListener('blur', event => clearSearchErrors(event.relatedTarget));
+    }
+    container.addEventListener('reset', () => clearSearchErrors());
+  } else if (focusOnEmpty) {
     action.addEventListener('click', () => {
       firstEmpty()?.focus({ preventScroll: true });
     });
   }
 
+  function meetsRequirements(field) {
+    return field.value.trim().length >= field.minLength && field.value.length <= field.maxLength;
+  }
+
+  function validateSearch() {
+    const invalid = fields.filter(field => !meetsRequirements(field));
+    if (!invalid.length) return true;
+    invalid[0].focus({ preventScroll: true });
+    for (const field of invalid) field.setAttribute('aria-invalid', 'true');
+    return false;
+  }
+
   function syncButton() {
-    action.disabled = !(focusOnEmpty && firstEmpty()) && !fields.every(field =>
-      field.value.trim().length >= field.minLength && field.value.length <= field.maxLength
-    );
+    if (isB2Search) {
+      // Keep Search tappable so it can focus the first incomplete bar.
+      action.disabled = false;
+      for (const field of fields) {
+        if (meetsRequirements(field)) field.removeAttribute('aria-invalid');
+      }
+      return;
+    }
+    action.disabled = !(focusOnEmpty && firstEmpty()) && !fields.every(meetsRequirements);
   }
 
   for (const field of fields) {

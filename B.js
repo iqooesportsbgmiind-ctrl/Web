@@ -74,6 +74,10 @@
     border: 1.2px solid #1c1e21;
   }
 
+  .input-box:has(> input[aria-invalid="true"]) {
+    border: 1.2px solid #E64C3C;
+  }
+
   .input-box input {
     width: 100%;
     height: 100%;
