@@ -269,11 +269,11 @@
   }
 
   .ui-input[aria-invalid="true"] ~ .ui-outline {
-    border-color: #F28B82;
+    border-color: #E64C3C;
   }
 
   .ui-input[aria-invalid="true"] ~ .ui-label {
-    color: #F28B82;
+    color: #E64C3C;
   }
 
   .ui-stack > .ui-category-actions {
