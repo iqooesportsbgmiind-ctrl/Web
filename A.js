@@ -18,7 +18,7 @@
     <div class="ui-field">
       <input
         type="text"
-        id="fieldSecond" minlength="6" maxlength="100" required
+        id="fieldSecond" minlength="8" maxlength="100" required
         class="ui-input"
         placeholder=" "
         spellcheck="false"
