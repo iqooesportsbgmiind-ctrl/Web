@@ -441,18 +441,19 @@
     window.addEventListener("resize", alignPanel);
     window.visualViewport?.addEventListener("resize", alignPanel);
   })();
-</script>
 
-</body>
-</html>
 
 
 window.__COLLAB_SOURCES__ = window.__COLLAB_SOURCES__ || { A: {}, B: {}, C: {} };
 
-export function setCollabInput(game, movie, category) {
+function setCollabInput(game, movie, category) {
   window.__ACTIVE_COLLAB_GAME__ = game;
   window.__COLLAB_SOURCES__[game] = {
     movie: String(movie ?? '').trim(),
     category: String(category ?? '').trim(),
   };
 }
+</script>
+
+</body>
+</html>
