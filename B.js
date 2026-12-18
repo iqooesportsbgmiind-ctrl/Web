@@ -308,7 +308,7 @@
   </div>
 
   <div class="input-box">
-    <input type="text" id="categoryInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off">
+    <input type="text" id="categoryInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off" oninput="const category = this.value;">
     <label for="categoryInput">Cetogery</label>
     <span class="category-eye">
       <input type="checkbox" id="toggleEyeBtn" aria-label="Hide category" aria-controls="categoryInput" autocomplete="off">
