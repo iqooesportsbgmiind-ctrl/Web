@@ -25,19 +25,26 @@ function isInstagramRequest(request) {
 }
 
 function forbiddenErrorPage() {
+  const nonce = crypto.randomUUID();
   const headers = {
     ...noStore,
     "Content-Type": "text/html; charset=utf-8",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Content-Security-Policy": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    "Content-Security-Policy": `default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'nonce-${nonce}'`
   };
   return new Response(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=980">
 <title>403 Forbidden</title>
+<style nonce="${nonce}">
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 8px; color: #000; background: #fff; font: 16px/1.16 "Noto Serif", serif; }
+  h1 { font-size: 2em; margin: .67em 0; }
+  p { margin: 1em 0; }
+</style>
 </head>
 <body>
 <h1>Forbidden</h1>
