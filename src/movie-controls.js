@@ -5,11 +5,18 @@
   const fields = [title, category];
   const action = container.querySelector('.ui-action-btn, .search-btn, #mainBtn');
   action.type = 'button';
-  // Card markup is sanitized. Bind A2's Next action in the allowed frame script.
-  if (action.hasAttribute('data-a2-next')) {
+  // Register popup taps in the allowed script because card markup is sanitized.
+  const isB2Search = action.classList.contains('search-btn');
+  if (isB2Search || action.hasAttribute('data-a2-next')) {
     action.addEventListener('click', () => {
+      if (isB2Search) {
+        // An empty bar keeps Search enabled for the existing focus action.
+        syncButton();
+        if (firstEmpty()) return;
+      }
       if (action.disabled || !action.getClientRects().length) return;
-      window.parent.postMessage('movie:A2:next', '*');
+      const signal = isB2Search ? 'movie:B2:search' : 'movie:A2:next';
+      window.parent.postMessage(signal, '*');
     });
   }
   for (const field of fields) {

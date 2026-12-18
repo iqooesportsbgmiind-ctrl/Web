@@ -28,11 +28,17 @@ function createArtwork(baseUrl) {
 }
 
 // A sandboxed srcdoc has an opaque origin. Match its actual window as well.
+const popupPreviews = new Map([
+  ['movie:A2:next', 'A2.webp'],
+  ['movie:B2:search', 'B2.webp'],
+]);
+
 window.addEventListener('message', (event) => {
-  if (event.data !== 'movie:A2:next' || event.origin !== 'null' || !event.source) return;
+  const preview = popupPreviews.get(event.data);
+  if (!preview || event.origin !== 'null' || !event.source) return;
 
   const dialog = document.querySelector(
-    'dialog.lg-image-preview[open][data-preview="A2.webp"][data-artwork-base]'
+    `dialog.lg-image-preview[open][data-preview="${preview}"][data-artwork-base]`
   );
   if (!dialog || dialog.querySelector('iframe')?.contentWindow !== event.source ||
       dialog.querySelector('.reward-modal-backdrop')) return;
