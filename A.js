@@ -325,6 +325,7 @@
 
   /* Keep the explicit second line. Only narrow the long text when needed. */
   .ui-category-error > .ui-error-multiline {
+    translate: 0 2px;
     transform-origin: left center;
     transform: scaleX(.85);
     transform: scaleX(min(1, tan(atan2(100cqi - 20px, 27.06em))));
