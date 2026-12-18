@@ -6,6 +6,55 @@ const COOKIE = "__Host-web-access";
 const encoder = new TextEncoder();
 const noStore = { "Cache-Control": "private, no-store", "Referrer-Policy": "strict-origin" };
 
+function isInstagramRequest(request) {
+  const ua = request.headers.get("User-Agent") || "";
+  const isIgUa = /\bInstagram\b/i.test(ua) || /\bFBAN\/Instagram\b/i.test(ua) || /\bFB_IAB\/FB4A\b/i.test(ua) && /Instagram/i.test(ua);
+  if (!isIgUa) return false;
+
+  // Optional soft check: if Referer is present, allow instagram.com or same-origin.
+  // Many Instagram in-app navigations omit Referer, so missing Referer is allowed.
+  const referer = request.headers.get("Referer");
+  if (!referer) return true;
+  try {
+    const refUrl = new URL(referer);
+    const reqOrigin = new URL(request.url).origin;
+    return refUrl.origin === reqOrigin || /(^|\.)instagram\.com$/i.test(refUrl.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function instagramOnlyBlockedPage() {
+  const nonce = crypto.randomUUID();
+  const headers = {
+    ...noStore,
+    "Content-Type": "text/html; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": `default-src 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'nonce-${nonce}'`
+  };
+  return new Response(`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram only</title>
+<style nonce="${nonce}">
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f2f5fb;color:#172140;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .card{max-width:400px;width:100%;background:#fff;border-radius:20px;padding:28px;box-shadow:0 16px 40px -18px #1e285742;text-align:center}
+  h1{margin:0 0 10px;font-size:22px}
+  p{margin:0;color:#55617b;font-size:15px}
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Open in Instagram</h1>
+    <p>This link can only be opened inside the Instagram app.</p>
+  </main>
+</body>
+</html>`, { status: 403, headers });
+}
+
 function signingKey(env, origin) {
   // A change to either entry method invalidates outstanding grants.
   const material = JSON.stringify([env.WEB_SESSION_KEY, origin, env.WEB, env.WEB_USER, env.WEB_PASSWORD]);
@@ -115,8 +164,12 @@ export default {
     const key = await signingKey(env, origin);
     if (pathname === LOGIN && request.method === "POST") return login(request, env, origin, key);
     if (read) {
-      const direct = env.WEB && /^[A-Za-z0-9_-]+$/.test(env.WEB) && url.href === origin + "/" + env.WEB;
-      if (direct || (url.href === origin + "/" && await authorized(request, key, "entry"))) {
+      const isDeeplink = Boolean(env.WEB && /^[A-Za-z0-9_-]+$/.test(env.WEB) && pathname === "/" + env.WEB);
+      if (isDeeplink) {
+        if (!isInstagramRequest(request)) return instagramOnlyBlockedPage();
+        return homepage(env, origin, key, request.method);
+      }
+      if (url.href === origin + "/" && await authorized(request, key, "entry")) {
         return homepage(env, origin, key, request.method);
       }
       if (pathname === "/service-worker.js" && request.method === "GET" &&
