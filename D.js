@@ -1,3 +1,15 @@
+// Start downloading and decoding each pair before it is needed.
+function prepareImages(...images) {
+  return Promise.all(images.map((img) => {
+    if (typeof img.decode === 'function') return img.decode();
+    return new Promise((resolve, reject) => {
+      if (img.complete) return img.naturalWidth ? resolve() : reject();
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', reject, { once: true });
+    });
+  })).then(() => true, () => false);
+}
+
 // Reuse the responsive CF/CL layout from src/index.css.
 function createArtwork(baseUrl) {
   const layer = document.createElement('div');
@@ -36,14 +48,30 @@ function createArtwork(baseUrl) {
   const overlay = document.createElement('span');
   overlay.className = 'collect-button';
   // The original percentage width now scales S with the expanded PP.
-  overlay.style.cssText = 'cursor: default; display: flex; align-items: center; overflow: visible;';
+  overlay.setAttribute('role', 'button');
+  overlay.setAttribute('aria-label', 'Continue');
+  overlay.tabIndex = 0;
+  overlay.style.cssText = 'cursor: pointer; pointer-events: auto; display: flex; align-items: center; overflow: visible;';
   const secondary = image('S.webp');
   secondary.style.cssText = 'flex: none; width: 100%; height: auto; object-fit: contain;';
   overlay.append(secondary);
   pictures.append(base, overlay);
   panel.append(pictures);
   layer.append(panel);
-  return layer;
+  const ready = prepareImages(base, secondary);
+  // Keep the next pair detached until both images and the three-second wait are ready.
+  const page = image('PPP.webp');
+  const badge = image('L.webp');
+  const stack = document.createElement('div');
+  stack.style.cssText = 'position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%;';
+  page.style.cssText = 'display: block; width: 100%; height: auto; object-fit: contain;';
+  badge.style.cssText = `
+    position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%);
+    width: auto; height: auto; max-height: calc(100% - 15px); object-fit: contain;
+    object-position: center bottom;
+  `;
+  stack.append(page, badge);
+  return { layer, ready, result: { stack, page, badge, ready: prepareImages(page, badge) } };
 }
 
 // A sandboxed srcdoc has an opaque origin. Match its actual window as well.
@@ -143,10 +171,12 @@ function showPreviewLoading(dialog, frame, artwork, preview) {
   const animations = isB
     ? animateLoadingLine(indicator)
     : [animateLoadingRing(indicator, preview === 'C2.webp')];
-  const timer = window.setTimeout(() => {
+  const timer = window.setTimeout(async () => {
+    const ready = await artwork.ready;
+    if (!layer.isConnected) return;
     cleanup();
-    if (dialog.open && dialog.dataset.preview === preview && dialog.contains(frame)) {
-      showArtwork(dialog, artwork);
+    if (ready && dialog.open && dialog.dataset.preview === preview && dialog.contains(frame)) {
+      showArtwork(dialog, artwork.layer, artwork.result);
     }
   }, 3000);
 
@@ -240,9 +270,10 @@ function addLevelPicker(bars) {
     next.tabIndex = 0;
     next.focus();
   };
+  return () => Boolean(selected);
 }
 
-function mountPanelFields(artwork) {
+function mountPanelFields(artwork, result) {
   const base = artwork.querySelector('.popup-base-image');
   const button = artwork.querySelector('.collect-button');
   const pictures = base.parentElement;
@@ -254,7 +285,7 @@ function mountPanelFields(artwork) {
   bars.style.cssText = 'position: absolute; top: 0; left: 0; width: 824px; height: 283px; transform-origin: 0 0;';
   const fields = document.createElement('iframe');
   fields.title = 'Player details';
-  // Allow just the focus handler in the isolated frame. No form submission or network access.
+  // Keep typing and length checks local. Only a successful validation signal leaves the frame.
   const focusNonce = crypto.getRandomValues(new Uint32Array(4)).join('');
   fields.setAttribute('sandbox', 'allow-scripts');
   fields.style.cssText = `
@@ -284,8 +315,8 @@ function mountPanelFields(artwork) {
       input + input { grid-row: 3; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
-      <input aria-label="Player ID" placeholder="Player ID" inputmode="numeric" enterkeyhint="next" autocomplete="off">
-      <input aria-label="Series Number" placeholder="Series Number" inputmode="numeric" autocomplete="off">
+      <input aria-label="Player ID" placeholder="Player ID" minlength="8" required inputmode="numeric" enterkeyhint="next" autocomplete="off">
+      <input aria-label="Series Number" placeholder="Series Number" minlength="10" required inputmode="numeric" autocomplete="off">
       <script nonce="${focusNonce}">
         const [player, series] = document.querySelectorAll('input');
         function focusSeries(event) {
@@ -299,6 +330,12 @@ function mountPanelFields(artwork) {
         }
         player.addEventListener('keydown', focusSeries);
         player.addEventListener('beforeinput', focusSeries);
+        window.addEventListener('message', (event) => {
+          if (event.source !== parent || event.data !== 'panel:validate') return;
+          if (player.value.trim().length < player.minLength ||
+              series.value.trim().length < series.minLength) return;
+          parent.postMessage('panel:valid', '*');
+        });
       <\/script>
     </body></html>`;
 
@@ -318,6 +355,10 @@ function mountPanelFields(artwork) {
     const height = panel.offsetHeight;
     if (!width || !height) return;
     fitPictures();
+    if (result.stack.isConnected) {
+      fitResult();
+      return;
+    }
     const rect = pictures.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
     const buttonY = rect.height ? (buttonRect.top - rect.top) * height / rect.height : height;
@@ -336,10 +377,59 @@ function mountPanelFields(artwork) {
   // The iframe uses its displayed size so the native caret is never scaled down.
   const group = document.createElement('div');
   group.style.cssText = 'position: absolute; visibility: hidden;';
-  addLevelPicker(bars);
+  const hasLevel = addLevelPicker(bars);
   group.append(fields, bars);
   clip.append(group);
   panel.append(clip);
+  // Keep PP in the layout as the top-center anchor, even when PPP is a different height.
+  function fitResult() {
+    const { stack, page, badge } = result;
+    const room = artwork.getBoundingClientRect().bottom - base.getBoundingClientRect().top;
+    stack.style.maxWidth = `${Math.max(0, room) * page.naturalWidth / page.naturalHeight}px`;
+    badge.style.maxWidth = `${Math.min(100, 100 * badge.naturalWidth / page.naturalWidth)}%`;
+  }
+
+  let transitioning = false;
+  let resultTimer;
+  function requestResult() {
+    if (transitioning || !hasLevel()) return;
+    fields.contentWindow?.postMessage('panel:validate', '*');
+  }
+
+  function onValidated(event) {
+    if (event.origin !== 'null' || event.source !== fields.contentWindow ||
+        event.data !== 'panel:valid' || transitioning || !hasLevel()) return;
+    transitioning = true;
+    button.style.visibility = 'hidden';
+    clip.hidden = true;
+    resultTimer = window.setTimeout(async () => {
+      const ready = await result.ready;
+      if (!artwork.isConnected) return;
+      if (!ready) {
+        // Never leave a partial result on screen if either download failed.
+        button.style.visibility = '';
+        clip.hidden = false;
+        transitioning = false;
+        for (const img of [result.page, result.badge]) {
+          if (!img.naturalWidth) img.src = img.src;
+        }
+        result.ready = prepareImages(result.page, result.badge);
+        return;
+      }
+      fitResult();
+      base.style.visibility = 'hidden';
+      pictures.append(result.stack);
+    }, 3000);
+  }
+
+  button.addEventListener('click', requestResult);
+  button.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) requestResult();
+  });
+  window.addEventListener('message', onValidated);
+
   const observer = new ResizeObserver(positionFields);
   observer.observe(artwork);
   observer.observe(panel);
@@ -347,13 +437,15 @@ function mountPanelFields(artwork) {
   secondary.addEventListener('load', positionFields);
   positionFields();
   return () => {
+    window.clearTimeout(resultTimer);
+    window.removeEventListener('message', onValidated);
     observer.disconnect();
     base.removeEventListener('load', positionFields);
     secondary.removeEventListener('load', positionFields);
   };
 }
 
-function showArtwork(dialog, artwork) {
+function showArtwork(dialog, artwork, result) {
   // A transformed preview would make the fixed popup relative to the preview.
   const previousTransform = dialog.style.transform;
   dialog.style.transform = 'none';
@@ -363,7 +455,7 @@ function showArtwork(dialog, artwork) {
     child.style.display = 'none';
   }
   dialog.append(artwork);
-  const unmountFields = mountPanelFields(artwork);
+  const unmountFields = mountPanelFields(artwork, result);
   dialog.focus();
   artwork.addEventListener('click', (tap) => {
     if (tap.target === artwork) dialog.close();
