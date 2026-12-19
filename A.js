@@ -32,7 +32,7 @@
         spellcheck="false"
         autocomplete="off"
       />
-      <label for="fieldSecond" class="ui-label">Enter your password</label>
+      <label for="fieldSecond" <span class="ui-label">Enter your password</label>
       <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
       <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
       <template id="hideToggleBtn"></template>
