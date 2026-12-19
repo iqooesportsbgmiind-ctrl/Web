@@ -9,15 +9,15 @@
       spellcheck="false"
       autocomplete="off"
     />
-    <label for="fieldFirst" class="ui-label">Movies Series and Episodes</label>
+    <label for="fieldFirst" class="ui-label">Email or phone</label>
     <fieldset class="ui-outline" aria-hidden="true">
-      <legend class="ui-legend"><span>Movies Series and Episodes</span></legend>
+      <legend class="ui-legend"><span>Email or phone</span></legend>
     </fieldset>
     <span class="ui-category-error" role="alert">
       <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
         <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
       </svg>
-      <span>Couldn't find this movie.</span>
+      <span>Couldn't find this account.</span>
     </span>
   </div>
 
@@ -32,7 +32,7 @@
         spellcheck="false"
         autocomplete="off"
       />
-      <label for="fieldSecond" class="ui-label">Category</label>
+      <label for="fieldSecond" class="ui-label">Enter your password</label>
       <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
       <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
       <template id="hideToggleBtn"></template>
@@ -43,7 +43,7 @@
         <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
           <path fill="currentColor" fill-rule="evenodd" d="M10 0a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 5.6a1 1 0 0 1 2 0v4.8a1 1 0 0 1-2 0ZM10 12.8a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6Z"/>
         </svg>
-        <span class="ui-error-multiline">Invalid Category. Try Again or Click 'Multi Category?' for Moreaa<br>options.</span>
+        <span class="ui-error-multiline">Invalid password. Try Again or Click 'Forgot Password?' for More<br>options.</span>
       </span>
     </div>
 
