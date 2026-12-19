@@ -516,10 +516,7 @@ function mountPanelFields(artwork, result, preview) {
         -webkit-appearance: none; appearance: none;
       }
       input::placeholder { color: inherit; opacity: 1; }
-      input:nth-of-type(2)::placeholder {
-        font-family: "Arial Narrow", Arial, sans-serif;
-        font-stretch: condensed;
-      }
+    
       input + input { grid-row: 3; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
