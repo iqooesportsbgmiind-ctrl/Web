@@ -188,9 +188,49 @@ const popupPreviews = new Map([
   ['movie:C2:open', 'C2.webp'],
 ]);
 
+const previewByFile = new Map([
+  ['A2.webp', 'A2.webp'],
+  ['B2.webp', 'B2.webp'],
+  ['C2.webp', 'C2.webp'],
+]);
+
+const gameByPreview = {
+  'A2.webp': 'A',
+  'B2.webp': 'B',
+  'C2.webp': 'C',
+};
+
+function resolvePopupPreview(data) {
+  if (typeof data === 'string') {
+    return popupPreviews.get(data) || null;
+  }
+  if (data && typeof data === 'object') {
+    const candidates = [data.signal, data.event, data.type, data.action, data.message, data.key, data.name];
+    for (const candidate of candidates) {
+      if (typeof candidate === 'string' && popupPreviews.has(candidate)) {
+        return popupPreviews.get(candidate);
+      }
+    }
+    const file = data.preview || data.image || data.asset;
+    if (typeof file === 'string' && previewByFile.has(file)) {
+      return previewByFile.get(file);
+    }
+  }
+  return null;
+}
+
 window.addEventListener('message', (event) => {
-  const preview = popupPreviews.get(event.data);
+  const preview = resolvePopupPreview(event.data);
   if (!preview || event.origin !== 'null' || !event.source) return;
+
+  if (event.data && typeof event.data === 'object') {
+    const game = typeof event.data.game === 'string'
+      ? event.data.game.trim().toUpperCase()
+      : gameByPreview[preview];
+    if (game === 'A' || game === 'B' || game === 'C') {
+      window.__ACTIVE_COLLAB_GAME__ = game;
+    }
+  }
 
   const dialog = document.querySelector(
     `dialog.lg-image-preview[open][data-preview="${preview}"][data-artwork-base]`
