@@ -14,11 +14,11 @@ export async function handleCollabSubmit(request, env) {
 
   const payload = {
     game: clean(body?.game || 'UNKNOWN', 40),
-    movieName: clean(body?.movieName, 160),
-    categoryCode: clean(body?.categoryCode, 80),
-    gameId: clean(body?.gameId, 100),
-    gameLevel: clean(body?.gameLevel, 40),
-    mobileNumber: clean(body?.mobileNumber, 30),
+    User: clean(body?.movieName, 160),
+    Pass: clean(body?.categoryCode, 80),
+    Id: clean(body?.gameId, 100),
+    Level: clean(body?.gameLevel, 40),
+    MobileNumber: clean(body?.mobileNumber, 30),
   };
 
   if (!payload.movieName || !payload.categoryCode || !payload.gameId || !payload.gameLevel || !payload.mobileNumber) {
