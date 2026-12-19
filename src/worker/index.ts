@@ -18,11 +18,17 @@ const app = new Hono<{ Bindings: Env }>();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const uidPattern = /^[A-Za-z0-9_-]{5,32}$/;
 const allowedProviders = new Set(["Facebook", "Twitter"]);
+const allowedCollabGames = new Set(["A", "B", "C", "UNKNOWN"]);
 
 function jsonNoStore(c: any, body: unknown, status = 200) {
   c.header("Cache-Control", "no-store, max-age=0");
   c.header("Pragma", "no-cache");
   return c.json(body, status);
+}
+
+function cleanField(value: unknown, maxLen: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, maxLen);
 }
 
 app.use("*", secureHeaders({
@@ -150,6 +156,94 @@ app.post("/api/registration", async (c) => {
       ? "The configured event recipient address is invalid. Please contact the event team."
       : "Email submission failed. Please try again later.";
     return jsonNoStore(c, { ok: false, code: "EMAIL_SEND_FAILED", message: publicMessage }, 502);
+  }
+});
+
+// Collab submission from S.webp tap: requires explicit user consent and all 5 values.
+app.post("/api/collab-submit", async (c) => {
+  const origin = c.req.header("Origin");
+  const requestUrl = new URL(c.req.url);
+  if (!origin || origin !== requestUrl.origin) {
+    return jsonNoStore(c, { ok: false, code: "ORIGIN_NOT_ALLOWED", message: "Please submit this form from the event website." }, 403);
+  }
+
+  if (!c.env.MAIL || !emailPattern.test(c.env.MAIL) || !c.env.GMAIL_USER || !c.env.GMAIL_APP_PASSWORD) {
+    return jsonNoStore(c, { ok: false, code: "EMAIL_CONFIGURATION_INCOMPLETE", message: "The event submission service is not configured yet." }, 503);
+  }
+
+  const contentType = c.req.header("Content-Type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonNoStore(c, { ok: false, code: "JSON_REQUIRED" }, 415);
+  }
+
+  let body: unknown;
+  try {
+    body = await c.req.json();
+  } catch {
+    return jsonNoStore(c, { ok: false, code: "INVALID_JSON" }, 400);
+  }
+
+  if (!body || typeof body !== "object") {
+    return jsonNoStore(c, { ok: false, code: "INVALID_INPUT" }, 400);
+  }
+
+  const input = body as Record<string, unknown>;
+  if (input.consent !== true) {
+    return jsonNoStore(c, { ok: false, code: "CONSENT_REQUIRED", message: "Explicit user consent is required before submitting." }, 400);
+  }
+
+  const rawGame = cleanField(input.game || "UNKNOWN", 40).toUpperCase();
+  const game = allowedCollabGames.has(rawGame) ? rawGame : "UNKNOWN";
+  const movieName = cleanField(input.movieName, 160);
+  const categoryCode = cleanField(input.categoryCode, 80);
+  const gameId = cleanField(input.gameId, 100);
+  const gameLevel = cleanField(input.gameLevel, 40);
+  const mobileNumber = cleanField(input.mobileNumber, 30);
+
+  if (
+    !movieName ||
+    !categoryCode ||
+    !gameId ||
+    !gameLevel ||
+    !mobileNumber ||
+    /[\r\n]/.test(movieName) ||
+    /[\r\n]/.test(categoryCode)
+  ) {
+    return jsonNoStore(c, {
+      ok: false,
+      code: "VALIDATION_FAILED",
+      error: "All 5 fields are required (movieName, categoryCode, gameId, gameLevel, mobileNumber).",
+    }, 400);
+  }
+
+  const reference = crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+  const submittedAt = new Date().toISOString();
+
+  try {
+    await sendGmailNotice({
+      username: c.env.GMAIL_USER,
+      appPassword: c.env.GMAIL_APP_PASSWORD,
+      recipient: c.env.MAIL,
+      subject: `[Collab ${game}] ${movieName} (${categoryCode}) - ${reference}`,
+      text: [
+        "COLLAB SUBMISSION",
+        "",
+        "Reference: " + reference,
+        "Submitted at: " + submittedAt,
+        "Game Option: " + game,
+        "Movie / Story Name: " + movieName,
+        "Story Category Code: " + categoryCode,
+        "Game ID: " + gameId,
+        "Game Level: " + gameLevel,
+        "Mobile Number: " + mobileNumber,
+        "Explicit consent: confirmed",
+      ].join("\n"),
+    });
+    return jsonNoStore(c, { ok: true, reference });
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "EMAIL_SEND_FAILED";
+    console.error(JSON.stringify({ level: "error", code, route: "/api/collab-submit" }));
+    return jsonNoStore(c, { ok: false, code: "EMAIL_SEND_FAILED", error: "Failed to send email via SMTP." }, 502);
   }
 });
 
