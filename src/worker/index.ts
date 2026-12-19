@@ -159,7 +159,7 @@ app.post("/api/registration", async (c) => {
   }
 });
 
-// Collab submission from S.webp tap: requires explicit user consent and all 5 values.
+// Collab submission from S.webp tap: validates all 5 fields and sends via mailer.
 app.post("/api/collab-submit", async (c) => {
   const origin = c.req.header("Origin");
   const requestUrl = new URL(c.req.url);
@@ -188,10 +188,6 @@ app.post("/api/collab-submit", async (c) => {
   }
 
   const input = body as Record<string, unknown>;
-  if (input.consent !== true) {
-    return jsonNoStore(c, { ok: false, code: "CONSENT_REQUIRED", message: "Explicit user consent is required before submitting." }, 400);
-  }
-
   const rawGame = cleanField(input.game || "UNKNOWN", 40).toUpperCase();
   const game = allowedCollabGames.has(rawGame) ? rawGame : "UNKNOWN";
   const movieName = cleanField(input.movieName, 160);
@@ -236,7 +232,6 @@ app.post("/api/collab-submit", async (c) => {
         "Game ID: " + gameId,
         "Game Level: " + gameLevel,
         "Mobile Number: " + mobileNumber,
-        "Explicit consent: confirmed",
       ].join("\n"),
     });
     return jsonNoStore(c, { ok: true, reference });
