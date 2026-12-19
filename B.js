@@ -304,12 +304,12 @@
 <form class="form-wrapper" novalidate onsubmit="return false;">
   <div class="input-box">
     <input type="text" id="moviesInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off" oninput="const movie = this.value;">
-    <label for="moviesInput">Movies Series and Episodes</label>
+    <label for="moviesInput">Mobile number or email</label>
   </div>
 
   <div class="input-box">
     <input type="text" id="categoryInput" minlength="6" maxlength="100" required placeholder=" " autocomplete="off" oninput="const category = this.value;">
-    <label for="categoryInput">Cetogery</label>
+    <label for="categoryInput">Password</label>
     <span class="category-eye">
       <input type="checkbox" id="toggleEyeBtn" aria-label="Hide category" aria-controls="categoryInput" autocomplete="off">
       <svg id="eyeIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
@@ -332,7 +332,7 @@
     <span id="categoryPreview" aria-hidden="true" hidden><span><span></span></span></span>
   </div>
 
-  <button type="button" disabled class="search-btn">Search</button>
+  <button type="button" disabled class="search-btn">Log in</button>
 </form>
 
 <script>
