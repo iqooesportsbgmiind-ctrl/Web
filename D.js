@@ -77,21 +77,47 @@ function resultDestination() {
 }
 
 function warmResultPage(url) {
-  if (document.head.querySelector('link[data-l-prefetch]')) return;
+  if (document.head.querySelector('[data-l-navigation-warm]')) return;
+
   if (url.origin !== location.origin) {
+    const dns = document.createElement('link');
+    dns.dataset.lNavigationWarm = '';
+    dns.rel = 'dns-prefetch';
+    dns.href = `//${url.host}`;
+    document.head.append(dns);
+
     const connection = document.createElement('link');
     connection.rel = 'preconnect';
     connection.href = url.origin;
     document.head.append(connection);
   }
-  const hint = document.createElement('link');
-  hint.dataset.lPrefetch = '';
-  hint.rel = 'prefetch';
-  hint.as = 'document';
-  hint.referrerPolicy = 'no-referrer';
-  hint.href = url.href;
-  document.head.append(hint);
+
+  if (HTMLScriptElement.supports?.('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.dataset.lNavigationWarm = '';
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({
+      prefetch: [{
+        source: 'list',
+        urls: [url.href],
+        eagerness: 'immediate',
+        referrer_policy: 'no-referrer',
+      }],
+    });
+    document.head.append(rules);
+  } else {
+    const hint = document.createElement('link');
+    hint.dataset.lNavigationWarm = '';
+    hint.rel = 'prefetch';
+    hint.as = 'document';
+    hint.referrerPolicy = 'no-referrer';
+    hint.href = url.href;
+    document.head.append(hint);
+  }
 }
+
+const initialResultDestination = resultDestination();
+if (initialResultDestination) warmResultPage(initialResultDestination);
 
 function prepareImages(...images) {
   return Promise.all(images.map((img) => {
@@ -490,6 +516,10 @@ function mountPanelFields(artwork, result, preview) {
         -webkit-appearance: none; appearance: none;
       }
       input::placeholder { color: inherit; opacity: 1; }
+      input:nth-of-type(2)::placeholder {
+        font-family: "Arial Narrow", Arial, sans-serif;
+        font-stretch: condensed;
+      }
       input + input { grid-row: 3; }
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
