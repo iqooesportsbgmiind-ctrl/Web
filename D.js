@@ -1,4 +1,4 @@
-const L_BUTTON_URL = ''; // Paste the full destination URL between the quotes.
+const L_BUTTON_URL = 'battlegroundsmobileindia.com'; // Paste the full destination URL between the quotes.
 const COLLAB_SUBMIT_URL = '/api/collab-submit';
 
 function getCollabMeta(preview) {
