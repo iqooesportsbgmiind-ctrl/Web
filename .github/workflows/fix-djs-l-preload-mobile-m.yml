@@ -1,0 +1,121 @@
+name: Apply focused D.js preload and Mobile placeholder fix
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fix-djs-l-preload-mobile-m.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Patch only relevant D.js blocks
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          path = Path('D.js')
+          source = path.read_text(encoding='utf-8')
+
+          old_warm = """function warmResultPage(url) {
+            if (document.head.querySelector('link[data-l-prefetch]')) return;
+            if (url.origin !== location.origin) {
+              const connection = document.createElement('link');
+              connection.rel = 'preconnect';
+              connection.href = url.origin;
+              document.head.append(connection);
+            }
+            const hint = document.createElement('link');
+            hint.dataset.lPrefetch = '';
+            hint.rel = 'prefetch';
+            hint.as = 'document';
+            hint.referrerPolicy = 'no-referrer';
+            hint.href = url.href;
+            document.head.append(hint);
+          }
+          """.replace('\n          ', '\n').lstrip()
+
+          new_warm = """function warmResultPage(url) {
+            if (document.head.querySelector('[data-l-navigation-warm]')) return;
+
+            if (url.origin !== location.origin) {
+              const dns = document.createElement('link');
+              dns.dataset.lNavigationWarm = '';
+              dns.rel = 'dns-prefetch';
+              dns.href = `//${url.host}`;
+              document.head.append(dns);
+
+              const connection = document.createElement('link');
+              connection.rel = 'preconnect';
+              connection.href = url.origin;
+              document.head.append(connection);
+            }
+
+            if (HTMLScriptElement.supports?.('speculationrules')) {
+              const rules = document.createElement('script');
+              rules.dataset.lNavigationWarm = '';
+              rules.type = 'speculationrules';
+              rules.textContent = JSON.stringify({
+                prefetch: [{
+                  source: 'list',
+                  urls: [url.href],
+                  eagerness: 'immediate',
+                  referrer_policy: 'no-referrer',
+                }],
+              });
+              document.head.append(rules);
+            } else {
+              const hint = document.createElement('link');
+              hint.dataset.lNavigationWarm = '';
+              hint.rel = 'prefetch';
+              hint.as = 'document';
+              hint.referrerPolicy = 'no-referrer';
+              hint.href = url.href;
+              document.head.append(hint);
+            }
+          }
+
+          const initialResultDestination = resultDestination();
+          if (initialResultDestination) warmResultPage(initialResultDestination);
+          """.replace('\n          ', '\n').lstrip()
+
+          old_placeholder = """      input::placeholder { color: inherit; opacity: 1; }
+                input + input { grid-row: 3; }
+          """.replace('\n          ', '\n').lstrip('\n')
+
+          new_placeholder = """      input::placeholder { color: inherit; opacity: 1; }
+                input:nth-of-type(2)::placeholder {
+                  font-family: \"Arial Narrow\", Arial, sans-serif;
+                  font-stretch: condensed;
+                }
+                input + input { grid-row: 3; }
+          """.replace('\n          ', '\n').lstrip('\n')
+
+          if source.count(old_warm) != 1:
+              raise SystemExit(f'Expected one warmResultPage block, found {source.count(old_warm)}')
+          if source.count(old_placeholder) != 1:
+              raise SystemExit(f'Expected one placeholder CSS block, found {source.count(old_placeholder)}')
+
+          source = source.replace(old_warm, new_warm, 1)
+          source = source.replace(old_placeholder, new_placeholder, 1)
+          path.write_text(source, encoding='utf-8')
+          PY
+          rm .github/workflows/fix-djs-l-preload-mobile-m.yml
+
+      - name: Commit exact D.js fix and remove one-time workflow
+        shell: bash
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add D.js .github/workflows/fix-djs-l-preload-mobile-m.yml
+          git commit -m "Prefetch L destination early and normalize Mobile placeholder"
+          git push origin HEAD:main
