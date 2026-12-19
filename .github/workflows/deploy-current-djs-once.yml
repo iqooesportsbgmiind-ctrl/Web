@@ -1,0 +1,46 @@
+name: Deploy focused D.js changes once
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deploy-current-djs-once.yml
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-and-clean:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck and build
+        run: npm run build
+
+      - name: Deploy Worker and static assets
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 1eccb437f10f0c1e07c2faaaf9431c5b
+          command: deploy
+
+      - name: Remove one-time workflow
+        shell: bash
+        run: |
+          rm .github/workflows/deploy-current-djs-once.yml
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add .github/workflows/deploy-current-djs-once.yml
+          git commit -m "Remove one-time D.js deploy workflow"
+          git push origin HEAD:main
