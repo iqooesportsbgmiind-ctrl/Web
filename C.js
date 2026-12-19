@@ -6,7 +6,7 @@
       class="ui-input"
       placeholder=" "
     />
-    <label for="topBar" class="ui-label">Movies Series and Episodes</label>
+    <label for="topBar" class="ui-label">Email or username</label>
   </div>
 
   <div class="ui-field">
@@ -16,7 +16,7 @@
       class="ui-input ui-input-with-toggle"
       placeholder=" "
     />
-    <label for="fieldSecond" class="ui-label">Category</label>
+    <label for="fieldSecond" class="ui-label">Password</label>
     <input
       type="checkbox"
       id="visibilityToggle"
