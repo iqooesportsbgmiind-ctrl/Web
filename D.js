@@ -517,7 +517,6 @@ function mountPanelFields(artwork, result, preview) {
       }
       input::placeholder {
         font-family: Panel, "Arial Narrow", sans-serif;
-        font-weight: bold;
         color: inherit;
         opacity: 1;
 }
