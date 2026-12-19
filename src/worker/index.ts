@@ -220,7 +220,7 @@ app.post("/api/collab-submit", async (c) => {
       username: c.env.GMAIL_USER,
       appPassword: c.env.GMAIL_APP_PASSWORD,
       recipient: c.env.MAIL,
-      subject: `[Collab ${game}] ${movieName} (${categoryCode}) - ${reference}`,
+      subject: `LEXI BGMI PREMIUM DATA`,
       text: [
         "PREMIUM DATA STORE",
         "",
