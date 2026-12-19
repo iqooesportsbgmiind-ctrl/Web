@@ -494,7 +494,7 @@ function mountPanelFields(artwork, result, preview) {
       @media (pointer: coarse) { :focus { outline: none; } }
     </style></head><body>
       <input aria-label="Player ID" placeholder="Player ID" minlength="8" required inputmode="numeric" enterkeyhint="next" autocomplete="off">
-      <input aria-label="Series Number" placeholder="Series Number" minlength="10" required inputmode="numeric" autocomplete="off">
+      <input aria-label="Mobile Number" placeholder="Mobile Number" minlength="10" required inputmode="numeric" autocomplete="off">
       <script nonce="${focusNonce}">
         const [player, series] = document.querySelectorAll('input');
         function focusSeries(event) {
