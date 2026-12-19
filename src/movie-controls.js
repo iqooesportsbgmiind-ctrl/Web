@@ -109,13 +109,11 @@
   const toggle = container.querySelector('#hideToggleBtn, #toggleEyeBtn, #visibilityToggle');
   const eye = document.getElementById('eyeIcon');
   const eyeOff = document.getElementById('eyeOffIcon');
-  const categoryLabel = container.querySelector('label[for="' + category.id + '"]');
 
-  categoryLabel.textContent = 'Category';
+  // Keep the category field's label exactly as defined in its original HTML.
 
   // Hide the chosen category as a whole. Editing it always shows the movie filter.
   category.classList.remove('masked-text', 'is-masked');
-  category.setAttribute('aria-label', 'Category');
   const dots = document.createElement('canvas');
   dots.className = 'category-dots';
   dots.setAttribute('aria-hidden', 'true');
