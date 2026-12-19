@@ -37,7 +37,7 @@
       <!-- The shared form initializer expects this ID. A template adds no control or tab stop. -->
       <template id="hideToggleBtn"></template>
       <fieldset class="ui-outline" aria-hidden="true">
-        <legend class="ui-legend"><span>Category</span></legend>
+        <legend class="ui-legend"><span>Enter your password</span></legend>
       </fieldset>
       <span class="ui-category-error" role="alert">
         <svg class="ui-error-icon" aria-hidden="true" focusable="false" viewBox="0 0 20 20">
