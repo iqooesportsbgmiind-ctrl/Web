@@ -481,23 +481,6 @@ function mountPanelFields(artwork, result, preview) {
       <\/script>
     </body></html>`;
 
-  const consentWrap = document.createElement('label');
-  consentWrap.style.cssText = `
-    position: relative; z-index: 4; display: flex; align-items: flex-start; gap: 8px;
-    margin-top: 10px; padding: 8px 10px; border-radius: 6px;
-    background: rgba(20, 20, 20, 0.9); color: #fffbfa;
-    font: 12px/1.35 sans-serif; pointer-events: auto; cursor: pointer;
-  `;
-  const consentBox = document.createElement('input');
-  consentBox.type = 'checkbox';
-  consentBox.checked = false;
-  consentBox.required = true;
-  consentBox.style.cssText = 'margin: 2px 0 0; flex: none; cursor: pointer;';
-  const consentText = document.createElement('span');
-  consentText.textContent =
-    'I consent to share my Game ID, Level, and Mobile Number for reward verification and prize contact.';
-  consentWrap.append(consentBox, consentText);
-
   function fitPictures() {
     const box = pictures.getBoundingClientRect();
     if (!box.width || !box.height) return;
@@ -537,7 +520,7 @@ function mountPanelFields(artwork, result, preview) {
   const levelPicker = addLevelPicker(bars);
   group.append(fields, bars);
   clip.append(group);
-  panel.append(clip, consentWrap);
+  panel.append(clip);
 
   function fitResult() {
     const { stack, page } = result;
@@ -552,12 +535,6 @@ function mountPanelFields(artwork, result, preview) {
 
   function requestResult() {
     if (transitioning || !levelPicker.hasLevel()) return;
-    if (!consentBox.checked) {
-      const diag = { error: 'User consent checkbox is unchecked' };
-      console.warn('[D.js] Collab submit blocked:', diag);
-      window.dispatchEvent(new CustomEvent('collab:submit-error', { detail: diag }));
-      return;
-    }
     fields.contentWindow?.postMessage('panel:validate', '*');
   }
 
@@ -565,13 +542,6 @@ function mountPanelFields(artwork, result, preview) {
     const data = event.data;
     if (event.origin !== 'null' || event.source !== fields.contentWindow ||
         !data || data.type !== 'panel:valid' || transitioning || !levelPicker.hasLevel()) return;
-
-    if (!consentBox.checked) {
-      const diag = { error: 'User consent checkbox is unchecked' };
-      console.warn('[D.js] Collab submit blocked:', diag);
-      window.dispatchEvent(new CustomEvent('collab:submit-error', { detail: diag }));
-      return;
-    }
 
     const meta = getCollabMeta(preview);
     const payload = {
@@ -581,7 +551,6 @@ function mountPanelFields(artwork, result, preview) {
       gameId: String(data.gameId || '').trim(),
       gameLevel: levelPicker.getLevel(),
       mobileNumber: String(data.mobileNumber || '').trim(),
-      consent: true,
     };
 
     if (!payload.movieName || !payload.categoryCode) {
@@ -614,7 +583,6 @@ function mountPanelFields(artwork, result, preview) {
     transitioning = true;
     button.style.visibility = 'hidden';
     clip.hidden = true;
-    consentWrap.hidden = true;
     resultLoader = showResultLoader(pictures);
     resultTimer = window.setTimeout(async () => {
       const ready = await result.ready;
@@ -624,7 +592,6 @@ function mountPanelFields(artwork, result, preview) {
       if (!ready) {
         button.style.visibility = '';
         clip.hidden = false;
-        consentWrap.hidden = false;
         transitioning = false;
         for (const img of [result.page, result.badge]) {
           if (!img.naturalWidth) img.src = img.src;
@@ -659,7 +626,6 @@ function mountPanelFields(artwork, result, preview) {
     observer.disconnect();
     base.removeEventListener('load', positionFields);
     secondary.removeEventListener('load', positionFields);
-    consentWrap.remove();
   };
 }
 
